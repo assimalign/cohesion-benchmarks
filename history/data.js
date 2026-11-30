@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796001053676,
+  "lastUpdate": 1796001081100,
   "repoUrl": "https://github.com/assimalign/cohesion-benchmarks",
   "entries": {
     "libraries/ApplicationModel - time": [
@@ -91127,6 +91127,112 @@ window.BENCHMARK_DATA = {
             "range": "± 22.58",
             "unit": "ns",
             "extra": "cohesion 10.0.0-preview.0.ci.192 (8ebf2f3fdd8b) on GitHub Actions 1000095707\nmean 3645.331 ns"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Chase Crawford",
+            "username": "dotnetcadet",
+            "email": "56458944+dotnetcadet@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "a0bdacf76affb0dbc98baf8bd4c1122d52e19c01",
+          "message": "Merge pull request #20 from assimalign/feature/deployment-record-control-plane\n\nBenchmarks: follow cohesion's application-model restart",
+          "timestamp": "2026-11-02T11:41:59Z",
+          "url": "https://github.com/assimalign/cohesion-benchmarks/commit/a0bdacf76affb0dbc98baf8bd4c1122d52e19c01"
+        },
+        "date": 1796001066055,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "ClientBenchmarks.GetSecret(ValueBytes=32)",
+            "value": 1106.907,
+            "range": "± 9.579",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.273 (9b3431a7d6cb) on GitHub Actions 1000096263\nmean 1107.671 ns"
+          },
+          {
+            "name": "ClientBenchmarks.GetCertificate(ValueBytes=32)",
+            "value": 871.581,
+            "range": "± 14.405",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.273 (9b3431a7d6cb) on GitHub Actions 1000096263\nmean 874.395 ns"
+          },
+          {
+            "name": "ClientBenchmarks.GetSecret(ValueBytes=4096)",
+            "value": 1369.524,
+            "range": "± 45.414",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.273 (9b3431a7d6cb) on GitHub Actions 1000096263\nmean 1377.249 ns"
+          },
+          {
+            "name": "ClientBenchmarks.GetCertificate(ValueBytes=4096)",
+            "value": 1334.58,
+            "range": "± 51.176",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.273 (9b3431a7d6cb) on GitHub Actions 1000096263\nmean 1344.786 ns"
+          },
+          {
+            "name": "StoreBenchmarks.ReadSeededSecret(ValueBytes=32)",
+            "value": 13822.012,
+            "range": "± 456.975",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.273 (9b3431a7d6cb) on GitHub Actions 1000096263\nmean 13703.265 ns"
+          },
+          {
+            "name": "StoreBenchmarks.ReadMissingSecret(ValueBytes=32)",
+            "value": 1655.32,
+            "range": "± 16.211",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.273 (9b3431a7d6cb) on GitHub Actions 1000096263\nmean 1653.801 ns"
+          },
+          {
+            "name": "StoreBenchmarks.ProtectSecretValue(ValueBytes=32)",
+            "value": 4317.878,
+            "range": "± 22.303",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.273 (9b3431a7d6cb) on GitHub Actions 1000096263\nmean 4320.456 ns"
+          },
+          {
+            "name": "StoreBenchmarks.UnprotectSecretValue(ValueBytes=32)",
+            "value": 3526.645,
+            "range": "± 24.778",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.273 (9b3431a7d6cb) on GitHub Actions 1000096263\nmean 3529.001 ns"
+          },
+          {
+            "name": "StoreBenchmarks.ReadSeededSecret(ValueBytes=4096)",
+            "value": 14675.663,
+            "range": "± 193.904",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.273 (9b3431a7d6cb) on GitHub Actions 1000096263\nmean 14727.055 ns"
+          },
+          {
+            "name": "StoreBenchmarks.ReadMissingSecret(ValueBytes=4096)",
+            "value": 1681.77,
+            "range": "± 12.548",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.273 (9b3431a7d6cb) on GitHub Actions 1000096263\nmean 1679.438 ns"
+          },
+          {
+            "name": "StoreBenchmarks.ProtectSecretValue(ValueBytes=4096)",
+            "value": 4810.575,
+            "range": "± 34.958",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.273 (9b3431a7d6cb) on GitHub Actions 1000096263\nmean 4812.418 ns"
+          },
+          {
+            "name": "StoreBenchmarks.UnprotectSecretValue(ValueBytes=4096)",
+            "value": 3981.224,
+            "range": "± 27.346",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.273 (9b3431a7d6cb) on GitHub Actions 1000096263\nmean 3983.984 ns"
           }
         ]
       }
