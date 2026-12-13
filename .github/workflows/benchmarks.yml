@@ -1,7 +1,7 @@
 # Runs the BenchmarkDotNet suites (CONVENTIONS.md) against a cohesion CI build and keeps their history.
 #
 # The suites restore Assimalign.Cohesion.* from the Assimalign GitHub Packages feed, where cohesion's CI publishes every
-# main build (10.0.0-preview.0.ci.<run>) and every same-repository pull request build (10.0.0-preview.0.pr.<pr>.<run>).
+# main build (11.0.0-preview.0.ci.<run>) and every same-repository pull request build (11.0.0-preview.0.pr.<pr>.<run>).
 #
 # - Pull requests and pushes that touch the suites: every suite under the `dry` profile, against the pinned build
 #   (CohesionPackageVersion in Directory.Build.props). A benchmark that no longer builds or throws fails the check.
@@ -176,7 +176,7 @@ jobs:
           # framework is one edit there rather than one here.
           $tfms = @((Select-Xml -Path Directory.Build.props -XPath '//BenchmarkTargetFrameworks').Node.InnerText.Trim() -split ';' |
                     Where-Object { $_ })
-          if (-not $tfms) { $tfms = @('net10.0') }
+          if (-not $tfms) { $tfms = @('net11.0') }
 
           # The self-hosted machines take the Linux and Windows legs of the weekly schedule and of pushes, on main
           # only. Pull requests, dispatches, repository_dispatch, and other branches always run hosted, and so does
@@ -190,7 +190,7 @@ jobs:
             $osLegs += [pscustomobject]@{ os = 'macos-latest';   name = 'macos';   runner = '' }
           }
 
-          # NativeAOT compiles a project per benchmark case, so it runs only where a case opted in, and only on
+          # NativeAOT adds a native publish, so it runs only where a case opted in, and only on
           # Linux: three native toolchains for the same question is not worth the runner time.
           $aotAreas = @()
           if ($wantAot) {

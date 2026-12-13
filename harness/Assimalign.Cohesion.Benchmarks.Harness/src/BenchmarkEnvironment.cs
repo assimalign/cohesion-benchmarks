@@ -11,7 +11,7 @@ namespace Assimalign.Cohesion.Benchmarks;
 /// </summary>
 public static class BenchmarkEnvironment
 {
-    /// <summary>The cohesion package version the assembly was built against (a CI build such as 10.0.0-preview.0.ci.38).</summary>
+    /// <summary>The cohesion package version the assembly was built against (a CI build such as 11.0.0-preview.0.ci.434).</summary>
     /// <param name="assembly">The benchmark assembly.</param>
     /// <returns>The version.</returns>
     public static string GetCohesionVersion(Assembly assembly) => GetMetadata(assembly, "CohesionPackageVersion");

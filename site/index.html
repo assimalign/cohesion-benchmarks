@@ -286,7 +286,10 @@ function areaOf(key) { return key.replace(/ - (time|allocations?)$/, ""); }
 // the JIT -- records under the bare area name, as it always has; every other leg appends its label, so
 // "libraries/Http (windows)" and "libraries/Http (aot)" are separate series rather than extra points in the
 // Linux one. Mixing runners into one series would make every point a comparison between machines.
-var BASELINE_TFM = "net10.0";
+// The unlabelled baseline series crossed from .NET 10 to .NET 11 on 2026-12-13.
+// The cohesion pin moved from 10.0.0-preview.0.ci.185 to 11.0.0-preview.0.ci.434, and BenchmarkDotNet
+// moved from 0.15.8 to 0.16.0-preview.2. A step there reflects the runtime and BenchmarkDotNet upgrades.
+var BASELINE_TFM = "net11.0";
 var BASELINE_VARIANT = "linux · " + BASELINE_TFM + " · jit";
 function splitVariant(id) {
   var m = /^(.*?)\s*\(([^()]*)\)\s*$/.exec(id);
@@ -505,7 +508,7 @@ function esc(s) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
   });
 }
-// "cohesion 10.0.0-preview.0.ci.38 (ff7a93e80a9a) on GitHub Actions 123" -> the build it measured
+// "cohesion 11.0.0-preview.0.ci.434 (123983cdf05b) on GitHub Actions 123" -> the build it measured
 function cohesionOf(extra) {
   var m = /cohesion (\S+) \(([0-9a-f]+)\)/.exec(extra || "");
   return m ? { version: m[1], commit: m[2] } : null;
@@ -1016,7 +1019,7 @@ function renderDetail(area, group) {
     return chosen.map(function (a) {
       var d = legDims(a.variant);
       // When comparing along one axis, name each line by its value on that axis: "windows" reads better
-      // than "windows · net10.0 · jit" when the rest is held still by construction.
+      // than "windows · net11.0 · jit" when the rest is held still by construction.
       return {
         leg: LEG_AXIS === "all" ? variantLabel(a.variant) : d[LEG_AXIS],
         series: seriesFor(a, metric, group.subject),

@@ -13,7 +13,7 @@ Measurements are published through the nightly workflow artifacts and dashboard;
 
 Prerequisites:
 
-- .NET SDK 10.0.300 or later.
+- .NET SDK 11.0.100 or later.
 - A token that can read the Assimalign GitHub Packages feed. The Cohesion server restores its SDKs
   and `Assimalign.Cohesion.*` packages from the cohesion CI build pinned in `global.json`, through
   the repository's `nuget.config`; no cohesion checkout is needed:
@@ -124,7 +124,7 @@ Differences the benchmark keeps, because they are each framework's behavior:
 - **Health, OpenAPI, validation.** ASP.NET Core serves health through `UseHealthChecks` with a
   small JSON writer (Cohesion's `MapHealthChecks` needs no router and writes JSON); the OpenAPI
   documents describe the same endpoints but differ in content; the validators are different engines
-  (ObjectValidation profile vs .NET 10 DataAnnotations validation) enforcing the same three rules.
+  (ObjectValidation profile vs .NET 11 DataAnnotations validation) enforcing the same three rules.
 
 ## Coverage
 

@@ -1,8 +1,8 @@
 # AMQP benchmarks
 
-44 cases, all in-process with deterministic wire inputs and no broker, socket or connection:
+32 cases, all in-process with deterministic wire inputs and no broker, socket or connection:
 
-- Existing transfer frame and sectioned message series retain their names and parameters (6 cases).
+- The existing sectioned message series retains its names and parameters (4 cases).
   The existing AMQPNetLite message decoder now accesses `Body` to include its deferred payload copy.
 - Binary data messages at 64 and 16,384 bytes, encoding and decoding against AMQPNetLite (8 cases).
 - Numeric, text/binary and nested value bodies through the public message codec, encoding and decoding
@@ -10,27 +10,29 @@
   signed integers, floats, UTF-8, binary8/binary32, lists, maps and nulls inside containers.
 - Sequence bodies and delivery/message annotations plus footers, encoding and decoding against
   AMQPNetLite (8 cases).
-- Flow credit, flow drain and batched accepted disposition frames, encoding and decoding (6 cases).
-- Transfer fragments at 64 and 16,384 payload bytes, encoding and decoding (4 cases).
 
-The 38 added cases measure `Assimalign.Cohesion.Amqp.Connections`. The root `Assimalign.Cohesion.Amqp`
-package has no implementation at the pinned revision. The primitive codec is private; value-body
-benchmarks exercise it through the public message API and include the message envelope on both sides.
+The 28 added cases measure `AmqpMessageCodec` in `Assimalign.Cohesion.Amqp.Connections`. Since cohesion
+`92446f6b`, the message model (`AmqpMessage`, `AmqpHeader`, `AmqpProperties`, `AmqpDataBody`,
+`AmqpValueBody` and `AmqpSequenceBody`) lives in the root `Assimalign.Cohesion.Amqp` package.
+The primitive codec is private. The value-body benchmarks exercise it through the public message API
+and include the message envelope on both sides.
 They are not presented as isolated primitive codec timings.
 
 ## Comparison and validation
 
 The existing Apache-2.0 `AMQPNetLite.Core` 2.4.11 reference is reused; no new counterpart is introduced.
 Paired cases construct equivalent AMQP sections and new paired decoders consume the same wire bytes.
-AMQPNetLite's `AmqpValue` and `Data` defer materialization, so value decode returns `Body` and binary
-decode returns an owned payload, matching Cohesion's eager decoding. Sequence/annotation maps use
-each library's corresponding collection types. Setup validates values and cross-decodes both encoders'
-output, outside the measurement.
-
-Full frame benchmarks remain unpaired: AMQPNetLite's frame codec is internal. Comparing its public
-performative writer with Cohesion's full frame codec would omit frame headers and validation.
+AMQPNetLite's `AmqpValue` and `Data` defer materialization, so the decode cases access `Body`.
+`AmqpMessageCodec.Decode` returns data sections as slices of the input. The paired binary decode cases
+copy Cohesion's slices so both sides still return an owned payload and measure payload materialization.
+Sequence/annotation maps use each library's corresponding collection types. Setup validates values and
+cross-decodes both encoders' output, outside the measurement.
 
 ## Gaps
+
+Frame encoding and decoding are outside the suite's coverage because cohesion made its frame codec and
+performatives internal (`92446f6b`, 2026-11-20). The suite removed the 12 frame cases and retired their
+history series on 2026-12-13.
 
 No connection/session/link state machine, credit scheduling, broker delivery, transport, SASL exchange,
 reassembly, malformed packet rejection or maximum-frame rejection is measured. Open/attach/detach/close

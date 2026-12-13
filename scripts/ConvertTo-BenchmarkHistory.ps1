@@ -11,7 +11,7 @@
     are reported and left out.
 
 .EXAMPLE
-    $build = ./scripts/Resolve-CohesionVersion.ps1 -Version 10.0.0-preview.0.ci.38
+    $build = ./scripts/Resolve-CohesionVersion.ps1 -Version 11.0.0-preview.0.ci.434
     ./scripts/ConvertTo-BenchmarkHistory.ps1 -Path results/libraries/Http -TimeOutput time.json -AllocationOutput alloc.json -CohesionVersion $build.Version -CohesionCommit $build.Commit
 #>
 [CmdletBinding()]

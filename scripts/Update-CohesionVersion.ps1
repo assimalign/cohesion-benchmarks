@@ -10,7 +10,7 @@
 
 .EXAMPLE
     ./scripts/Update-CohesionVersion.ps1                                  # newest main build
-    ./scripts/Update-CohesionVersion.ps1 -Version 10.0.0-preview.0.ci.38   # a specific build
+    ./scripts/Update-CohesionVersion.ps1 -Version 11.0.0-preview.0.ci.434  # a specific build
 #>
 [CmdletBinding()]
 param(

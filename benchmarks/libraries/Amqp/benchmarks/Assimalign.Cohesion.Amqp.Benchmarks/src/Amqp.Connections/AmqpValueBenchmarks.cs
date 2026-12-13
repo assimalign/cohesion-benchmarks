@@ -53,13 +53,14 @@ public class AmqpValueBenchmarks
             },
             _ => throw new InvalidOperationException("Unknown value shape."),
         };
-        _message = new AmqpMessage { Value = _expected };
+        _message = new AmqpMessage { Body = new AmqpValueBody(_expected) };
         _liteMessage = new LiteMessage(ToLite(_expected));
         _wire = Encode();
         AssertEquivalent(_expected, Decode());
         AssertEquivalent(_expected, Decode_AmqpNetLite());
         LiteByteBuffer lite = Encode_AmqpNetLite();
-        AssertEquivalent(_expected, AmqpMessageCodec.Decode(lite.Buffer.AsSpan(lite.Offset, lite.Length)).Value);
+        AmqpMessage decoded = AmqpMessageCodec.Decode(lite.Buffer.AsMemory(lite.Offset, lite.Length));
+        AssertEquivalent(_expected, ((AmqpValueBody)decoded.Body!).Value);
     }
 
     [Benchmark]
@@ -72,7 +73,7 @@ public class AmqpValueBenchmarks
 
     [Benchmark]
     [BenchmarkCategory("Decode")]
-    public object? Decode() => AmqpMessageCodec.Decode(_wire).Value;
+    public object? Decode() => ((AmqpValueBody)AmqpMessageCodec.Decode(_wire).Body!).Value;
 
     [Benchmark(Baseline = true)]
     [BenchmarkCategory("Decode")]

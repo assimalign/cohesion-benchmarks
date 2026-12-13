@@ -13,8 +13,8 @@ namespace Assimalign.Cohesion.Amqp.Benchmarks.Amqp.Connections;
 
 /// <summary>
 /// Binary message bodies below and above the binary8/binary32 boundary, including buffer growth/copying.
-/// Both decoders consume the same packet and return an owned payload. Accessing AMQPNetLite's Body forces
-/// its otherwise deferred payload copy, matching Cohesion's eager data materialization. No broker or link.
+/// Both decoders consume the same packet and return an owned payload. Cohesion's data section views the
+/// input, so take a copy. Accessing AMQPNetLite's Body triggers its deferred copy. No broker or link.
 /// </summary>
 [GroupBenchmarksBy(BenchmarkLogicalGroupRule.ByCategory)]
 public class AmqpDataMessageBenchmarks
@@ -31,12 +31,13 @@ public class AmqpDataMessageBenchmarks
     {
         byte[] payload = new byte[PayloadSize];
         new Random(42).NextBytes(payload);
-        _message = new AmqpMessage { DataSections = [payload] };
+        _message = new AmqpMessage { Body = new AmqpDataBody(payload) };
         _liteMessage = new LiteMessage { BodySection = new LiteData { Binary = payload } };
         _wire = Encode();
         LiteByteBuffer lite = Encode_AmqpNetLite();
+        AmqpMessage decoded = AmqpMessageCodec.Decode(lite.Buffer.AsMemory(lite.Offset, lite.Length));
         if (!Decode().Span.SequenceEqual(payload) || !Decode_AmqpNetLite().Span.SequenceEqual(payload) ||
-            !AmqpMessageCodec.Decode(lite.Buffer.AsSpan(lite.Offset, lite.Length)).DataSections![0].Span.SequenceEqual(payload))
+            !((AmqpDataBody)decoded.Body!).Sections[0].Span.SequenceEqual(payload))
         {
             throw new InvalidOperationException("The binary messages did not round-trip across both codecs.");
         }
@@ -52,7 +53,7 @@ public class AmqpDataMessageBenchmarks
 
     [Benchmark]
     [BenchmarkCategory("Decode")]
-    public ReadOnlyMemory<byte> Decode() => AmqpMessageCodec.Decode(_wire).DataSections![0];
+    public ReadOnlyMemory<byte> Decode() => ((AmqpDataBody)AmqpMessageCodec.Decode(_wire).Body!).Sections[0].ToArray();
 
     [Benchmark(Baseline = true)]
     [BenchmarkCategory("Decode")]
