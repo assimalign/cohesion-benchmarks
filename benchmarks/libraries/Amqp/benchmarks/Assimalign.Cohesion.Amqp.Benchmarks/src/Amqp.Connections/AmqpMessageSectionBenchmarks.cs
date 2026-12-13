@@ -39,7 +39,7 @@ public class AmqpMessageSectionBenchmarks
         if (Sections == "Sequence")
         {
             object?[] values = ["order-42", 1000, true, 123.5d, new byte[] { 1, 2, 3, 4 }];
-            _message = new AmqpMessage { SequenceSections = [values] };
+            _message = new AmqpMessage { Body = new AmqpSequenceBody([values]) };
             LiteList list = new();
             foreach (object? value in values)
             {
@@ -68,7 +68,7 @@ public class AmqpMessageSectionBenchmarks
         _wire = Encode();
         Validate(Decode(), Decode_AmqpNetLite());
         LiteByteBuffer lite = Encode_AmqpNetLite();
-        Validate(AmqpMessageCodec.Decode(lite.Buffer.AsSpan(lite.Offset, lite.Length)),
+        Validate(AmqpMessageCodec.Decode(lite.Buffer.AsMemory(lite.Offset, lite.Length)),
             LiteMessage.Decode(new LiteByteBuffer(lite.Buffer, lite.Offset, lite.Length, lite.Length)));
     }
 
@@ -100,7 +100,7 @@ public class AmqpMessageSectionBenchmarks
     {
         if (Sections == "Sequence")
         {
-            IReadOnlyList<object?> left = cohesion.SequenceSections![0];
+            IReadOnlyList<object?> left = ((AmqpSequenceBody)cohesion.Body!).Sequences[0];
             IList right = (IList)lite.Body;
             if (left.Count != 5 || right.Count != 5 || !Equals(left[0], "order-42") || !Equals(right[0], left[0]) ||
                 !Equals(left[1], 1000) || !Equals(right[1], left[1]) || !Equals(left[2], true) || !Equals(right[2], left[2]) ||

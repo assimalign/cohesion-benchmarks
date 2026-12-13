@@ -44,7 +44,7 @@ cohesion-benchmarks/
 
 Suites measure the **packages cohesion's CI publishes** to the Assimalign GitHub Packages feed, never a source
 checkout. cohesion's `ci-packages.yml` publishes the full release set for every `main` push
-(`10.0.0-preview.0.ci.<run>`) and every same-repository pull request commit (`10.0.0-preview.0.pr.<pr>.<run>`). A
+(`11.0.0-preview.0.ci.<run>`) and every same-repository pull request commit (`11.0.0-preview.0.pr.<pr>.<run>`). A
 suite names the packages it measures; they resolve at one version for the whole repository:
 
 ```xml
@@ -166,7 +166,7 @@ area's runner).
 ```powershell
 ./scripts/Invoke-Benchmarks.ps1 -Area ObjectPool                         # one area, local profile
 ./scripts/Invoke-Benchmarks.ps1 -Scope libraries -Profile dry             # does everything build and run?
-./scripts/Invoke-Benchmarks.ps1 -Area Http -Filter '*Cookie*' -CohesionVersion 10.0.0-preview.0.pr.1663.37
+./scripts/Invoke-Benchmarks.ps1 -Area Http -Filter '*Cookie*' -CohesionVersion 11.0.0-preview.0.pr.1663.37
 dotnet run -c Release --project benchmarks/libraries/ObjectPool/benchmarks/Assimalign.Cohesion.ObjectPool.Benchmarks/src -- --list flat
 ```
 
@@ -186,23 +186,23 @@ The profile decides how hard a benchmark is measured; the leg decides what it is
 | Axis | Values | Where it comes from |
 | --- | --- | --- |
 | OS | `linux`, `windows`, `macos` | the workflow matrix; Linux alone on a pull request |
-| Framework | `net10.0` | `BenchmarkTargetFrameworks` in `Directory.Build.props` |
+| Framework | `net11.0` | `BenchmarkTargetFrameworks` in `Directory.Build.props` |
 | Runtime | `jit`, `aot` | `-Runtime` / `--runtime` / `COHESION_BENCHMARK_RUNTIME` |
 
 ```powershell
 ./scripts/Invoke-Benchmarks.ps1 -Area Http -Profile ci -Runtime aot      # the NativeAOT cases only
-./scripts/Invoke-Benchmarks.ps1 -Area Http -Tfm net10.0                  # an explicit framework
+./scripts/Invoke-Benchmarks.ps1 -Area Http -Tfm net11.0                  # an explicit framework
 ```
 
 - **Windows and macOS run on main, on the nightly, and on a manual run with `all-os`.** Pull requests and other
   pushes measure Linux only: the organization's plan runs at most 20 jobs at once, 5 of them macOS, and a full
   matrix is over a hundred legs.
-- **Only the frameworks cohesion ships can be measured.** Every Cohesion package targets `net10.0` and nothing
+- **Only the frameworks cohesion ships can be measured.** Every Cohesion package targets `net11.0` and nothing
   else today, so there is one framework leg. When cohesion multi-targets, add the moniker to
   `BenchmarkTargetFrameworks` and the matrix produces a leg per entry — no project edit, no workflow edit.
-- **NativeAOT is opt-in per benchmark.** The JIT leg measures the whole suite in-process for the cost of one
-  build; NativeAOT natively compiles a project per benchmark case, about a minute each, so measuring all of them
-  is not viable. A case joins the AOT leg by carrying
+- **NativeAOT is opt-in per benchmark.** The JIT leg measures the whole suite in-process after the regular
+  build. BenchmarkDotNet publishes one native executable per suite and runs each class's cases in child
+  processes. A case joins the AOT leg by carrying
   `[BenchmarkCategory(global::Assimalign.Cohesion.Benchmarks.BenchmarkRuntimes.Category)]`, and the workflow
   finds the areas that have one by scanning for it. Mark a case when "is this different once the JIT is gone" is
   a real question for it — reflection-free composition, generic dispatch, devirtualization-sensitive paths — and
@@ -218,6 +218,10 @@ records under the bare area name, exactly as it always has; every other leg appe
 `libraries/Http (windows) - time` and `libraries/Http (aot) - allocations` sit alongside rather than inside the
 Linux series. Mixing machines into one series would make every point a comparison between runners instead of
 between commits. **Numbers are therefore not comparable across legs** — compare each leg against its own history.
+
+On 2026-12-13, the unlabelled baseline series crossed from .NET 10 to .NET 11. The cohesion pin moved from
+`10.0.0-preview.0.ci.185` to `11.0.0-preview.0.ci.434`, and BenchmarkDotNet moved from `0.15.8` to
+`0.16.0-preview.2`. A step at that date reflects the runtime and BenchmarkDotNet upgrades.
 
 To compare two cohesion builds (here `main` against a cohesion pull request) or two runs:
 

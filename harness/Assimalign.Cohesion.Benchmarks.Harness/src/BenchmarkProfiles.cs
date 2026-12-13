@@ -4,6 +4,7 @@ using System.Reflection;
 
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Diagnosers;
+using BenchmarkDotNet.Environments;
 using BenchmarkDotNet.Exporters;
 using BenchmarkDotNet.Exporters.Json;
 using BenchmarkDotNet.Filters;
@@ -110,19 +111,22 @@ public static class BenchmarkProfiles
         string resolved = BenchmarkRuntimes.Normalize(runtime);
         job = job.WithId(resolved == BenchmarkRuntimes.Jit ? profile.ToLowerInvariant() : $"{profile.ToLowerInvariant()}-{resolved}");
 
-        // The child build has to restore the measured cohesion build, not the pinned default. Both out-of-process
-        // paths need it; NativeAOT additionally needs the ILCompiler package, which the suite csproj carries.
+        // Both child build paths restore the cohesion package version the parent was built against.
+        // NativeAOT also restores ILCompiler via NuGet.
         MsBuildArgument version = new($"/p:CohesionPackageVersion={BenchmarkEnvironment.GetCohesionVersion(assembly)}");
 
         if (resolved == BenchmarkRuntimes.Aot)
         {
             // NativeAOT is always a child process: there is nothing to emit into in a natively compiled image.
-            return job.WithToolchain(NativeAotToolchain.CreateBuilder().UseNuGet().ToToolchain()).WithArguments([version]);
+            NativeAotRuntime nativeRuntime = NativeAotRuntime.From(Environment.Version);
+            return job
+                .WithToolchain(CsProjNativeAotToolchain.From(nativeRuntime, NativeAotSettings.Default.WithNuGet()))
+                .WithArguments([version]);
         }
 
         if (!outOfProcess)
         {
-            return job.WithToolchain(InProcessEmitToolchain.Instance);
+            return job.WithToolchain(InProcessEmitToolchain.From(InProcessEmitSettings.Default));
         }
 
         return job.WithArguments([version]);

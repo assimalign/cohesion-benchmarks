@@ -16,14 +16,14 @@
 	-->
 	<PropertyGroup>
 		<!--
-			The framework the suites are measured on. Every Cohesion package ships net10.0 and nothing else today, so
+			The framework the suites are measured on. Every Cohesion package ships net11.0 and nothing else today, so
 			this is the only value that resolves; it is a property rather than a literal so that measuring the next
 			framework is a matrix entry, not an edit to every project. When cohesion multi-targets, add the moniker to
 			BenchmarkTargetFrameworks below and the matrix picks it up: CI passes one leg per entry as
 			-p:BenchmarkTargetFramework=&lt;tfm&gt;, and each leg records its own history series.
 		-->
-		<BenchmarkTargetFrameworks Condition="'$(BenchmarkTargetFrameworks)' == ''">net10.0</BenchmarkTargetFrameworks>
-		<BenchmarkTargetFramework Condition="'$(BenchmarkTargetFramework)' == ''">net10.0</BenchmarkTargetFramework>
+		<BenchmarkTargetFrameworks Condition="'$(BenchmarkTargetFrameworks)' == ''">net11.0</BenchmarkTargetFrameworks>
+		<BenchmarkTargetFramework Condition="'$(BenchmarkTargetFramework)' == ''">net11.0</BenchmarkTargetFramework>
 		<TargetFramework>$(BenchmarkTargetFramework)</TargetFramework>
 		<LangVersion>preview</LangVersion>
 		<EnablePreviewFeatures>true</EnablePreviewFeatures>
@@ -36,15 +36,15 @@
 	</PropertyGroup>
 
 	<PropertyGroup>
-		<!-- The pinned cohesion CI build (main, cohesion e86d5dcc5007). Moved by scripts/Update-CohesionVersion.ps1. -->
-		<CohesionPackageVersion Condition="'$(CohesionPackageVersion)' == ''">10.0.0-preview.0.ci.185</CohesionPackageVersion>
+		<!-- The pinned cohesion CI build (main, cohesion 123983cdf05b). Moved by scripts/Update-CohesionVersion.ps1. -->
+		<CohesionPackageVersion Condition="'$(CohesionPackageVersion)' == ''">11.0.0-preview.0.ci.434</CohesionPackageVersion>
 		<BenchmarksRoot>$(MSBuildThisFileDirectory)</BenchmarksRoot>
 		<BenchmarksHarnessProject>$(MSBuildThisFileDirectory)harness\Assimalign.Cohesion.Benchmarks.Harness\src\Assimalign.Cohesion.Benchmarks.Harness.csproj</BenchmarksHarnessProject>
 	</PropertyGroup>
 
 	<!--
-		Short output paths. BenchmarkDotNet builds a child project per job when a suite runs out of process; under the
-		default bin/obj layout that can exceed MAX_PATH on Windows. Everything lands in .artifacts/ instead.
+		Short output paths. Suite builds use .artifacts/ to stay within MAX_PATH on Windows. BenchmarkDotNet 0.16
+		puts generated child projects and their build outputs in .bdn/ beside each suite project.
 	-->
 	<PropertyGroup>
 		<UseArtifactsOutput>true</UseArtifactsOutput>

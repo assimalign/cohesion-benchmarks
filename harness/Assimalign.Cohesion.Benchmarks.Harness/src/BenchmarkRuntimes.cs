@@ -12,11 +12,9 @@ namespace Assimalign.Cohesion.Benchmarks;
 /// series.
 /// </para>
 /// <para>
-/// <b>NativeAOT is opt-in per benchmark, and has to be.</b> The JIT runtime measures in-process, so the whole suite
-/// costs one build. NativeAOT cannot: BenchmarkDotNet generates and natively compiles a project per benchmark case,
-/// which takes on the order of a minute each. Compiling all of this repository's cases would take the better part of
-/// a day, so an AOT run measures only the cases that carry <see cref="Category"/>, and a suite with none measures
-/// nothing and says so.
+/// <b>NativeAOT is opt-in per benchmark.</b> The JIT runtime measures the whole suite in-process. BenchmarkDotNet
+/// publishes one native executable per suite and runs each class's cases in child processes. An AOT run measures
+/// only the cases that carry <see cref="Category"/>. A suite with no opted-in cases reports that outcome and succeeds.
 /// </para>
 /// <para>
 /// Mark a case with <c>[BenchmarkCategory(BenchmarkRuntimes.Category)]</c> when the question "is this different once

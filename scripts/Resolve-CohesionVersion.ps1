@@ -6,8 +6,8 @@
 
 .DESCRIPTION
     cohesion's "CI Packages" workflow (.github/workflows/ci-packages.yml) publishes the full release set for every
-    main push as 10.0.0-preview.<n>.ci.<run> and for every same-repository pull request commit as
-    10.0.0-preview.<n>.pr.<pr>.<run>. Its publish job is named "publish <version> to GitHub Packages" and its run
+    main push as 11.0.0-preview.<n>.ci.<run> and for every same-repository pull request commit as
+    11.0.0-preview.<n>.pr.<pr>.<run>. Its publish job is named "publish <version> to GitHub Packages" and its run
     records the commit it packed, so the workflow's public run history answers which builds exist without any
     package-registry permission. Requires the GitHub CLI (gh); in CI it authenticates with GH_TOKEN.
 
@@ -19,7 +19,7 @@
 .EXAMPLE
     ./scripts/Resolve-CohesionVersion.ps1                       # newest main build
     ./scripts/Resolve-CohesionVersion.ps1 -PullRequest 1663     # newest build of a cohesion pull request
-    ./scripts/Resolve-CohesionVersion.ps1 -Version 10.0.0-preview.0.ci.38   # the commit behind a version
+    ./scripts/Resolve-CohesionVersion.ps1 -Version 11.0.0-preview.0.ci.434  # the commit behind a version
 #>
 [CmdletBinding(DefaultParameterSetName = 'Main')]
 param(

@@ -1,12 +1,13 @@
 <Project>
 	<!--
 		The Web benchmarks are self-contained: this file deliberately does not import the repository root
-		Directory.Build.props, whose net6.0/net8.0/net9.0 targets belong to the older benchmark projects.
+		Directory.Build.props. The end-to-end harness consumes packed Cohesion SDKs and uses its own defaults
+		without the suites' BenchmarkDotNet wiring.
 		The Cohesion server takes its target framework from Assimalign.Cohesion.Sdk.Web; the ASP.NET Core
 		server and the runner take it from here.
 	-->
 	<PropertyGroup>
-		<TargetFramework>net10.0</TargetFramework>
+		<TargetFramework>net11.0</TargetFramework>
 		<Nullable>enable</Nullable>
 		<ImplicitUsings>disable</ImplicitUsings>
 		<InvariantGlobalization>true</InvariantGlobalization>

@@ -22,7 +22,7 @@ Measurements are published through the nightly workflow artifacts and dashboard;
 | Http.Sessions | 4 | Binary store-frame serialization/deserialization for four or 32 entries |
 | Http.Streaming | 2 | A 4 KiB response in one or sixteen flushed writes |
 
-Counterparts use the existing ASP.NET Core framework reference or .NET 10's framework assemblies;
+Counterparts use the existing ASP.NET Core framework reference or .NET 11's framework assemblies;
 no additional NuGet counterpart packages are required. Header inputs use shared grammar and both
 sides return typed values with parameters/ranges. Form comparisons use complete feature parsing
 to multivalue field collections, with matching values and arrival order checked in setup. SSE

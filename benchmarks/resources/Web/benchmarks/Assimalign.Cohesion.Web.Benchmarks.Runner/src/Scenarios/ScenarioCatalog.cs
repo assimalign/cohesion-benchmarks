@@ -248,7 +248,7 @@ internal static class ScenarioCatalog
             {
                 Requests = _ => [new HttpRequestTemplate("POST", "/customers") { Headers = [("Content-Type", "application/json")], Body = """{"name":"Ada","age":36}"""u8.ToArray() }],
                 ExpectBodyContains = "created Ada",
-                Note = "Cohesion validates with an ObjectValidation profile; ASP.NET Core with .NET 10's DataAnnotations validation.",
+                Note = "Cohesion validates with an ObjectValidation profile. ASP.NET Core uses .NET 11's DataAnnotations validation.",
             },
             new("validation-invalid", ServerScenarios.Validation, Feature, "A JSON body that fails validation, answered 400 with problem details.")
             {

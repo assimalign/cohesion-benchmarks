@@ -15,7 +15,7 @@
 .EXAMPLE
     ./scripts/Invoke-Benchmarks.ps1 -Area ObjectPool
     ./scripts/Invoke-Benchmarks.ps1 -Scope libraries -Profile dry
-    ./scripts/Invoke-Benchmarks.ps1 -Area Http -Profile ci -CohesionVersion 10.0.0-preview.0.pr.1663.37 -Output .artifacts\ab\after
+    ./scripts/Invoke-Benchmarks.ps1 -Area Http -Profile ci -CohesionVersion 11.0.0-preview.0.pr.1663.37 -Output .artifacts\ab\after
     ./scripts/Invoke-Benchmarks.ps1 -List -AsJson        # the CI matrix
 #>
 [CmdletBinding()]
@@ -32,8 +32,8 @@ param(
     [ValidateSet('local', 'ci', 'dry')]
     [string]$Profile = 'local',
 
-    # jit measures in-process, the whole suite. aot natively compiles and measures only the cases marked
-    # [BenchmarkCategory('Aot')] -- NativeAOT compiles one project per case, so measuring them all is not viable.
+    # jit measures the whole suite in-process. aot publishes one native executable per suite, then runs the
+    # cases marked [BenchmarkCategory('Aot')] in child processes grouped by benchmark class.
     # A suite with no marked case reports nothing on aot and still succeeds.
     [ValidateSet('jit', 'aot')]
     [string]$Runtime = 'jit',
@@ -42,7 +42,7 @@ param(
     # in Directory.Build.props.
     [string]$CohesionVersion,
 
-    # The framework to measure on. Only the monikers cohesion ships resolve (net10.0 today); see
+    # The framework to measure on. Only the monikers cohesion ships resolve (net11.0 today). See
     # BenchmarkTargetFrameworks in Directory.Build.props.
     [string]$Tfm,
 

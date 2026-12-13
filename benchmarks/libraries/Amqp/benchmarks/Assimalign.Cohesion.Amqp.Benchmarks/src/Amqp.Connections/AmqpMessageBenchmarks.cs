@@ -19,7 +19,7 @@ namespace Assimalign.Cohesion.Amqp.Benchmarks.Amqp.Connections;
 /// Encoding and decoding an AMQP 1.0 bare message (header, properties, three application properties and a
 /// 256-byte data section): the per-message cost on every send and every receive. The baseline is AMQPNetLite,
 /// the reference .NET AMQP 1.0 client (<c>Message.Encode</c> / <c>Message.Decode</c>), with the same sections.
-/// The baseline also accesses Body to force its deferred data copy, matching Cohesion's owned payload.
+/// Both decoders include a payload copy. AMQPNetLite makes its copy when Body is accessed.
 /// </summary>
 [GroupBenchmarksBy(BenchmarkLogicalGroupRule.ByCategory)]
 public class AmqpMessageBenchmarks
@@ -42,20 +42,22 @@ public class AmqpMessageBenchmarks
 
         _message = new AmqpMessage
         {
-            Durable = true,
-            Priority = 4,
-            MessageId = "order-7f3a9c2e",
-            To = "orders",
-            Subject = "order.created",
-            ContentType = "application/json",
-            CreationTime = _created,
+            Header = new AmqpHeader { Durable = true, Priority = 4 },
+            Properties = new AmqpProperties
+            {
+                MessageId = "order-7f3a9c2e",
+                To = "orders",
+                Subject = "order.created",
+                ContentType = "application/json",
+                CreationTime = _created,
+            },
             ApplicationProperties = new Dictionary<string, object?>
             {
                 ["tenant"] = "contoso",
                 ["attempt"] = 1,
                 ["priority-lane"] = true,
             },
-            DataSections = [body],
+            Body = new AmqpDataBody(body),
         };
 
         LiteApplicationProperties applicationProperties = new();
@@ -81,7 +83,7 @@ public class AmqpMessageBenchmarks
         LiteByteBuffer liteBuffer = _liteMessage.Encode();
         _liteEncoded = liteBuffer.Buffer.AsSpan(liteBuffer.Offset, liteBuffer.Length).ToArray();
 
-        if (Decode().Subject != "order.created" || Decode_AmqpNetLite().Properties.Subject != "order.created")
+        if (Decode().Properties?.Subject != "order.created" || Decode_AmqpNetLite().Properties.Subject != "order.created")
         {
             throw new InvalidOperationException("The message did not round-trip.");
         }
@@ -106,5 +108,10 @@ public class AmqpMessageBenchmarks
 
     [Benchmark]
     [BenchmarkCategory(decodeCategory)]
-    public AmqpMessage Decode() => AmqpMessageCodec.Decode(_encoded);
+    public AmqpMessage Decode()
+    {
+        AmqpMessage message = AmqpMessageCodec.Decode(_encoded);
+        GC.KeepAlive(((AmqpDataBody)message.Body!).Sections[0].ToArray());
+        return message;
+    }
 }
