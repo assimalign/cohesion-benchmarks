@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797209796236,
+  "lastUpdate": 1797209850861,
   "repoUrl": "https://github.com/assimalign/cohesion-benchmarks",
   "entries": {
     "libraries/ApplicationModel - time": [
@@ -107970,6 +107970,322 @@ window.BENCHMARK_DATA = {
             "range": "± 13.331",
             "unit": "ns",
             "extra": "cohesion 10.0.0-preview.0.ci.276 (065504ca0fe5) on GitHub Actions 1000096680\nmean 120.639 ns"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Chase Crawford",
+            "username": "dotnetcadet",
+            "email": "56458944+dotnetcadet@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "7121983f8cd735d3a8ebd8b44d990d2bd6be2e98",
+          "message": "Merge pull request #23 from assimalign/claude/project-thread-aie4m6\n\nchore(build): move the benchmarks to .NET 11",
+          "timestamp": "2026-12-13T14:48:22Z",
+          "url": "https://github.com/assimalign/cohesion-benchmarks/commit/7121983f8cd735d3a8ebd8b44d990d2bd6be2e98"
+        },
+        "date": 1797209837415,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "IdentitySubjectBenchmarks.Materialize(ClaimCount=8)",
+            "value": 144.039,
+            "range": "± 17.917",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 150.434 ns"
+          },
+          {
+            "name": "IdentitySubjectBenchmarks.Canonicalize(ClaimCount=8)",
+            "value": 204.399,
+            "range": "± 11.271",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 202.698 ns"
+          },
+          {
+            "name": "IdentitySubjectBenchmarks.HasClaim(ClaimCount=8)",
+            "value": 21.418,
+            "range": "± 1.04",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 21.56 ns"
+          },
+          {
+            "name": "IdentitySubjectBenchmarks.Materialize(ClaimCount=32)",
+            "value": 387.906,
+            "range": "± 67.988",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 378.559 ns"
+          },
+          {
+            "name": "IdentitySubjectBenchmarks.Canonicalize(ClaimCount=32)",
+            "value": 616.936,
+            "range": "± 171.56",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 681.456 ns"
+          },
+          {
+            "name": "IdentitySubjectBenchmarks.HasClaim(ClaimCount=32)",
+            "value": 102.618,
+            "range": "± 11.686",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 100.545 ns"
+          },
+          {
+            "name": "OpenIdConnectBenchmarks.MaterializeMetadata",
+            "value": 2267.25,
+            "range": "± 461.29",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 2417.734 ns"
+          },
+          {
+            "name": "OpenIdConnectBenchmarks.ValidateMetadata",
+            "value": 1113.375,
+            "range": "± 95.409",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 1112.278 ns"
+          },
+          {
+            "name": "OpenIdConnectBenchmarks.MaterializeAuthorizationRequest",
+            "value": 140.611,
+            "range": "± 29.245",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 140.857 ns"
+          },
+          {
+            "name": "OpenIdConnectBenchmarks.ValidateAuthorizationRequest",
+            "value": 164.738,
+            "range": "± 22.162",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 169.869 ns"
+          },
+          {
+            "name": "ProtocolMetadataBenchmarks.Materialize(EndpointCount=4)",
+            "value": 225.232,
+            "range": "± 15.224",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 220.877 ns"
+          },
+          {
+            "name": "ProtocolMetadataBenchmarks.Materialize(EndpointCount=16)",
+            "value": 713.43,
+            "range": "± 36.274",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 721.482 ns"
+          },
+          {
+            "name": "SamlAssertionBenchmarks.Materialize(Expired=False)",
+            "value": 358.183,
+            "range": "± 40.311",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 343.777 ns"
+          },
+          {
+            "name": "SamlAssertionBenchmarks.Validate(Expired=False)",
+            "value": 109.158,
+            "range": "± 9.258",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 109.756 ns"
+          },
+          {
+            "name": "SamlAssertionBenchmarks.Materialize(Expired=True)",
+            "value": 378.993,
+            "range": "± 52.886",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 395.075 ns"
+          },
+          {
+            "name": "SamlAssertionBenchmarks.Validate(Expired=True)",
+            "value": 206.359,
+            "range": "± 12.758",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 205.537 ns"
+          },
+          {
+            "name": "JsonWebKeyBenchmarks.Parse",
+            "value": 1517.49,
+            "range": "± 130.856",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 1550.748 ns"
+          },
+          {
+            "name": "JsonWebKeyBenchmarks.Parse_MicrosoftIdentityModel",
+            "value": 528.294,
+            "range": "± 32.724",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 539.382 ns"
+          },
+          {
+            "name": "JsonWebKeyBenchmarks.Thumbprint",
+            "value": 481.411,
+            "range": "± 16.987",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 481.729 ns"
+          },
+          {
+            "name": "JsonWebKeyBenchmarks.Thumbprint_MicrosoftIdentityModel",
+            "value": 391.067,
+            "range": "± 19.932",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 391.438 ns"
+          },
+          {
+            "name": "JsonWebTokenBenchmarks.Parse_MicrosoftIdentityModel",
+            "value": 1360.091,
+            "range": "± 123.074",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 1354.934 ns"
+          },
+          {
+            "name": "JsonWebTokenBenchmarks.Parse",
+            "value": 2291.042,
+            "range": "± 196.409",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 2382.2 ns"
+          },
+          {
+            "name": "JsonWebTokenBenchmarks.Validate_MicrosoftIdentityModel",
+            "value": 127000.265,
+            "range": "± 4157.884",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 127581.823 ns"
+          },
+          {
+            "name": "JsonWebTokenBenchmarks.Validate",
+            "value": 155143.84,
+            "range": "± 15275.379",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 158774.222 ns"
+          },
+          {
+            "name": "JsonWebTokenBenchmarks.Write_MicrosoftIdentityModel",
+            "value": 162965.042,
+            "range": "± 3754.71",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 163414.858 ns"
+          },
+          {
+            "name": "JsonWebTokenBenchmarks.Write",
+            "value": 163892.588,
+            "range": "± 3768.414",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 164753.095 ns"
+          },
+          {
+            "name": "SignatureVerificationBenchmarks.Verify(Algorithm=ES256)",
+            "value": 128480.881,
+            "range": "± 7223.369",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 130813.14 ns"
+          },
+          {
+            "name": "SignatureVerificationBenchmarks.Verify_SystemSecurityCryptography(Algorithm=ES256)",
+            "value": 133415.126,
+            "range": "± 18071.41",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 142135.279 ns"
+          },
+          {
+            "name": "SignatureVerificationBenchmarks.Verify(Algorithm=PS256)",
+            "value": 30548.048,
+            "range": "± 907.219",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 30358.86 ns"
+          },
+          {
+            "name": "SignatureVerificationBenchmarks.Verify_SystemSecurityCryptography(Algorithm=PS256)",
+            "value": 35382.619,
+            "range": "± 5274.074",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 36363.656 ns"
+          },
+          {
+            "name": "SignatureVerificationBenchmarks.Verify(Algorithm=RS256)",
+            "value": 23504.632,
+            "range": "± 1481.884",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 23706.398 ns"
+          },
+          {
+            "name": "SignatureVerificationBenchmarks.Verify_SystemSecurityCryptography(Algorithm=RS256)",
+            "value": 25512.41,
+            "range": "± 2692.62",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 25922.438 ns"
+          },
+          {
+            "name": "SignedTokenParsingBenchmarks.Parse(Algorithm=HS256)",
+            "value": 2838.523,
+            "range": "± 403.852",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 2910.897 ns"
+          },
+          {
+            "name": "SignedTokenParsingBenchmarks.Parse_MicrosoftIdentityModel(Algorithm=HS256)",
+            "value": 1303.438,
+            "range": "± 95.427",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 1325.538 ns"
+          },
+          {
+            "name": "SignedTokenParsingBenchmarks.Parse(Algorithm=RS256)",
+            "value": 2251.608,
+            "range": "± 88.405",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 2238.112 ns"
+          },
+          {
+            "name": "SignedTokenParsingBenchmarks.Parse_MicrosoftIdentityModel(Algorithm=RS256)",
+            "value": 1370.349,
+            "range": "± 147.552",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 1412.957 ns"
+          },
+          {
+            "name": "SamlTokenBenchmarks.Materialize(AttributeCount=8)",
+            "value": 1025.52,
+            "range": "± 20.358",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 1019.124 ns"
+          },
+          {
+            "name": "SamlTokenBenchmarks.Validate(AttributeCount=8)",
+            "value": 97.768,
+            "range": "± 2.111",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 98.129 ns"
+          },
+          {
+            "name": "SamlTokenBenchmarks.Materialize(AttributeCount=32)",
+            "value": 3044.781,
+            "range": "± 97.85",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 3053.794 ns"
+          },
+          {
+            "name": "SamlTokenBenchmarks.Validate(AttributeCount=32)",
+            "value": 96.221,
+            "range": "± 0.922",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 96.57 ns"
+          },
+          {
+            "name": "TokenValidationBenchmarks.Validate(Expired=False)",
+            "value": 4.499,
+            "range": "± 0.652",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 4.564 ns"
+          },
+          {
+            "name": "TokenValidationBenchmarks.Validate(Expired=True)",
+            "value": 115.928,
+            "range": "± 19.038",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339\nmean 122.971 ns"
           }
         ]
       }
