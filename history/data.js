@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797211880779,
+  "lastUpdate": 1797211883306,
   "repoUrl": "https://github.com/assimalign/cohesion-benchmarks",
   "entries": {
     "libraries/ApplicationModel - time": [
@@ -121479,6 +121479,52 @@ window.BENCHMARK_DATA = {
             "value": 22680,
             "unit": "B",
             "extra": "cohesion 10.0.0-preview.0.ci.276 (065504ca0fe5) on GitHub Actions 1000096842"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Chase Crawford",
+            "username": "dotnetcadet",
+            "email": "56458944+dotnetcadet@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "7121983f8cd735d3a8ebd8b44d990d2bd6be2e98",
+          "message": "Merge pull request #23 from assimalign/claude/project-thread-aie4m6\n\nchore(build): move the benchmarks to .NET 11",
+          "timestamp": "2026-12-13T14:48:22Z",
+          "url": "https://github.com/assimalign/cohesion-benchmarks/commit/7121983f8cd735d3a8ebd8b44d990d2bd6be2e98"
+        },
+        "date": 1797211882816,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "VpnGatewayApplicationBenchmarks.Build(ServiceCount=1) - allocated",
+            "value": 5848,
+            "unit": "B",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104539"
+          },
+          {
+            "name": "VpnGatewayApplicationBenchmarks.BuildStartStop(ServiceCount=1) - allocated",
+            "value": 7824,
+            "unit": "B",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104539"
+          },
+          {
+            "name": "VpnGatewayApplicationBenchmarks.Build(ServiceCount=16) - allocated",
+            "value": 14856,
+            "unit": "B",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104539"
+          },
+          {
+            "name": "VpnGatewayApplicationBenchmarks.BuildStartStop(ServiceCount=16) - allocated",
+            "value": 22712,
+            "unit": "B",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104539"
           }
         ]
       }
