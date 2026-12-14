@@ -19,12 +19,12 @@
 # Repository variables (Settings -> Secrets and variables -> Actions -> Variables), all optional:
 #   BENCHMARK_RUNNER                 self-hosted runner label for the Linux legs (benchmark-linux-x64)
 #   BENCHMARK_RUNNER_WINDOWS         self-hosted runner label for the Windows legs (benchmark-windows-x64)
-#                                    Used only by the weekly schedule and by pushes, and only on main; every other
-#                                    event, and every event when unset, runs on the GitHub-hosted image. The
-#                                    self-hosted machines are on Mondays 00:00-08:00 UTC only, so a push to main
-#                                    outside that window queues until Monday and fails if that is over 24 hours away.
-#                                    Their results record under their own series, "(self-hosted)", never into the
-#                                    hosted ones. macOS always runs hosted.
+#                                    Used only on main by the weekly schedule, pushes, and manual runs with
+#                                    `self-hosted` enabled. Other runs and legs without a runner label use the
+#                                    GitHub-hosted image. The self-hosted machines are scheduled to be on Mondays
+#                                    00:00-08:00 UTC. A self-hosted leg from a push queues while its runner is off
+#                                    and fails if the wait exceeds 24 hours. Self-hosted results record under
+#                                    their own series, "(self-hosted)". macOS always runs hosted.
 #   BENCHMARK_TIME_THRESHOLD        alert when median time grows past this (default 150%; shared runners are noisy)
 #   BENCHMARK_ALLOCATION_THRESHOLD   alert when allocated bytes grow past this (default 110%; allocations are exact)
 #   BENCHMARK_ALERT_USERS            "@user1,@user2" to mention in regression comments
@@ -68,11 +68,15 @@ on:
         options: [ci, dry]
         default: ci
       all-os:
-        description: Also measure on Windows and macOS, which otherwise happens only on main and on the nightly.
+        description: Also measure on Windows and macOS, which otherwise happens only on main and on the weekly schedule.
         type: boolean
         default: false
       aot:
         description: Also measure the NativeAOT leg (only the cases marked [BenchmarkCategory("Aot")]).
+        type: boolean
+        default: false
+      self-hosted:
+        description: "Run the Linux and Windows legs on the self-hosted machines (BENCHMARK_RUNNER, BENCHMARK_RUNNER_WINDOWS). Main only; start the machines first."
         type: boolean
         default: false
   repository_dispatch:
@@ -114,6 +118,7 @@ jobs:
           INPUT_AREAS: ${{ inputs.areas }}
           INPUT_ALL_OS: ${{ inputs.all-os }}
           INPUT_AOT: ${{ inputs.aot }}
+          INPUT_SELF_HOSTED: ${{ inputs.self-hosted }}
           DISPATCH_VERSION: ${{ github.event.client_payload.version }}
           LINUX_RUNNER: ${{ vars.BENCHMARK_RUNNER }}
           WINDOWS_RUNNER: ${{ vars.BENCHMARK_RUNNER_WINDOWS }}
@@ -178,11 +183,13 @@ jobs:
                     Where-Object { $_ })
           if (-not $tfms) { $tfms = @('net11.0') }
 
-          # The self-hosted machines take the Linux and Windows legs of the weekly schedule and of pushes, on main
-          # only. Pull requests, dispatches, repository_dispatch, and other branches always run hosted, and so does
-          # everything when the variables are unset. A self-hosted leg records under its own "(self-hosted)" series:
-          # its numbers are a different machine's, and mixing them into the hosted history would read as a step change.
-          $selfHosted = $env:GITHUB_REF -eq 'refs/heads/main' -and $env:EVENT -in @('schedule', 'push')
+          # On main, the weekly schedule, pushes, and manual runs with self-hosted enabled use the self-hosted
+          # machines for the Linux and Windows legs with runner labels set. Other legs use GitHub-hosted images.
+          # A self-hosted leg records under its own "(self-hosted)" series to avoid a step change in the hosted
+          # history when a benchmark runs on a different machine.
+          $selfHosted = $env:GITHUB_REF -eq 'refs/heads/main' -and
+                        ($env:EVENT -in @('schedule', 'push') -or
+                         ($env:EVENT -eq 'workflow_dispatch' -and $env:INPUT_SELF_HOSTED -eq 'true'))
 
           $osLegs = @([pscustomobject]@{ os = 'ubuntu-latest'; name = 'linux'; runner = $env:LINUX_RUNNER })
           if ($multiOs) {
@@ -250,8 +257,8 @@ jobs:
     needs: plan
     if: needs.plan.outputs.legs != '[]'
     name: ${{ matrix.leg.scope }}/${{ matrix.leg.area }} [${{ matrix.leg.id }}]
-    # Chosen per leg by the plan job: a self-hosted label for the Linux and Windows legs of the weekly schedule and
-    # of pushes to main, the hosted image for everything else.
+    # The plan job picks the runner per leg. On main, the weekly schedule, pushes, and opted-in manual runs use a
+    # self-hosted label for Linux and Windows where configured. Other legs use the hosted image.
     runs-on: ${{ matrix.leg.runs_on }}
     timeout-minutes: 90
     permissions:
