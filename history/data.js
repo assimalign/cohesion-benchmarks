@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797210207952,
+  "lastUpdate": 1797210210362,
   "repoUrl": "https://github.com/assimalign/cohesion-benchmarks",
   "entries": {
     "libraries/ApplicationModel - time": [
@@ -83943,6 +83943,202 @@ window.BENCHMARK_DATA = {
             "value": 240,
             "unit": "B",
             "extra": "cohesion 10.0.0-preview.0.ci.276 (065504ca0fe5) on GitHub Actions 1000096731"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Chase Crawford",
+            "username": "dotnetcadet",
+            "email": "56458944+dotnetcadet@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "7121983f8cd735d3a8ebd8b44d990d2bd6be2e98",
+          "message": "Merge pull request #23 from assimalign/claude/project-thread-aie4m6\n\nchore(build): move the benchmarks to .NET 11",
+          "timestamp": "2026-12-13T14:48:22Z",
+          "url": "https://github.com/assimalign/cohesion-benchmarks/commit/7121983f8cd735d3a8ebd8b44d990d2bd6be2e98"
+        },
+        "date": 1797210210003,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "CircuitBreakerPipelineBenchmarks.Execute_Polly - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104384"
+          },
+          {
+            "name": "CircuitBreakerPipelineBenchmarks.Execute - allocated",
+            "value": 200,
+            "unit": "B",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104384"
+          },
+          {
+            "name": "OpenCircuitBenchmarks.Reject - allocated",
+            "value": 2840,
+            "unit": "B",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104384"
+          },
+          {
+            "name": "CompositionBenchmarks.FirstSuccess(StrategyCount=2) - allocated",
+            "value": 112,
+            "unit": "B",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104384"
+          },
+          {
+            "name": "CompositionBenchmarks.LastSuccess(StrategyCount=2) - allocated",
+            "value": 16779156,
+            "unit": "B",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104384"
+          },
+          {
+            "name": "CompositionBenchmarks.FirstSuccess(StrategyCount=4) - allocated",
+            "value": 112,
+            "unit": "B",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104384"
+          },
+          {
+            "name": "CompositionBenchmarks.LastSuccess(StrategyCount=4) - allocated",
+            "value": 50336057,
+            "unit": "B",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104384"
+          },
+          {
+            "name": "FallbackPipelineBenchmarks.HandledFailure - allocated",
+            "value": 976,
+            "unit": "B",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104384"
+          },
+          {
+            "name": "FallbackPipelineBenchmarks.HandledFailure_Polly - allocated",
+            "value": 864,
+            "unit": "B",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104384"
+          },
+          {
+            "name": "FallbackPipelineBenchmarks.Success - allocated",
+            "value": 112,
+            "unit": "B",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104384"
+          },
+          {
+            "name": "FallbackPipelineBenchmarks.Success_Polly - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104384"
+          },
+          {
+            "name": "HedgingPipelineBenchmarks.Execute - allocated",
+            "value": 1016,
+            "unit": "B",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104384"
+          },
+          {
+            "name": "HedgingPipelineBenchmarks.Execute_Polly - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104384"
+          },
+          {
+            "name": "RateLimiterPipelineBenchmarks.Execute - allocated",
+            "value": 240,
+            "unit": "B",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104384"
+          },
+          {
+            "name": "RateLimiterPipelineBenchmarks.Execute_SystemThreadingRateLimiting - allocated",
+            "value": 40,
+            "unit": "B",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104384"
+          },
+          {
+            "name": "RateLimiterPipelineBenchmarks.ExecuteSync - allocated",
+            "value": 328,
+            "unit": "B",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104384"
+          },
+          {
+            "name": "RateLimiterPipelineBenchmarks.ExecuteSync_SystemThreadingRateLimiting - allocated",
+            "value": 40,
+            "unit": "B",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104384"
+          },
+          {
+            "name": "ImmediateRetryBenchmarks.Execute(Failures=0) - allocated",
+            "value": 112,
+            "unit": "B",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104384"
+          },
+          {
+            "name": "ImmediateRetryBenchmarks.Execute_Polly(Failures=0) - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104384"
+          },
+          {
+            "name": "ImmediateRetryBenchmarks.Execute(Failures=1) - allocated",
+            "value": 136,
+            "unit": "B",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104384"
+          },
+          {
+            "name": "ImmediateRetryBenchmarks.Execute_Polly(Failures=1) - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104384"
+          },
+          {
+            "name": "ImmediateRetryBenchmarks.Execute(Failures=3) - allocated",
+            "value": 184,
+            "unit": "B",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104384"
+          },
+          {
+            "name": "ImmediateRetryBenchmarks.Execute_Polly(Failures=3) - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104384"
+          },
+          {
+            "name": "RetryPipelineBenchmarks.Execute_Polly - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104384"
+          },
+          {
+            "name": "RetryPipelineBenchmarks.Execute - allocated",
+            "value": 112,
+            "unit": "B",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104384"
+          },
+          {
+            "name": "TimeoutCompletionBenchmarks.ExecuteVoid - allocated",
+            "value": 216,
+            "unit": "B",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104384"
+          },
+          {
+            "name": "TimeoutCompletionBenchmarks.ExecuteAsyncValue - allocated",
+            "value": 1510,
+            "unit": "B",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104384"
+          },
+          {
+            "name": "TimeoutPipelineBenchmarks.Execute_Polly - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104384"
+          },
+          {
+            "name": "TimeoutPipelineBenchmarks.Execute - allocated",
+            "value": 240,
+            "unit": "B",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104384"
           }
         ]
       }
