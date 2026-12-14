@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797211646660,
+  "lastUpdate": 1797211677363,
   "repoUrl": "https://github.com/assimalign/cohesion-benchmarks",
   "entries": {
     "libraries/ApplicationModel - time": [
@@ -116271,6 +116271,294 @@ window.BENCHMARK_DATA = {
             "range": "± 2398.256",
             "unit": "ns",
             "extra": "cohesion 10.0.0-preview.0.ci.276 (065504ca0fe5) on GitHub Actions 1000096813\nmean 33311.111 ns"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Chase Crawford",
+            "username": "dotnetcadet",
+            "email": "56458944+dotnetcadet@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "7121983f8cd735d3a8ebd8b44d990d2bd6be2e98",
+          "message": "Merge pull request #23 from assimalign/claude/project-thread-aie4m6\n\nchore(build): move the benchmarks to .NET 11",
+          "timestamp": "2026-12-13T14:48:22Z",
+          "url": "https://github.com/assimalign/cohesion-benchmarks/commit/7121983f8cd735d3a8ebd8b44d990d2bd6be2e98"
+        },
+        "date": 1797211664362,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "CrontabBenchmarks.NextOccurrence_Cronos(Expression=*/5 * * * *)",
+            "value": 19.556,
+            "range": "± 0.252",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104528\nmean 19.677 ns"
+          },
+          {
+            "name": "CrontabBenchmarks.NextOccurrence(Expression=*/5 * * * *)",
+            "value": 126.411,
+            "range": "± 1.534",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104528\nmean 126.886 ns"
+          },
+          {
+            "name": "CrontabBenchmarks.NextOccurrence_Cronos(Expression=0 9 * * 1-5)",
+            "value": 43.394,
+            "range": "± 0.644",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104528\nmean 43.668 ns"
+          },
+          {
+            "name": "CrontabBenchmarks.NextOccurrence(Expression=0 9 * * 1-5)",
+            "value": 729.17,
+            "range": "± 25.356",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104528\nmean 739.618 ns"
+          },
+          {
+            "name": "CrontabBenchmarks.Parse_Cronos(Expression=*/5 * * * *)",
+            "value": 20.062,
+            "range": "± 3.969",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104528\nmean 20.281 ns"
+          },
+          {
+            "name": "CrontabBenchmarks.Parse(Expression=*/5 * * * *)",
+            "value": 1671.025,
+            "range": "± 22.072",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104528\nmean 1673.9 ns"
+          },
+          {
+            "name": "CrontabBenchmarks.Parse_Cronos(Expression=0 9 * * 1-5)",
+            "value": 32.643,
+            "range": "± 2.71",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104528\nmean 32.957 ns"
+          },
+          {
+            "name": "CrontabBenchmarks.Parse(Expression=0 9 * * 1-5)",
+            "value": 1211.637,
+            "range": "± 39.291",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104528\nmean 1194.166 ns"
+          },
+          {
+            "name": "ProviderBenchmarks.Lookup(Trigger=Cron)",
+            "value": 2.172,
+            "range": "± 0.025",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104528\nmean 2.185 ns"
+          },
+          {
+            "name": "ProviderBenchmarks.ValidateEnabledJob(Trigger=Cron)",
+            "value": 38.357,
+            "range": "± 0.27",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104528\nmean 38.493 ns"
+          },
+          {
+            "name": "ProviderBenchmarks.DisableAndEnable(Trigger=Cron)",
+            "value": 119.531,
+            "range": "± 0.48",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104528\nmean 119.675 ns"
+          },
+          {
+            "name": "ProviderBenchmarks.Lookup(Trigger=Timer)",
+            "value": 3.396,
+            "range": "± 0.08",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104528\nmean 3.4 ns"
+          },
+          {
+            "name": "ProviderBenchmarks.ValidateEnabledJob(Trigger=Timer)",
+            "value": 39.104,
+            "range": "± 0.439",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104528\nmean 39.317 ns"
+          },
+          {
+            "name": "ProviderBenchmarks.DisableAndEnable(Trigger=Timer)",
+            "value": 126.141,
+            "range": "± 1.246",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104528\nmean 126.38 ns"
+          },
+          {
+            "name": "WindowBenchmarks.Evaluate(Expression=*/5 * * * *&Days=1)",
+            "value": 31375.32,
+            "range": "± 362.13",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104528\nmean 31404.306 ns"
+          },
+          {
+            "name": "WindowBenchmarks.Evaluate_Cronos(Expression=*/5 * * * *&Days=1)",
+            "value": 28637.866,
+            "range": "± 306.288",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104528\nmean 28759.663 ns"
+          },
+          {
+            "name": "WindowBenchmarks.Evaluate(Expression=*/5 * * * *&Days=7)",
+            "value": 291728.223,
+            "range": "± 4157.45",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104528\nmean 291606.666 ns"
+          },
+          {
+            "name": "WindowBenchmarks.Evaluate_Cronos(Expression=*/5 * * * *&Days=7)",
+            "value": 209191.553,
+            "range": "± 4177.246",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104528\nmean 207826.72 ns"
+          },
+          {
+            "name": "WindowBenchmarks.Evaluate(Expression=0 9 * * 1-5&Days=1)",
+            "value": 20532.111,
+            "range": "± 203.77",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104528\nmean 20588.135 ns"
+          },
+          {
+            "name": "WindowBenchmarks.Evaluate_Cronos(Expression=0 9 * * 1-5&Days=1)",
+            "value": 53355.42,
+            "range": "± 508.302",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104528\nmean 53370.144 ns"
+          },
+          {
+            "name": "WindowBenchmarks.Evaluate(Expression=0 9 * * 1-5&Days=7)",
+            "value": 150446.265,
+            "range": "± 1425.068",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104528\nmean 150704.964 ns"
+          },
+          {
+            "name": "WindowBenchmarks.Evaluate_Cronos(Expression=0 9 * * 1-5&Days=7)",
+            "value": 329252.148,
+            "range": "± 7197.575",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104528\nmean 327085.663 ns"
+          },
+          {
+            "name": "WindowBenchmarks.Occurrences(Expression=*/5 * * * *&Days=1)",
+            "value": 36902.823,
+            "range": "± 669.133",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104528\nmean 37016.611 ns"
+          },
+          {
+            "name": "WindowBenchmarks.Occurrences_Cronos(Expression=*/5 * * * *&Days=1)",
+            "value": 6144.567,
+            "range": "± 88.062",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104528\nmean 6145.644 ns"
+          },
+          {
+            "name": "WindowBenchmarks.Occurrences(Expression=*/5 * * * *&Days=7)",
+            "value": 336354.59,
+            "range": "± 3270.471",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104528\nmean 335685.778 ns"
+          },
+          {
+            "name": "WindowBenchmarks.Occurrences_Cronos(Expression=*/5 * * * *&Days=7)",
+            "value": 42922.061,
+            "range": "± 1036.013",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104528\nmean 42771.794 ns"
+          },
+          {
+            "name": "WindowBenchmarks.Occurrences(Expression=0 9 * * 1-5&Days=1)",
+            "value": 2179.878,
+            "range": "± 19.404",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104528\nmean 2177.811 ns"
+          },
+          {
+            "name": "WindowBenchmarks.Occurrences_Cronos(Expression=0 9 * * 1-5&Days=1)",
+            "value": 70.629,
+            "range": "± 0.539",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104528\nmean 70.86 ns"
+          },
+          {
+            "name": "WindowBenchmarks.Occurrences(Expression=0 9 * * 1-5&Days=7)",
+            "value": 9378.258,
+            "range": "± 74.792",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104528\nmean 9395.102 ns"
+          },
+          {
+            "name": "WindowBenchmarks.Occurrences_Cronos(Expression=0 9 * * 1-5&Days=7)",
+            "value": 191.669,
+            "range": "± 1.324",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104528\nmean 192.244 ns"
+          },
+          {
+            "name": "RegistryBenchmarks.RegisterExisting(Jobs=1)",
+            "value": 550,
+            "range": "± 67.104",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104528\nmean 581.579 ns"
+          },
+          {
+            "name": "RegistryBenchmarks.RegisterBatch(Jobs=1)",
+            "value": 600,
+            "range": "± 45.774",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104528\nmean 573.333 ns"
+          },
+          {
+            "name": "RegistryBenchmarks.RegisterExisting(Jobs=64)",
+            "value": 600,
+            "range": "± 43.724",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104528\nmean 576.471 ns"
+          },
+          {
+            "name": "RegistryBenchmarks.RegisterBatch(Jobs=64)",
+            "value": 12100,
+            "range": "± 125.237",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104528\nmean 12110 ns"
+          },
+          {
+            "name": "DispatchBenchmarks.Dispatch(Trigger=Cron&Occurrences=1)",
+            "value": 15900,
+            "range": "± 1236.486",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104528\nmean 15747.059 ns"
+          },
+          {
+            "name": "DispatchBenchmarks.Dispatch(Trigger=Cron&Occurrences=16)",
+            "value": 33100,
+            "range": "± 2358.312",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104528\nmean 32494.737 ns"
+          },
+          {
+            "name": "DispatchBenchmarks.Dispatch(Trigger=Timer&Occurrences=1)",
+            "value": 6900,
+            "range": "± 387.203",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104528\nmean 6964.706 ns"
+          },
+          {
+            "name": "DispatchBenchmarks.Dispatch(Trigger=Timer&Occurrences=16)",
+            "value": 24700,
+            "range": "± 1952.675",
+            "unit": "ns",
+            "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104528\nmean 25250 ns"
           }
         ]
       }
