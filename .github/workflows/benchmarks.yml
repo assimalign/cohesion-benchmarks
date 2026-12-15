@@ -19,12 +19,13 @@
 # Repository variables (Settings -> Secrets and variables -> Actions -> Variables), all optional:
 #   BENCHMARK_RUNNER                 self-hosted runner label for the Linux legs (benchmark-linux-x64)
 #   BENCHMARK_RUNNER_WINDOWS         self-hosted runner label for the Windows legs (benchmark-windows-x64)
-#                                    Used only on main by the weekly schedule, pushes, and manual runs with
+#                                    Used only on main by the weekly schedule and by manual runs with
 #                                    `self-hosted` enabled. Other runs and legs without a runner label use the
 #                                    GitHub-hosted image. The self-hosted machines are scheduled to be on Mondays
-#                                    00:00-08:00 UTC. A self-hosted leg from a push queues while its runner is off
-#                                    and fails if the wait exceeds 24 hours. Self-hosted results record under
-#                                    their own series, "(self-hosted)". macOS always runs hosted.
+#                                    00:00-08:00 UTC. A self-hosted leg queues while its runner is off and fails
+#                                    if the wait exceeds 24 hours. Self-hosted results record under their own
+#                                    series, "(self-hosted)". Pushes only check the suites (`dry`), so they stay on
+#                                    the hosted image rather than wait for the machines.
 #   BENCHMARK_TIME_THRESHOLD        alert when median time grows past this (default 150%; shared runners are noisy)
 #   BENCHMARK_ALLOCATION_THRESHOLD   alert when allocated bytes grow past this (default 110%; allocations are exact)
 #   BENCHMARK_ALERT_USERS            "@user1,@user2" to mention in regression comments
@@ -51,9 +52,11 @@ on:
       - "nuget.config"
       - ".github/workflows/benchmarks.yml"
   schedule:
-    # Mondays, inside the self-hosted runners' 02:00-08:00 UTC measuring window; off the top of the hour, when
-    # GitHub delays scheduled runs.
-    - cron: "17 2 * * 1"
+    # Sundays 12:17 UTC, twelve hours before the self-hosted machines start (Mondays 00:00-08:00 UTC). GitHub
+    # started every scheduled run from 2026-10-26 to 2026-12-14 between 7 and 15 hours late, always after the
+    # machines had stopped, so no weekly run reached them. Starting early queues the legs before the machines
+    # boot; they pick them up at 00:00. A leg still queued 24 hours after the run starts fails.
+    - cron: "17 12 * * 0"
   workflow_dispatch:
     inputs:
       cohesion-version:
@@ -68,7 +71,7 @@ on:
         options: [ci, dry]
         default: ci
       all-os:
-        description: Also measure on Windows and macOS, which otherwise happens only on main and on the weekly schedule.
+        description: Also measure on Windows, which otherwise happens only on main and on the weekly schedule.
         type: boolean
         default: false
       aot:
@@ -183,18 +186,20 @@ jobs:
                     Where-Object { $_ })
           if (-not $tfms) { $tfms = @('net11.0') }
 
-          # On main, the weekly schedule, pushes, and manual runs with self-hosted enabled use the self-hosted
-          # machines for the Linux and Windows legs with runner labels set. Other legs use GitHub-hosted images.
+          # On main, the weekly schedule and manual runs with self-hosted enabled use the self-hosted machines for
+          # the Linux and Windows legs with runner labels set. Other legs use GitHub-hosted images. A push only runs
+          # the `dry` profile, so it does not wait for the machines.
           # A self-hosted leg records under its own "(self-hosted)" series to avoid a step change in the hosted
           # history when a benchmark runs on a different machine.
           $selfHosted = $env:GITHUB_REF -eq 'refs/heads/main' -and
-                        ($env:EVENT -in @('schedule', 'push') -or
+                        ($env:EVENT -eq 'schedule' -or
                          ($env:EVENT -eq 'workflow_dispatch' -and $env:INPUT_SELF_HOSTED -eq 'true'))
 
           $osLegs = @([pscustomobject]@{ os = 'ubuntu-latest'; name = 'linux'; runner = $env:LINUX_RUNNER })
           if ($multiOs) {
+            # macOS was removed on 2026-12-14: no self-hosted machine can run it, and its hosted numbers were too
+            # noisy to compare week to week. Its recorded history stays on gh-pages.
             $osLegs += [pscustomobject]@{ os = 'windows-latest'; name = 'windows'; runner = $env:WINDOWS_RUNNER }
-            $osLegs += [pscustomobject]@{ os = 'macos-latest';   name = 'macos';   runner = '' }
           }
 
           # NativeAOT adds a native publish, so it runs only where a case opted in, and only on
@@ -257,7 +262,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.legs != '[]'
     name: ${{ matrix.leg.scope }}/${{ matrix.leg.area }} [${{ matrix.leg.id }}]
-    # The plan job picks the runner per leg. On main, the weekly schedule, pushes, and opted-in manual runs use a
+    # The plan job picks the runner per leg. On main, the weekly schedule and opted-in manual runs use a
     # self-hosted label for Linux and Windows where configured. Other legs use the hosted image.
     runs-on: ${{ matrix.leg.runs_on }}
     timeout-minutes: 90
@@ -266,7 +271,7 @@ jobs:
       packages: read
     strategy:
       fail-fast: false
-      # The organization's plan runs at most 20 jobs at once, 5 of them macOS; a full main run is over a hundred
+      # The organization's plan runs at most 20 jobs at once; a full main run is about eighty
       # legs, so cap the fan-out rather than letting the queue decide which areas get measured first.
       max-parallel: 12
       matrix:

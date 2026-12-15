@@ -28,12 +28,12 @@ The suites measure the Cohesion packages cohesion's CI publishes to the Assimali
 ([CONVENTIONS.md](CONVENTIONS.md#referencing-cohesion)). No cohesion checkout is needed.
 
 CI ([benchmarks.yml](.github/workflows/benchmarks.yml)) checks every suite on pull requests, measures the newest
-cohesion `main` build nightly, keeps time and allocation history on the `gh-pages` branch, and fails on a regression.
+cohesion `main` build weekly, keeps time and allocation history on the `gh-pages` branch, and fails on a regression.
 
 Raw results are uploaded as [workflow run artifacts](https://github.com/assimalign/cohesion-benchmarks/actions/workflows/benchmarks.yml).
 Do not commit `results/` folders or exported measurements; local results are git-ignored.
 
-On `main` and on the nightly it measures each suite on **Linux, Windows and macOS**, plus a **NativeAOT** leg of
+On `main` and on the weekly run it measures each suite on **Linux and Windows**, plus a **NativeAOT** leg of
 the cases that opt into it; pull requests measure Linux only. Each leg records its own history series and is
 compared only against itself — see [Legs](CONVENTIONS.md#legs-operating-system-framework-and-runtime).
 
