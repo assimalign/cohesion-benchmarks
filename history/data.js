@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797618342759,
+  "lastUpdate": 1797618772036,
   "repoUrl": "https://github.com/assimalign/cohesion-benchmarks",
   "entries": {
     "libraries/ApplicationModel - time": [
@@ -71045,6 +71045,252 @@ window.BENCHMARK_DATA = {
             "range": "± 175.034",
             "unit": "ns",
             "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104355\nmean 1869.099 ns"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Chase Crawford",
+            "username": "dotnetcadet",
+            "email": "56458944+dotnetcadet@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "5ef47a3aa8cd7b6db98dda80c142d811fb0b15e0",
+          "message": "Merge pull request #24 from assimalign/claude/project-thread-aie4m6\n\nci(benchmarks): GitHub-hosted runners, weekly on Sundays, no macOS; pin cohesion ci.777",
+          "timestamp": "2026-12-18T17:51:10Z",
+          "url": "https://github.com/assimalign/cohesion-benchmarks/commit/5ef47a3aa8cd7b6db98dda80c142d811fb0b15e0"
+        },
+        "date": 1797618754931,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "CollectionMappingBenchmarks.MapCollection(Count=1)",
+            "value": 89.376,
+            "range": "± 8.091",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107514\nmean 87.95 ns"
+          },
+          {
+            "name": "CollectionMappingBenchmarks.MapCollection_AutoMapper(Count=1)",
+            "value": 79.398,
+            "range": "± 6.196",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107514\nmean 79.393 ns"
+          },
+          {
+            "name": "CollectionMappingBenchmarks.MapCollection(Count=100)",
+            "value": 5728.842,
+            "range": "± 554.097",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107514\nmean 5687.527 ns"
+          },
+          {
+            "name": "CollectionMappingBenchmarks.MapCollection_AutoMapper(Count=100)",
+            "value": 1499.909,
+            "range": "± 166.386",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107514\nmean 1464.321 ns"
+          },
+          {
+            "name": "MapperBenchmarks.MapFlat_AutoMapper",
+            "value": 60.267,
+            "range": "± 8.033",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107514\nmean 60.616 ns"
+          },
+          {
+            "name": "MapperBenchmarks.MapFlat",
+            "value": 92.768,
+            "range": "± 7.786",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107514\nmean 94.111 ns"
+          },
+          {
+            "name": "MapperBenchmarks.MapNested_AutoMapper",
+            "value": 256.756,
+            "range": "± 37.396",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107514\nmean 273.462 ns"
+          },
+          {
+            "name": "MapperBenchmarks.MapNested",
+            "value": 717.602,
+            "range": "± 44.659",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107514\nmean 714.429 ns"
+          },
+          {
+            "name": "MappingCallbackBenchmarks.MapCallback(Mode=ContextCallback)",
+            "value": 21.268,
+            "range": "± 2.925",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107514\nmean 23.291 ns"
+          },
+          {
+            "name": "MappingCallbackBenchmarks.MapCallback_AutoMapper(Mode=ContextCallback)",
+            "value": 33.702,
+            "range": "± 2.228",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107514\nmean 34.067 ns"
+          },
+          {
+            "name": "MappingCallbackBenchmarks.MapCallback(Mode=CustomProfile)",
+            "value": 43.275,
+            "range": "± 4.077",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107514\nmean 43.82 ns"
+          },
+          {
+            "name": "MappingCallbackBenchmarks.MapCallback_AutoMapper(Mode=CustomProfile)",
+            "value": 33.34,
+            "range": "± 0.915",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107514\nmean 33.685 ns"
+          },
+          {
+            "name": "MappingCallbackBenchmarks.MapCallback(Mode=OverriddenProfile)",
+            "value": 43.121,
+            "range": "± 2.172",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107514\nmean 42.866 ns"
+          },
+          {
+            "name": "MappingCallbackBenchmarks.MapCallback_AutoMapper(Mode=OverriddenProfile)",
+            "value": 34.308,
+            "range": "± 1.135",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107514\nmean 34.191 ns"
+          },
+          {
+            "name": "MappingCallbackBenchmarks.MapCallback(Mode=TypedCallback)",
+            "value": 11.23,
+            "range": "± 0.529",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107514\nmean 11.359 ns"
+          },
+          {
+            "name": "MappingCallbackBenchmarks.MapCallback_AutoMapper(Mode=TypedCallback)",
+            "value": 34.248,
+            "range": "± 1.634",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107514\nmean 34.182 ns"
+          },
+          {
+            "name": "MappingConfigurationBenchmarks.Configure(Graph=False)",
+            "value": 104.119,
+            "range": "± 2.529",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107514\nmean 104.218 ns"
+          },
+          {
+            "name": "MappingConfigurationBenchmarks.Configure_AutoMapper(Graph=False)",
+            "value": 94584.183,
+            "range": "± 4658.307",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107514\nmean 95267.156 ns"
+          },
+          {
+            "name": "MappingConfigurationBenchmarks.Configure(Graph=True)",
+            "value": 367.926,
+            "range": "± 21.618",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107514\nmean 375.049 ns"
+          },
+          {
+            "name": "MappingConfigurationBenchmarks.Configure_AutoMapper(Graph=True)",
+            "value": 158387.97,
+            "range": "± 8196.148",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107514\nmean 160599.163 ns"
+          },
+          {
+            "name": "MappingConfigurationBenchmarks.ConfigureAndMap(Graph=False)",
+            "value": 160.729,
+            "range": "± 10.613",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107514\nmean 160.157 ns"
+          },
+          {
+            "name": "MappingConfigurationBenchmarks.ConfigureAndMap_AutoMapper(Graph=False)",
+            "value": 281743.368,
+            "range": "± 22892.488",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107514\nmean 278043.385 ns"
+          },
+          {
+            "name": "MappingConfigurationBenchmarks.ConfigureAndMap(Graph=True)",
+            "value": 1352.997,
+            "range": "± 39.862",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107514\nmean 1374.096 ns"
+          },
+          {
+            "name": "MappingConfigurationBenchmarks.ConfigureAndMap_AutoMapper(Graph=True)",
+            "value": 1460357.016,
+            "range": "± 70048.597",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107514\nmean 1494309.116 ns"
+          },
+          {
+            "name": "MappingDispatchBenchmarks.MapExisting",
+            "value": 26.659,
+            "range": "± 1.278",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107514\nmean 26.388 ns"
+          },
+          {
+            "name": "MappingDispatchBenchmarks.MapExisting_AutoMapper",
+            "value": 31.842,
+            "range": "± 0.218",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107514\nmean 31.926 ns"
+          },
+          {
+            "name": "MappingDispatchBenchmarks.MapRuntime",
+            "value": 37.417,
+            "range": "± 2.087",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107514\nmean 38.506 ns"
+          },
+          {
+            "name": "MappingDispatchBenchmarks.MapRuntime_AutoMapper",
+            "value": 58.083,
+            "range": "± 1.476",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107514\nmean 57.879 ns"
+          },
+          {
+            "name": "NestedMappingBenchmarks.MapGraph(Items=1)",
+            "value": 348.21,
+            "range": "± 2.686",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107514\nmean 348.528 ns"
+          },
+          {
+            "name": "NestedMappingBenchmarks.MapGraph_AutoMapper(Items=1)",
+            "value": 87.159,
+            "range": "± 5.446",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107514\nmean 88.757 ns"
+          },
+          {
+            "name": "NestedMappingBenchmarks.MapGraph(Items=100)",
+            "value": 6534.034,
+            "range": "± 184.243",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107514\nmean 6549.967 ns"
+          },
+          {
+            "name": "NestedMappingBenchmarks.MapGraph_AutoMapper(Items=100)",
+            "value": 1197.765,
+            "range": "± 53.615",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107514\nmean 1223.232 ns"
           }
         ]
       }
