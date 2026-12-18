@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797212002892,
+  "lastUpdate": 1797616359752,
   "repoUrl": "https://github.com/assimalign/cohesion-benchmarks",
   "entries": {
     "libraries/ApplicationModel - time": [
@@ -127119,6 +127119,254 @@ window.BENCHMARK_DATA = {
             "value": 2384,
             "unit": "B",
             "extra": "cohesion 10.0.0-preview.0.ci.273 (9b3431a7d6cb) on GitHub Actions 1000096276"
+          }
+        ]
+      }
+    ],
+    "libraries/Amqp (self-hosted) - time": [
+      {
+        "commit": {
+          "author": {
+            "name": "Chase Crawford",
+            "username": "dotnetcadet",
+            "email": "56458944+dotnetcadet@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "5ef47a3aa8cd7b6db98dda80c142d811fb0b15e0",
+          "message": "Merge pull request #24 from assimalign/claude/project-thread-aie4m6\n\nci(benchmarks): GitHub-hosted runners, weekly on Sundays, no macOS; pin cohesion ci.777",
+          "timestamp": "2026-12-18T17:51:10Z",
+          "url": "https://github.com/assimalign/cohesion-benchmarks/commit/5ef47a3aa8cd7b6db98dda80c142d811fb0b15e0"
+        },
+        "date": 1797616340772,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "AmqpDataMessageBenchmarks.Decode(PayloadSize=64)",
+            "value": 30.265,
+            "range": "± 0.448",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107466\nmean 30.319 ns"
+          },
+          {
+            "name": "AmqpDataMessageBenchmarks.Decode_AmqpNetLite(PayloadSize=64)",
+            "value": 28.186,
+            "range": "± 0.292",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107466\nmean 28.156 ns"
+          },
+          {
+            "name": "AmqpDataMessageBenchmarks.Decode(PayloadSize=16384)",
+            "value": 548.533,
+            "range": "± 93.074",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107466\nmean 486.779 ns"
+          },
+          {
+            "name": "AmqpDataMessageBenchmarks.Decode_AmqpNetLite(PayloadSize=16384)",
+            "value": 332.859,
+            "range": "± 4.077",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107466\nmean 334.239 ns"
+          },
+          {
+            "name": "AmqpDataMessageBenchmarks.Encode(PayloadSize=64)",
+            "value": 27.624,
+            "range": "± 0.364",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107466\nmean 27.613 ns"
+          },
+          {
+            "name": "AmqpDataMessageBenchmarks.Encode_AmqpNetLite(PayloadSize=64)",
+            "value": 16.279,
+            "range": "± 0.261",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107466\nmean 16.273 ns"
+          },
+          {
+            "name": "AmqpDataMessageBenchmarks.Encode(PayloadSize=16384)",
+            "value": 478.44,
+            "range": "± 5.081",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107466\nmean 478.626 ns"
+          },
+          {
+            "name": "AmqpDataMessageBenchmarks.Encode_AmqpNetLite(PayloadSize=16384)",
+            "value": 342.403,
+            "range": "± 4.057",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107466\nmean 342.452 ns"
+          },
+          {
+            "name": "AmqpMessageBenchmarks.Decode_AmqpNetLite",
+            "value": 276.74,
+            "range": "± 5.845",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107466\nmean 278.038 ns"
+          },
+          {
+            "name": "AmqpMessageBenchmarks.Decode",
+            "value": 243.023,
+            "range": "± 5.022",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107466\nmean 244.777 ns"
+          },
+          {
+            "name": "AmqpMessageBenchmarks.Encode_AmqpNetLite",
+            "value": 305.802,
+            "range": "± 3.855",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107466\nmean 306.305 ns"
+          },
+          {
+            "name": "AmqpMessageBenchmarks.Encode",
+            "value": 217.887,
+            "range": "± 2.236",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107466\nmean 218.147 ns"
+          },
+          {
+            "name": "AmqpMessageSectionBenchmarks.Decode(Sections=Annotations)",
+            "value": 200.766,
+            "range": "± 2.303",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107466\nmean 200.846 ns"
+          },
+          {
+            "name": "AmqpMessageSectionBenchmarks.Decode_AmqpNetLite(Sections=Annotations)",
+            "value": 286.021,
+            "range": "± 2.895",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107466\nmean 285.961 ns"
+          },
+          {
+            "name": "AmqpMessageSectionBenchmarks.Decode(Sections=Sequence)",
+            "value": 83.739,
+            "range": "± 0.82",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107466\nmean 83.788 ns"
+          },
+          {
+            "name": "AmqpMessageSectionBenchmarks.Decode_AmqpNetLite(Sections=Sequence)",
+            "value": 71.645,
+            "range": "± 0.629",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107466\nmean 71.849 ns"
+          },
+          {
+            "name": "AmqpMessageSectionBenchmarks.Encode(Sections=Annotations)",
+            "value": 150.755,
+            "range": "± 2.328",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107466\nmean 151.458 ns"
+          },
+          {
+            "name": "AmqpMessageSectionBenchmarks.Encode_AmqpNetLite(Sections=Annotations)",
+            "value": 310.067,
+            "range": "± 5.653",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107466\nmean 310.91 ns"
+          },
+          {
+            "name": "AmqpMessageSectionBenchmarks.Encode(Sections=Sequence)",
+            "value": 73.084,
+            "range": "± 1.089",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107466\nmean 72.689 ns"
+          },
+          {
+            "name": "AmqpMessageSectionBenchmarks.Encode_AmqpNetLite(Sections=Sequence)",
+            "value": 93.878,
+            "range": "± 1.984",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107466\nmean 94.143 ns"
+          },
+          {
+            "name": "AmqpValueBenchmarks.Decode(Shape=Nested)",
+            "value": 489.842,
+            "range": "± 7.679",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107466\nmean 490.167 ns"
+          },
+          {
+            "name": "AmqpValueBenchmarks.Decode_AmqpNetLite(Shape=Nested)",
+            "value": 525.888,
+            "range": "± 5.692",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107466\nmean 526.774 ns"
+          },
+          {
+            "name": "AmqpValueBenchmarks.Decode(Shape=Numeric)",
+            "value": 154.062,
+            "range": "± 2.582",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107466\nmean 153.681 ns"
+          },
+          {
+            "name": "AmqpValueBenchmarks.Decode_AmqpNetLite(Shape=Numeric)",
+            "value": 182.368,
+            "range": "± 5.347",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107466\nmean 182.984 ns"
+          },
+          {
+            "name": "AmqpValueBenchmarks.Decode(Shape=TextBinary)",
+            "value": 160.922,
+            "range": "± 2.959",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107466\nmean 161.418 ns"
+          },
+          {
+            "name": "AmqpValueBenchmarks.Decode_AmqpNetLite(Shape=TextBinary)",
+            "value": 151.274,
+            "range": "± 3.758",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107466\nmean 151.486 ns"
+          },
+          {
+            "name": "AmqpValueBenchmarks.Encode(Shape=Nested)",
+            "value": 536.819,
+            "range": "± 9.038",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107466\nmean 538.781 ns"
+          },
+          {
+            "name": "AmqpValueBenchmarks.Encode_AmqpNetLite(Shape=Nested)",
+            "value": 649.252,
+            "range": "± 7.306",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107466\nmean 651.788 ns"
+          },
+          {
+            "name": "AmqpValueBenchmarks.Encode(Shape=Numeric)",
+            "value": 137.621,
+            "range": "± 1.601",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107466\nmean 137.757 ns"
+          },
+          {
+            "name": "AmqpValueBenchmarks.Encode_AmqpNetLite(Shape=Numeric)",
+            "value": 194.465,
+            "range": "± 2.154",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107466\nmean 194.903 ns"
+          },
+          {
+            "name": "AmqpValueBenchmarks.Encode(Shape=TextBinary)",
+            "value": 202.306,
+            "range": "± 2.773",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107466\nmean 201.209 ns"
+          },
+          {
+            "name": "AmqpValueBenchmarks.Encode_AmqpNetLite(Shape=TextBinary)",
+            "value": 202.623,
+            "range": "± 3.692",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107466\nmean 203.476 ns"
           }
         ]
       }
