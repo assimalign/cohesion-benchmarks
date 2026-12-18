@@ -3,6 +3,7 @@ using System.Linq;
 using System.Threading.Tasks;
 
 using Assimalign.Cohesion.Http;
+using Assimalign.Cohesion.Web.Api;
 using Assimalign.Cohesion.Web.Benchmarks.Fixtures;
 using Assimalign.Cohesion.Web.Routing;
 

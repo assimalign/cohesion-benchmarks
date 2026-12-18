@@ -13,6 +13,7 @@ using Assimalign.Cohesion.IdentityModel.Token.JsonWebToken;
 using Assimalign.Cohesion.ObjectValidation;
 using Assimalign.Cohesion.Web;
 using Assimalign.Cohesion.Web.Antiforgery;
+using Assimalign.Cohesion.Web.Api;
 using Assimalign.Cohesion.Web.Authentication;
 using Assimalign.Cohesion.Web.Authentication.Bearer;
 using Assimalign.Cohesion.Web.Authentication.Cookie;
@@ -24,6 +25,7 @@ using Assimalign.Cohesion.Web.CookiePolicy;
 using Assimalign.Cohesion.Web.Cors;
 using Assimalign.Cohesion.Web.ErrorHandling;
 using Assimalign.Cohesion.Web.ForwardedHeaders;
+using Assimalign.Cohesion.Web.Forms;
 using Assimalign.Cohesion.Web.Health;
 using Assimalign.Cohesion.Web.HostFiltering;
 using Assimalign.Cohesion.Web.Hosting;
@@ -490,7 +492,7 @@ static class CohesionScenarios
 
     private static void ConfigureJwtBearer(JwtBearerOptions options)
     {
-        options.SigningKeys.Add(HmacJwtSignatureVerifier.Create(BenchmarkPayloads.JwtKey));
+        options.SigningKeys.Add(HmacJsonWebTokenSignatureVerifier.Create(BenchmarkPayloads.JwtKey));
         options.ValidIssuers.Add(BenchmarkPayloads.JwtIssuer);
         options.ValidAudiences.Add(BenchmarkPayloads.JwtAudience);
         // The token carries a single "role" claim; Cohesion's default role claim type is "roles".

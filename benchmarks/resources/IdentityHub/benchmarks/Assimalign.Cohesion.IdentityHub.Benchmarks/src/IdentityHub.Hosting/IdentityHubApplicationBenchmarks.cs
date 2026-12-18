@@ -49,7 +49,7 @@ public class IdentityHubApplicationBenchmarks
         builder.AddAudience("orders").AddAudience("inventory");
         foreach (string clientId in _clientIds)
         {
-            builder.AddClient(clientId, static options =>
+            builder.AddApp(clientId, static options =>
             {
                 options.ClientSecret = "benchmark-only-client-secret";
                 options.AllowDeviceAuthorization = true;

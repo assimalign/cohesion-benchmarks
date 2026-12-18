@@ -52,8 +52,8 @@ public class Http1RequestBenchmarks
         _request = Encoding.ASCII.GetBytes("GET /me HTTP/1.1\r\nHost: bench.local\r\n" + header + "\r\n");
 
         _driver = new InMemoryConnectionListener();
-        await _driver.BindAsync();
         _listener = HttpConnectionListener.Create(options => options.UseHttp1(_driver));
+        await _listener.BindAsync();
 
         _client = await _driver.CreateFactory().ConnectAsync(_driver.EndPoint);
         _connection = await _listener.AcceptAsync();

@@ -5,8 +5,11 @@ using BenchmarkDotNet.Attributes;
 namespace Assimalign.Cohesion.Logging.Benchmarks.Logging.Debug;
 
 /// <summary>
-/// Debug rendering through its public writer callback, independent of debugger attachment.
-/// The sink consumes line lengths. Microsoft Debug has no equivalent injectable output path and
+/// Measures the Debug provider's dispatch to its writer callback, independent of debugger attachment.
+/// The sink consumes each entry's message length. In ci.777, rendering moved off this path to
+/// <c>LogEntryTextFormatter</c>, measured by <c>ConsoleProviderBenchmarks.Format</c>.
+/// Expect lower times with this change. Earlier results include rendering and are not comparable.
+/// Microsoft Debug has no equivalent injectable output path and
 /// its debugger gate would measure a disabled operation on CI, so there is no baseline here.
 /// </summary>
 public class DebugProviderBenchmarks
@@ -25,14 +28,17 @@ public class DebugProviderBenchmarks
         _provider = new DebugLoggerProvider(new DebugLoggerOptions
         {
             EmitOnlyWhenDebuggerAttached = false, IncludeAttributes = IncludeAttributes,
-            Writer = line => _characters = unchecked(_characters + line.Length),
+            Writer = entry => _characters = unchecked(_characters + entry.Message.Length),
         });
         _logger = _provider.Create("Orders.Api");
         var attributes = new Dictionary<string, object?> { ["OrderId"] = 42, ["Elapsed"] = 12.5 };
         _entry = new LoggerEntry(LogLevel.Information, "Orders.Api", "Order processed", attributes: attributes, timestamp: DateTimeOffset.UnixEpoch);
         _error = new LoggerEntry(LogLevel.Error, "Orders.Api", "Order failed", new InvalidOperationException("Order rejected"), attributes, timestamp: DateTimeOffset.UnixEpoch);
-        if (Write() == 0 || WriteError() <= _entry.Message.Length)
-            throw new InvalidOperationException("Debug writer did not emit.");
+        _characters = 0;
+        int messageLength = Write();
+        int errorLength = WriteError() - messageLength;
+        if (messageLength != _entry.Message.Length || errorLength != _error.Message.Length)
+            throw new InvalidOperationException("Debug writer did not receive both entries as expected.");
     }
 
     [GlobalCleanup] public void Cleanup() => _provider.Dispose();
