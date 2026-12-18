@@ -36,8 +36,8 @@
 	</PropertyGroup>
 
 	<PropertyGroup>
-		<!-- The pinned cohesion CI build (main, cohesion 123983cdf05b). Moved by scripts/Update-CohesionVersion.ps1. -->
-		<CohesionPackageVersion Condition="'$(CohesionPackageVersion)' == ''">11.0.0-preview.0.ci.434</CohesionPackageVersion>
+		<!-- The pinned cohesion CI build (main, cohesion 5f70d717fd69). Moved by scripts/Update-CohesionVersion.ps1. -->
+		<CohesionPackageVersion Condition="'$(CohesionPackageVersion)' == ''">11.0.0-preview.0.ci.760</CohesionPackageVersion>
 		<BenchmarksRoot>$(MSBuildThisFileDirectory)</BenchmarksRoot>
 		<BenchmarksHarnessProject>$(MSBuildThisFileDirectory)harness\Assimalign.Cohesion.Benchmarks.Harness\src\Assimalign.Cohesion.Benchmarks.Harness.csproj</BenchmarksHarnessProject>
 	</PropertyGroup>
