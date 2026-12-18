@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797617671791,
+  "lastUpdate": 1797617720254,
   "repoUrl": "https://github.com/assimalign/cohesion-benchmarks",
   "entries": {
     "libraries/ApplicationModel - time": [
@@ -135740,6 +135740,226 @@ window.BENCHMARK_DATA = {
             "value": 0,
             "unit": "B",
             "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107485"
+          }
+        ]
+      }
+    ],
+    "libraries/DependencyInjection (self-hosted) - time": [
+      {
+        "commit": {
+          "author": {
+            "name": "Chase Crawford",
+            "username": "dotnetcadet",
+            "email": "56458944+dotnetcadet@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "5ef47a3aa8cd7b6db98dda80c142d811fb0b15e0",
+          "message": "Merge pull request #24 from assimalign/claude/project-thread-aie4m6\n\nci(benchmarks): GitHub-hosted runners, weekly on Sundays, no macOS; pin cohesion ci.777",
+          "timestamp": "2026-12-18T17:51:10Z",
+          "url": "https://github.com/assimalign/cohesion-benchmarks/commit/5ef47a3aa8cd7b6db98dda80c142d811fb0b15e0"
+        },
+        "date": 1797617694657,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "AggregateBenchmarks.ResolveAggregate(Contributors=4)",
+            "value": 90.195,
+            "range": "± 1.436",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107487\nmean 90.135 ns"
+          },
+          {
+            "name": "AggregateBenchmarks.ResolveAggregate_MicrosoftExtensions(Contributors=4)",
+            "value": 42.172,
+            "range": "± 0.495",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107487\nmean 42.162 ns"
+          },
+          {
+            "name": "AggregateBenchmarks.ResolveAggregate(Contributors=16)",
+            "value": 233.845,
+            "range": "± 4.822",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107487\nmean 235.019 ns"
+          },
+          {
+            "name": "AggregateBenchmarks.ResolveAggregate_MicrosoftExtensions(Contributors=16)",
+            "value": 147.368,
+            "range": "± 4.356",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107487\nmean 148.378 ns"
+          },
+          {
+            "name": "ContainerBuildBenchmarks.Build(RegistrationCount=32&Validate=False)",
+            "value": 795.943,
+            "range": "± 11.714",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107487\nmean 795.211 ns"
+          },
+          {
+            "name": "ContainerBuildBenchmarks.Build_MicrosoftExtensions(RegistrationCount=32&Validate=False)",
+            "value": 871.806,
+            "range": "± 14.391",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107487\nmean 872.241 ns"
+          },
+          {
+            "name": "ContainerBuildBenchmarks.Build(RegistrationCount=32&Validate=True)",
+            "value": 4080.906,
+            "range": "± 45.016",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107487\nmean 4087.503 ns"
+          },
+          {
+            "name": "ContainerBuildBenchmarks.Build_MicrosoftExtensions(RegistrationCount=32&Validate=True)",
+            "value": 4846.24,
+            "range": "± 103.112",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107487\nmean 4870.551 ns"
+          },
+          {
+            "name": "ContainerBuildBenchmarks.Build(RegistrationCount=128&Validate=False)",
+            "value": 2370.239,
+            "range": "± 32.928",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107487\nmean 2371.589 ns"
+          },
+          {
+            "name": "ContainerBuildBenchmarks.Build_MicrosoftExtensions(RegistrationCount=128&Validate=False)",
+            "value": 2429.685,
+            "range": "± 39.051",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107487\nmean 2425.895 ns"
+          },
+          {
+            "name": "ContainerBuildBenchmarks.Build(RegistrationCount=128&Validate=True)",
+            "value": 16996.645,
+            "range": "± 223.206",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107487\nmean 16947.388 ns"
+          },
+          {
+            "name": "ContainerBuildBenchmarks.Build_MicrosoftExtensions(RegistrationCount=128&Validate=True)",
+            "value": 19538.056,
+            "range": "± 272.935",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107487\nmean 19581.795 ns"
+          },
+          {
+            "name": "ScopeLifetimeBenchmarks.CreateAndDisposeScope",
+            "value": 24.08,
+            "range": "± 0.411",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107487\nmean 24.221 ns"
+          },
+          {
+            "name": "ScopeLifetimeBenchmarks.CreateAndDisposeScope_MicrosoftExtensions",
+            "value": 24.81,
+            "range": "± 0.402",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107487\nmean 24.888 ns"
+          },
+          {
+            "name": "ScopeLifetimeBenchmarks.ResolveInstance",
+            "value": 5.493,
+            "range": "± 0.043",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107487\nmean 5.5 ns"
+          },
+          {
+            "name": "ScopeLifetimeBenchmarks.ResolveInstance_MicrosoftExtensions",
+            "value": 5.999,
+            "range": "± 0.096",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107487\nmean 5.979 ns"
+          },
+          {
+            "name": "ScopeLifetimeBenchmarks.ActivateAndDisposeScope",
+            "value": 96.681,
+            "range": "± 1.098",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107487\nmean 96.626 ns"
+          },
+          {
+            "name": "ScopeLifetimeBenchmarks.ActivateAndDisposeScope_MicrosoftExtensions",
+            "value": 93.616,
+            "range": "± 0.953",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107487\nmean 93.514 ns"
+          },
+          {
+            "name": "ScopeLifetimeBenchmarks.ResolveScoped",
+            "value": 27.626,
+            "range": "± 0.507",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107487\nmean 27.798 ns"
+          },
+          {
+            "name": "ScopeLifetimeBenchmarks.ResolveScoped_MicrosoftExtensions",
+            "value": 32.532,
+            "range": "± 0.597",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107487\nmean 32.762 ns"
+          },
+          {
+            "name": "ServiceProviderBuildBenchmarks.BuildAndResolve_MicrosoftExtensions",
+            "value": 1444.59,
+            "range": "± 20.487",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107487\nmean 1446.504 ns"
+          },
+          {
+            "name": "ServiceProviderBuildBenchmarks.BuildAndResolve",
+            "value": 958.38,
+            "range": "± 18.492",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107487\nmean 959.068 ns"
+          },
+          {
+            "name": "ServiceResolutionBenchmarks.CreateScopeAndResolve_MicrosoftExtensions",
+            "value": 97.568,
+            "range": "± 1.438",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107487\nmean 97.715 ns"
+          },
+          {
+            "name": "ServiceResolutionBenchmarks.CreateScopeAndResolve",
+            "value": 105.986,
+            "range": "± 1.468",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107487\nmean 105.675 ns"
+          },
+          {
+            "name": "ServiceResolutionBenchmarks.ResolveSingleton_MicrosoftExtensions",
+            "value": 5.326,
+            "range": "± 0.038",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107487\nmean 5.322 ns"
+          },
+          {
+            "name": "ServiceResolutionBenchmarks.ResolveSingleton",
+            "value": 5.708,
+            "range": "± 0.055",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107487\nmean 5.73 ns"
+          },
+          {
+            "name": "ServiceResolutionBenchmarks.ResolveTransient_MicrosoftExtensions",
+            "value": 56.574,
+            "range": "± 0.378",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107487\nmean 56.491 ns"
+          },
+          {
+            "name": "ServiceResolutionBenchmarks.ResolveTransient",
+            "value": 57.705,
+            "range": "± 1.218",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107487\nmean 57.668 ns"
           }
         ]
       }
