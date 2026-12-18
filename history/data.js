@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797618339227,
+  "lastUpdate": 1797618342759,
   "repoUrl": "https://github.com/assimalign/cohesion-benchmarks",
   "entries": {
     "libraries/ApplicationModel - time": [
@@ -118603,6 +118603,280 @@ window.BENCHMARK_DATA = {
             "value": 432,
             "unit": "B",
             "extra": "cohesion 10.0.0-preview.0.ci.278 (09a6e174a3a4) on GitHub Actions 1000104339"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Chase Crawford",
+            "username": "dotnetcadet",
+            "email": "56458944+dotnetcadet@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "5ef47a3aa8cd7b6db98dda80c142d811fb0b15e0",
+          "message": "Merge pull request #24 from assimalign/claude/project-thread-aie4m6\n\nci(benchmarks): GitHub-hosted runners, weekly on Sundays, no macOS; pin cohesion ci.777",
+          "timestamp": "2026-12-18T17:51:10Z",
+          "url": "https://github.com/assimalign/cohesion-benchmarks/commit/5ef47a3aa8cd7b6db98dda80c142d811fb0b15e0"
+        },
+        "date": 1797618342451,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "IdentitySubjectBenchmarks.Materialize(ClaimCount=8) - allocated",
+            "value": 440,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "IdentitySubjectBenchmarks.Canonicalize(ClaimCount=8) - allocated",
+            "value": 480,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "IdentitySubjectBenchmarks.HasClaim(ClaimCount=8) - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "IdentitySubjectBenchmarks.Materialize(ClaimCount=32) - allocated",
+            "value": 824,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "IdentitySubjectBenchmarks.Canonicalize(ClaimCount=32) - allocated",
+            "value": 1056,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "IdentitySubjectBenchmarks.HasClaim(ClaimCount=32) - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "OpenIdConnectBenchmarks.MaterializeMetadata - allocated",
+            "value": 3464,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "OpenIdConnectBenchmarks.ValidateMetadata - allocated",
+            "value": 640,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "OpenIdConnectBenchmarks.MaterializeAuthorizationRequest - allocated",
+            "value": 368,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "OpenIdConnectBenchmarks.ValidateAuthorizationRequest - allocated",
+            "value": 184,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "ProtocolMetadataBenchmarks.Materialize(EndpointCount=4) - allocated",
+            "value": 808,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "ProtocolMetadataBenchmarks.Materialize(EndpointCount=16) - allocated",
+            "value": 1344,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "SamlAssertionBenchmarks.Materialize(Expired=False) - allocated",
+            "value": 1128,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "SamlAssertionBenchmarks.Validate(Expired=False) - allocated",
+            "value": 160,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "SamlAssertionBenchmarks.Materialize(Expired=True) - allocated",
+            "value": 1128,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "SamlAssertionBenchmarks.Validate(Expired=True) - allocated",
+            "value": 568,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "JsonWebKeyBenchmarks.Parse - allocated",
+            "value": 1896,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "JsonWebKeyBenchmarks.Parse_MicrosoftIdentityModel - allocated",
+            "value": 864,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "JsonWebKeyBenchmarks.Thumbprint - allocated",
+            "value": 616,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "JsonWebKeyBenchmarks.Thumbprint_MicrosoftIdentityModel - allocated",
+            "value": 600,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "JsonWebTokenBenchmarks.Parse_MicrosoftIdentityModel - allocated",
+            "value": 2520,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "JsonWebTokenBenchmarks.Parse - allocated",
+            "value": 5800,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "JsonWebTokenBenchmarks.Validate_MicrosoftIdentityModel - allocated",
+            "value": 5200,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "JsonWebTokenBenchmarks.Validate - allocated",
+            "value": 10409,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "JsonWebTokenBenchmarks.Write_MicrosoftIdentityModel - allocated",
+            "value": 2304,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "JsonWebTokenBenchmarks.Write - allocated",
+            "value": 5136,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "SignatureVerificationBenchmarks.Verify(Algorithm=ES256) - allocated",
+            "value": 1488,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "SignatureVerificationBenchmarks.Verify_SystemSecurityCryptography(Algorithm=ES256) - allocated",
+            "value": 1488,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "SignatureVerificationBenchmarks.Verify(Algorithm=PS256) - allocated",
+            "value": 32,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "SignatureVerificationBenchmarks.Verify_SystemSecurityCryptography(Algorithm=PS256) - allocated",
+            "value": 88,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "SignatureVerificationBenchmarks.Verify(Algorithm=RS256) - allocated",
+            "value": 32,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "SignatureVerificationBenchmarks.Verify_SystemSecurityCryptography(Algorithm=RS256) - allocated",
+            "value": 88,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "SignedTokenParsingBenchmarks.Parse(Algorithm=HS256) - allocated",
+            "value": 5624,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "SignedTokenParsingBenchmarks.Parse_MicrosoftIdentityModel(Algorithm=HS256) - allocated",
+            "value": 2616,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "SignedTokenParsingBenchmarks.Parse(Algorithm=RS256) - allocated",
+            "value": 6224,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "SignedTokenParsingBenchmarks.Parse_MicrosoftIdentityModel(Algorithm=RS256) - allocated",
+            "value": 2616,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "SamlTokenBenchmarks.Materialize(AttributeCount=8) - allocated",
+            "value": 4304,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "SamlTokenBenchmarks.Validate(AttributeCount=8) - allocated",
+            "value": 216,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "SamlTokenBenchmarks.Materialize(AttributeCount=32) - allocated",
+            "value": 13568,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "SamlTokenBenchmarks.Validate(AttributeCount=32) - allocated",
+            "value": 216,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "TokenValidationBenchmarks.Validate(Expired=False) - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
+          },
+          {
+            "name": "TokenValidationBenchmarks.Validate(Expired=True) - allocated",
+            "value": 432,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.482 (729546fb2ada) on GitHub Actions 1000107506"
           }
         ]
       }
