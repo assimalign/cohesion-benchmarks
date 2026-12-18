@@ -17,15 +17,6 @@
 #                                    and cohesion's run history when the workflow token cannot
 #
 # Repository variables (Settings -> Secrets and variables -> Actions -> Variables), all optional:
-#   BENCHMARK_RUNNER                 self-hosted runner label for the Linux legs (benchmark-linux-x64)
-#   BENCHMARK_RUNNER_WINDOWS         self-hosted runner label for the Windows legs (benchmark-windows-x64)
-#                                    Used only on main by the weekly schedule and by manual runs with
-#                                    `self-hosted` enabled. Other runs and legs without a runner label use the
-#                                    GitHub-hosted image. The self-hosted machines are scheduled to be on Mondays
-#                                    00:00-08:00 UTC. A self-hosted leg queues while its runner is off and fails
-#                                    if the wait exceeds 24 hours. Self-hosted results record under their own
-#                                    series, "(self-hosted)". Pushes only check the suites (`dry`), so they stay on
-#                                    the hosted image rather than wait for the machines.
 #   BENCHMARK_TIME_THRESHOLD        alert when median time grows past this (default 150%; shared runners are noisy)
 #   BENCHMARK_ALLOCATION_THRESHOLD   alert when allocated bytes grow past this (default 110%; allocations are exact)
 #   BENCHMARK_ALERT_USERS            "@user1,@user2" to mention in regression comments
@@ -52,10 +43,8 @@ on:
       - "nuget.config"
       - ".github/workflows/benchmarks.yml"
   schedule:
-    # Sundays 12:17 UTC, twelve hours before the self-hosted machines start (Mondays 00:00-08:00 UTC). GitHub
-    # started every scheduled run from 2026-10-26 to 2026-12-14 between 7 and 15 hours late, always after the
-    # machines had stopped, so no weekly run reached them. Starting early queues the legs before the machines
-    # boot; they pick them up at 00:00. A leg still queued 24 hours after the run starts fails.
+    # Sundays 12:17 UTC, off the top of the hour, when GitHub delays scheduled runs most. Every leg runs on a
+    # GitHub-hosted image (2026-12-18); the self-hosted machines are no longer used.
     - cron: "17 12 * * 0"
   workflow_dispatch:
     inputs:
@@ -76,10 +65,6 @@ on:
         default: false
       aot:
         description: Also measure the NativeAOT leg (only the cases marked [BenchmarkCategory("Aot")]).
-        type: boolean
-        default: false
-      self-hosted:
-        description: "Run the Linux and Windows legs on the self-hosted machines (BENCHMARK_RUNNER, BENCHMARK_RUNNER_WINDOWS). Main only; start the machines first."
         type: boolean
         default: false
   repository_dispatch:
@@ -121,10 +106,7 @@ jobs:
           INPUT_AREAS: ${{ inputs.areas }}
           INPUT_ALL_OS: ${{ inputs.all-os }}
           INPUT_AOT: ${{ inputs.aot }}
-          INPUT_SELF_HOSTED: ${{ inputs.self-hosted }}
           DISPATCH_VERSION: ${{ github.event.client_payload.version }}
-          LINUX_RUNNER: ${{ vars.BENCHMARK_RUNNER }}
-          WINDOWS_RUNNER: ${{ vars.BENCHMARK_RUNNER_WINDOWS }}
         run: |
           $profile = switch ($env:EVENT) {
             'workflow_dispatch' { $env:INPUT_PROFILE }
@@ -186,24 +168,16 @@ jobs:
                     Where-Object { $_ })
           if (-not $tfms) { $tfms = @('net11.0') }
 
-          # On main, the weekly schedule and manual runs with self-hosted enabled use the self-hosted machines for
-          # the Linux and Windows legs with runner labels set. Other legs use GitHub-hosted images. A push only runs
-          # the `dry` profile, so it does not wait for the machines.
-          # A self-hosted leg records under its own "(self-hosted)" series to avoid a step change in the hosted
-          # history when a benchmark runs on a different machine.
-          $selfHosted = $env:GITHUB_REF -eq 'refs/heads/main' -and
-                        ($env:EVENT -eq 'schedule' -or
-                         ($env:EVENT -eq 'workflow_dispatch' -and $env:INPUT_SELF_HOSTED -eq 'true'))
-
-          $osLegs = @([pscustomobject]@{ os = 'ubuntu-latest'; name = 'linux'; runner = $env:LINUX_RUNNER })
+          # Every leg runs on a GitHub-hosted image (2026-12-18). The self-hosted machines' "(self-hosted)" series
+          # stay on gh-pages but get no new points.
+          $osLegs = @([pscustomobject]@{ os = 'ubuntu-latest'; name = 'linux' })
           if ($multiOs) {
-            # macOS was removed on 2026-12-14: no self-hosted machine can run it, and its hosted numbers were too
-            # noisy to compare week to week. Its recorded history stays on gh-pages.
-            $osLegs += [pscustomobject]@{ os = 'windows-latest'; name = 'windows'; runner = $env:WINDOWS_RUNNER }
+            # macOS was removed on 2026-12-14 (owner decision). Its recorded history stays on gh-pages.
+            $osLegs += [pscustomobject]@{ os = 'windows-latest'; name = 'windows' }
           }
 
           # NativeAOT adds a native publish, so it runs only where a case opted in, and only on
-          # Linux: three native toolchains for the same question is not worth the runner time.
+          # Linux: two native toolchains for the same question is not worth the runner time.
           $aotAreas = @()
           if ($wantAot) {
             $aotAreas = @(Get-ChildItem benchmarks -Recurse -Filter '*.cs' -File |
@@ -222,21 +196,18 @@ jobs:
                 foreach ($runtime in @('jit', 'aot')) {
                   if ($runtime -eq 'aot' -and ($leg.name -ne 'linux' -or $suite.area -notin $aotAreas)) { continue }
 
-                  $onSelfHosted = $selfHosted -and $leg.runner
-
                   # The baseline combination keeps the unlabelled series name it has always recorded under.
                   $parts = @()
                   if ($leg.name -ne 'linux') { $parts += $leg.name }
                   if ($tfm -ne $tfms[0]) { $parts += $tfm }
                   if ($runtime -ne 'jit') { $parts += $runtime }
-                  if ($onSelfHosted) { $parts += 'self-hosted' }
 
                   [pscustomobject]@{
                     scope   = $suite.scope
                     area    = $suite.area
                     name    = $suite.name
                     os      = $leg.os
-                    runs_on = if ($onSelfHosted) { $leg.runner } else { $leg.os }
+                    runs_on = $leg.os
                     tfm     = $tfm
                     runtime = $runtime
                     variant = ($parts -join ', ')
@@ -262,8 +233,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.legs != '[]'
     name: ${{ matrix.leg.scope }}/${{ matrix.leg.area }} [${{ matrix.leg.id }}]
-    # The plan job picks the runner per leg. On main, the weekly schedule and opted-in manual runs use a
-    # self-hosted label for Linux and Windows where configured. Other legs use the hosted image.
+    # The plan job picks the hosted image per leg.
     runs-on: ${{ matrix.leg.runs_on }}
     timeout-minutes: 90
     permissions:

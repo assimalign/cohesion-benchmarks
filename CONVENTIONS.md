@@ -197,9 +197,10 @@ The profile decides how hard a benchmark is measured; the leg decides what it is
 - **Windows runs on main, on the weekly run, and on a manual run with `all-os`.** Pull requests and other
   pushes measure Linux only: the organization's plan runs at most 20 jobs at once, and a full matrix is about
   eighty legs.
-- **macOS is no longer measured** (2026-12-14). No self-hosted machine can run it, and the hosted image's numbers
-  moved too much from run to run to compare. The `macos` series already recorded stay on `gh-pages`, and the
+- **macOS is no longer measured** (2026-12-14). The `macos` series already recorded stay on `gh-pages`, and the
   dashboard still labels them.
+- **Every leg runs on a GitHub-hosted image** (2026-12-18). The `(self-hosted)` series recorded on the self-hosted
+  machines stay on `gh-pages` and get no new points.
 - **Only the frameworks cohesion ships can be measured.** Every Cohesion package targets `net11.0` and nothing
   else today, so there is one framework leg. When cohesion multi-targets, add the moniker to
   `BenchmarkTargetFrameworks` and the matrix produces a leg per entry — no project edit, no workflow edit.
@@ -249,14 +250,11 @@ $change = (./scripts/Resolve-CohesionVersion.ps1 -PullRequest 1700).Version
   `gh-pages` branch with [github-action-benchmark](https://github.com/benchmark-action/github-action-benchmark).
   Every data point records the cohesion package version and commit it measured. Only `main` builds are recorded; a
   measured pull request build appears in the run summary and artifacts.
-- **The weekly run is queued on Sundays at 12:17 UTC**, ahead of the self-hosted machines' Monday 00:00-08:00 UTC
-  window. GitHub started the scheduled runs of October to December 2026 7 to 15 hours late, after the window had closed; queued legs
-  wait for the machines and start when they boot.
+- **The weekly run is scheduled for Sundays at 12:17 UTC.** GitHub can start a scheduled run hours late.
 - **Regressions**: compared with the previous run, a benchmark that got slower than the time threshold, or allocates
   more than the allocation threshold, comments on the commit and fails the run. Allocations are deterministic, so
   their threshold is tight; time on shared runners is noisy, so its threshold is loose. Both are workflow
-  variables (`BENCHMARK_TIME_THRESHOLD`, `BENCHMARK_ALLOCATION_THRESHOLD`), as is the runner
-  (`BENCHMARK_RUNNER`): point it at a dedicated self-hosted machine to tighten the time threshold.
+  variables (`BENCHMARK_TIME_THRESHOLD`, `BENCHMARK_ALLOCATION_THRESHOLD`).
 - Charts: the repository's GitHub Pages site (Settings → Pages → deploy from branch `gh-pages`, folder `/`).
 
 ## The dashboard
