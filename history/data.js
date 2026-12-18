@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797626481829,
+  "lastUpdate": 1797626523578,
   "repoUrl": "https://github.com/assimalign/cohesion-benchmarks",
   "entries": {
     "libraries/ApplicationModel - time": [
@@ -21943,6 +21943,112 @@ window.BENCHMARK_DATA = {
             "range": "± 13225.468",
             "unit": "ns",
             "extra": "cohesion 10.0.0-preview.0.ci.97 (f42f15cac9bb) on GitHub Actions 1000087573\nmean 545992.825 ns"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Chase Crawford",
+            "username": "dotnetcadet",
+            "email": "56458944+dotnetcadet@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "5ef47a3aa8cd7b6db98dda80c142d811fb0b15e0",
+          "message": "Merge pull request #24 from assimalign/claude/project-thread-aie4m6\n\nci(benchmarks): GitHub-hosted runners, weekly on Sundays, no macOS; pin cohesion ci.777",
+          "timestamp": "2026-12-18T17:51:10Z",
+          "url": "https://github.com/assimalign/cohesion-benchmarks/commit/5ef47a3aa8cd7b6db98dda80c142d811fb0b15e0"
+        },
+        "date": 1797626504621,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "ClientBenchmarks.GetNamespace(EntryCount=8)",
+            "value": 2094.421,
+            "range": "± 50.802",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009244\nmean 2110.926 ns"
+          },
+          {
+            "name": "ClientBenchmarks.ListNamespaces(EntryCount=8)",
+            "value": 1200.768,
+            "range": "± 32.272",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009244\nmean 1208.574 ns"
+          },
+          {
+            "name": "ClientBenchmarks.GetNamespace(EntryCount=128)",
+            "value": 12927.739,
+            "range": "± 313.079",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009244\nmean 12893.717 ns"
+          },
+          {
+            "name": "ClientBenchmarks.ListNamespaces(EntryCount=128)",
+            "value": 5405.314,
+            "range": "± 114.698",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009244\nmean 5396.246 ns"
+          },
+          {
+            "name": "StoreBenchmarks.ReadNamespace(EntryCount=8)",
+            "value": 113.198,
+            "range": "± 1.133",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009244\nmean 113.098 ns"
+          },
+          {
+            "name": "StoreBenchmarks.ReadMissingNamespace(EntryCount=8)",
+            "value": 40.247,
+            "range": "± 0.729",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009244\nmean 40.53 ns"
+          },
+          {
+            "name": "StoreBenchmarks.ListNamespaces(EntryCount=8)",
+            "value": 215.163,
+            "range": "± 4.826",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009244\nmean 215.857 ns"
+          },
+          {
+            "name": "StoreBenchmarks.ReadAndLookupKey(EntryCount=8)",
+            "value": 127.953,
+            "range": "± 1.023",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009244\nmean 128.363 ns"
+          },
+          {
+            "name": "StoreBenchmarks.ReadNamespace(EntryCount=128)",
+            "value": 650.267,
+            "range": "± 12.906",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009244\nmean 649.634 ns"
+          },
+          {
+            "name": "StoreBenchmarks.ReadMissingNamespace(EntryCount=128)",
+            "value": 41.128,
+            "range": "± 0.514",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009244\nmean 41.091 ns"
+          },
+          {
+            "name": "StoreBenchmarks.ListNamespaces(EntryCount=128)",
+            "value": 5584.391,
+            "range": "± 211.875",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009244\nmean 5484.797 ns"
+          },
+          {
+            "name": "StoreBenchmarks.ReadAndLookupKey(EntryCount=128)",
+            "value": 740.768,
+            "range": "± 14.21",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009244\nmean 743.5 ns"
           }
         ]
       }
