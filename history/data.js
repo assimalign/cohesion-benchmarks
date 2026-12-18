@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797634409453,
+  "lastUpdate": 1797634412516,
   "repoUrl": "https://github.com/assimalign/cohesion-benchmarks",
   "entries": {
     "libraries/ApplicationModel - time": [
@@ -2602,6 +2602,286 @@ window.BENCHMARK_DATA = {
             "value": 157219,
             "unit": "B",
             "extra": "cohesion 10.0.0-preview.0.ci.97 (f42f15cac9bb) on GitHub Actions 1000087370"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Chase Crawford",
+            "username": "dotnetcadet",
+            "email": "56458944+dotnetcadet@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "5ef47a3aa8cd7b6db98dda80c142d811fb0b15e0",
+          "message": "Merge pull request #24 from assimalign/claude/project-thread-aie4m6\n\nci(benchmarks): GitHub-hosted runners, weekly on Sundays, no macOS; pin cohesion ci.777",
+          "timestamp": "2026-12-18T17:51:10Z",
+          "url": "https://github.com/assimalign/cohesion-benchmarks/commit/5ef47a3aa8cd7b6db98dda80c142d811fb0b15e0"
+        },
+        "date": 1797634412195,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "CommandLineConfigurationBenchmarks.Build(KeyCount=8) - allocated",
+            "value": 10104,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "CommandLineConfigurationBenchmarks.Build_MicrosoftExtensions(KeyCount=8) - allocated",
+            "value": 3264,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "CommandLineConfigurationBenchmarks.Build(KeyCount=128) - allocated",
+            "value": 101443,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "CommandLineConfigurationBenchmarks.Build_MicrosoftExtensions(KeyCount=128) - allocated",
+            "value": 30688,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "ConfigurationBindingBenchmarks.Bind_MicrosoftExtensions - allocated",
+            "value": 13613,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "ConfigurationBindingBenchmarks.Bind - allocated",
+            "value": 15092,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "ConfigurationLookupBenchmarks.GetValue_MicrosoftExtensions - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "ConfigurationLookupBenchmarks.GetValue - allocated",
+            "value": 320,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "EnvironmentConfigurationBenchmarks.Build(KeyCount=8) - allocated",
+            "value": 41361,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "EnvironmentConfigurationBenchmarks.Build_MicrosoftExtensions(KeyCount=8) - allocated",
+            "value": 30880,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "EnvironmentConfigurationBenchmarks.Build(KeyCount=128) - allocated",
+            "value": 164189,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "EnvironmentConfigurationBenchmarks.Build_MicrosoftExtensions(KeyCount=128) - allocated",
+            "value": 98416,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "FileConfigurationBenchmarks.Build(KeyCount=8) - allocated",
+            "value": 43938,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "FileConfigurationBenchmarks.Build_MicrosoftExtensions(KeyCount=8) - allocated",
+            "value": 8528,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "FileConfigurationBenchmarks.Build(KeyCount=128) - allocated",
+            "value": 108430,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "FileConfigurationBenchmarks.Build_MicrosoftExtensions(KeyCount=128) - allocated",
+            "value": 46713,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "FileConfigurationBenchmarks.Reload(KeyCount=8) - allocated",
+            "value": 22361,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "FileConfigurationBenchmarks.Reload_MicrosoftExtensions(KeyCount=8) - allocated",
+            "value": 7240,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "FileConfigurationBenchmarks.Reload(KeyCount=128) - allocated",
+            "value": 86835,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "FileConfigurationBenchmarks.Reload_MicrosoftExtensions(KeyCount=128) - allocated",
+            "value": 45425,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "IniConfigurationBenchmarks.Build(KeyCount=8) - allocated",
+            "value": 13231,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "IniConfigurationBenchmarks.Build_MicrosoftExtensions(KeyCount=8) - allocated",
+            "value": 6928,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "IniConfigurationBenchmarks.Build(KeyCount=128) - allocated",
+            "value": 93050,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "IniConfigurationBenchmarks.Build_MicrosoftExtensions(KeyCount=128) - allocated",
+            "value": 39121,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "JsonConfigurationBenchmarks.Build_MicrosoftExtensions - allocated",
+            "value": 12520,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "JsonConfigurationBenchmarks.Build - allocated",
+            "value": 17888,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "KeyBenchmarks.FromString - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "KeyBenchmarks.FromSpan - allocated",
+            "value": 56,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "KeyBenchmarks.EqualNullable - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "PathBenchmarks.Parse(value=/Serv(...)\\0:Url [23]) - allocated",
+            "value": 232,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "PathBenchmarks.Parse(value=Servi(...)quest [24]) - allocated",
+            "value": 232,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "SectionEnumerationBenchmarks.Enumerate(KeyCount=8) - allocated",
+            "value": 136,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "SectionEnumerationBenchmarks.Enumerate_MicrosoftExtensions(KeyCount=8) - allocated",
+            "value": 2128,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "SectionEnumerationBenchmarks.Enumerate(KeyCount=128) - allocated",
+            "value": 136,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "SectionEnumerationBenchmarks.Enumerate_MicrosoftExtensions(KeyCount=128) - allocated",
+            "value": 27048,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "SectionEnumerationBenchmarks.GetMissingValue(KeyCount=8) - allocated",
+            "value": 256,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "SectionEnumerationBenchmarks.GetMissingValue_MicrosoftExtensions(KeyCount=8) - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "SectionEnumerationBenchmarks.GetMissingValue(KeyCount=128) - allocated",
+            "value": 256,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "SectionEnumerationBenchmarks.GetMissingValue_MicrosoftExtensions(KeyCount=128) - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "XmlConfigurationBenchmarks.Build(KeyCount=8) - allocated",
+            "value": 24856,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "XmlConfigurationBenchmarks.Build_MicrosoftExtensions(KeyCount=8) - allocated",
+            "value": 19624,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "XmlConfigurationBenchmarks.Build(KeyCount=128) - allocated",
+            "value": 201421,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
+          },
+          {
+            "name": "XmlConfigurationBenchmarks.Build_MicrosoftExtensions(KeyCount=128) - allocated",
+            "value": 157202,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009458"
           }
         ]
       }
