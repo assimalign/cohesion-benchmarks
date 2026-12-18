@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797626720143,
+  "lastUpdate": 1797626764729,
   "repoUrl": "https://github.com/assimalign/cohesion-benchmarks",
   "entries": {
     "libraries/ApplicationModel - time": [
@@ -112350,6 +112350,56 @@ window.BENCHMARK_DATA = {
             "range": "± 121.621",
             "unit": "ns",
             "extra": "cohesion 10.0.0-preview.0.ci.97 (f42f15cac9bb) on GitHub Actions 1000087604\nmean 13228.09 ns"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Chase Crawford",
+            "username": "dotnetcadet",
+            "email": "56458944+dotnetcadet@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "5ef47a3aa8cd7b6db98dda80c142d811fb0b15e0",
+          "message": "Merge pull request #24 from assimalign/claude/project-thread-aie4m6\n\nci(benchmarks): GitHub-hosted runners, weekly on Sundays, no macOS; pin cohesion ci.777",
+          "timestamp": "2026-12-18T17:51:10Z",
+          "url": "https://github.com/assimalign/cohesion-benchmarks/commit/5ef47a3aa8cd7b6db98dda80c142d811fb0b15e0"
+        },
+        "date": 1797626742569,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "EmailHubApplicationBenchmarks.Build(ServiceCount=1)",
+            "value": 2618.649,
+            "range": "± 24.564",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009268\nmean 2619.89 ns"
+          },
+          {
+            "name": "EmailHubApplicationBenchmarks.BuildStartStop(ServiceCount=1)",
+            "value": 3741.489,
+            "range": "± 79.429",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009268\nmean 3729.66 ns"
+          },
+          {
+            "name": "EmailHubApplicationBenchmarks.Build(ServiceCount=16)",
+            "value": 8093.75,
+            "range": "± 132.964",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009268\nmean 8146.736 ns"
+          },
+          {
+            "name": "EmailHubApplicationBenchmarks.BuildStartStop(ServiceCount=16)",
+            "value": 11959.717,
+            "range": "± 164.018",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009268\nmean 12010.889 ns"
           }
         ]
       }
