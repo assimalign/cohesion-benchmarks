@@ -24,12 +24,12 @@ internal sealed class InMemoryHttpExchange : IAsyncDisposable
     public async Task StartAsync(Action<HttpConnectionListenerOptions> configure)
     {
         _driver = new InMemoryConnectionListener();
-        await _driver.BindAsync();
         _listener = HttpConnectionListener.Create(options =>
         {
             configure(options);
             options.UseHttp1(_driver);
         });
+        await _listener.BindAsync();
         _client = await _driver.CreateFactory().ConnectAsync(_driver.EndPoint);
         _connection = await _listener.AcceptAsync();
         _server = await _connection.OpenAsync();

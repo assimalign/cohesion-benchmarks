@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Assimalign.Cohesion.Http;
 using Assimalign.Cohesion.Web.Benchmarks.Fixtures;
 using Assimalign.Cohesion.Web.Caching;
+using Assimalign.Cohesion.Web.Server;
 
 using BenchmarkDotNet.Attributes;
 

@@ -301,6 +301,7 @@ function variantLabel(v) { return v === "" ? BASELINE_VARIANT : v; }
 // "aot" and "windows, aot" are all possible. Classify each part back into its axis so the charts can
 // ask one question at a time: an OS comparison must hold the framework and runtime still, or it is not
 // a comparison of operating systems.
+// "macos" is no longer measured (2026-12-14) but stays so its recorded series keep their label.
 var LEG_OS = ["linux", "windows", "macos"];
 var LEG_RUNTIME = ["jit", "aot"];
 function legDims(variant) {

@@ -185,7 +185,7 @@ The profile decides how hard a benchmark is measured; the leg decides what it is
 
 | Axis | Values | Where it comes from |
 | --- | --- | --- |
-| OS | `linux`, `windows`, `macos` | the workflow matrix; Linux alone on a pull request |
+| OS | `linux`, `windows` | the workflow matrix; Linux alone on a pull request |
 | Framework | `net11.0` | `BenchmarkTargetFrameworks` in `Directory.Build.props` |
 | Runtime | `jit`, `aot` | `-Runtime` / `--runtime` / `COHESION_BENCHMARK_RUNTIME` |
 
@@ -194,9 +194,13 @@ The profile decides how hard a benchmark is measured; the leg decides what it is
 ./scripts/Invoke-Benchmarks.ps1 -Area Http -Tfm net11.0                  # an explicit framework
 ```
 
-- **Windows and macOS run on main, on the nightly, and on a manual run with `all-os`.** Pull requests and other
-  pushes measure Linux only: the organization's plan runs at most 20 jobs at once, 5 of them macOS, and a full
-  matrix is over a hundred legs.
+- **Windows runs on main, on the weekly run, and on a manual run with `all-os`.** Pull requests and other
+  pushes measure Linux only: the organization's plan runs at most 20 jobs at once, and a full matrix is about
+  eighty legs.
+- **macOS is no longer measured** (2026-12-14). The `macos` series already recorded stay on `gh-pages`, and the
+  dashboard still labels them.
+- **Every leg runs on a GitHub-hosted image** (2026-12-18). The `(self-hosted)` series recorded on the self-hosted
+  machines stay on `gh-pages` and get no new points.
 - **Only the frameworks cohesion ships can be measured.** Every Cohesion package targets `net11.0` and nothing
   else today, so there is one framework leg. When cohesion multi-targets, add the moniker to
   `BenchmarkTargetFrameworks` and the matrix produces a leg per entry — no project edit, no workflow edit.
@@ -239,18 +243,18 @@ $change = (./scripts/Resolve-CohesionVersion.ps1 -PullRequest 1700).Version
 
 - **Pull requests** in this repository run every suite under the `dry` profile against the pinned build: a
   benchmark that no longer builds or throws fails the check. No numbers are recorded.
-- **Nightly, on demand, and on `repository_dispatch` from cohesion** (`cohesion-main`, optional
+- **Weekly, on demand, and on `repository_dispatch` from cohesion** (`cohesion-main`, optional
   `client_payload.version`) the `ci` profile runs every suite against the newest cohesion `main` build, or the build
   the dispatch names (`workflow_dispatch` input `cohesion-version`: a version, `pinned`, or `#<pr>`). Each result is
   converted to two series per benchmark, time (ns) and allocated bytes, and appended to the history on the
   `gh-pages` branch with [github-action-benchmark](https://github.com/benchmark-action/github-action-benchmark).
   Every data point records the cohesion package version and commit it measured. Only `main` builds are recorded; a
   measured pull request build appears in the run summary and artifacts.
+- **The weekly run is scheduled for Sundays at 12:17 UTC.** GitHub can start a scheduled run hours late.
 - **Regressions**: compared with the previous run, a benchmark that got slower than the time threshold, or allocates
   more than the allocation threshold, comments on the commit and fails the run. Allocations are deterministic, so
   their threshold is tight; time on shared runners is noisy, so its threshold is loose. Both are workflow
-  variables (`BENCHMARK_TIME_THRESHOLD`, `BENCHMARK_ALLOCATION_THRESHOLD`), as is the runner
-  (`BENCHMARK_RUNNER`): point it at a dedicated self-hosted machine to tighten the time threshold.
+  variables (`BENCHMARK_TIME_THRESHOLD`, `BENCHMARK_ALLOCATION_THRESHOLD`).
 - Charts: the repository's GitHub Pages site (Settings → Pages → deploy from branch `gh-pages`, folder `/`).
 
 ## The dashboard

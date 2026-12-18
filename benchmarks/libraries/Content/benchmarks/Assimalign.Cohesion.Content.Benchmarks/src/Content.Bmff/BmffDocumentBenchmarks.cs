@@ -25,7 +25,7 @@ public class BmffDocumentBenchmarks
         document.Boxes.Add(new FileTypeBox(0)
         {
             MajorBrand = FourCC.Parse("isom").Value,
-            MinorBrand = 0x200,
+            MinorVersion = 0x200,
             CompatibleBrands = [FourCC.Parse("isom").Value, FourCC.Parse("iso2").Value, FourCC.Parse("mp41").Value],
         });
 

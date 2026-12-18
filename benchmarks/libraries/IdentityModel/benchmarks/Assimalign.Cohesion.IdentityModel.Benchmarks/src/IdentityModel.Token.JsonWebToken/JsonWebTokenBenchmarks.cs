@@ -84,8 +84,8 @@ public class JsonWebTokenBenchmarks
             throw new InvalidOperationException("The verification JWK did not parse.");
         }
 
-        _writer = JsonWebTokenWriter.CreateEs256(_signingKey, keyId);
-        _validator = JsonWebTokenValidator.CreateEs256(
+        _writer = JsonWebTokenWriter.Create(_signingKey, keyId);
+        _validator = JsonWebTokenValidator.Create(
             new JsonWebTokenValidationProfile(issuer, new JsonWebKeySet(publicKey), TimeSpan.FromHours(24)));
         _descriptor = new JsonWebTokenDescriptor
         {

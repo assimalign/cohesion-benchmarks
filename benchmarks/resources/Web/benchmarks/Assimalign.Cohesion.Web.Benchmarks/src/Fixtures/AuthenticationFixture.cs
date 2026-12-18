@@ -6,6 +6,7 @@ using System.Security.Cryptography;
 using System.Text;
 
 using Assimalign.Cohesion.Http;
+using Assimalign.Cohesion.IdentityModel.Token.JsonWebToken;
 using Assimalign.Cohesion.Web.Authentication.Bearer;
 using Assimalign.Cohesion.Web.Authentication.Cookie;
 
@@ -45,7 +46,7 @@ internal sealed class AuthenticationFixture : IDisposable
         bearer.Options.DefaultScheme = CohesionBearer.JwtBearerDefaults.AuthenticationScheme;
         bearer.AddJwtBearer(options =>
         {
-            options.SigningKeys.Add(CohesionBearer.HmacJwtSignatureVerifier.Create(BenchmarkPayloads.JwtKey));
+            options.SigningKeys.Add(HmacJsonWebTokenSignatureVerifier.Create(BenchmarkPayloads.JwtKey));
             options.ValidIssuers.Add(BenchmarkPayloads.JwtIssuer);
             options.ValidAudiences.Add(BenchmarkPayloads.JwtAudience);
             options.RoleClaimType = "role";
