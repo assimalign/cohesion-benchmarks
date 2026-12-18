@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797627925705,
+  "lastUpdate": 1797627930649,
   "repoUrl": "https://github.com/assimalign/cohesion-benchmarks",
   "entries": {
     "libraries/ApplicationModel - time": [
@@ -134466,6 +134466,430 @@ window.BENCHMARK_DATA = {
             "value": 2384,
             "unit": "B",
             "extra": "cohesion 10.0.0-preview.0.ci.97 (f42f15cac9bb) on GitHub Actions 1000087830"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Chase Crawford",
+            "username": "dotnetcadet",
+            "email": "56458944+dotnetcadet@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "5ef47a3aa8cd7b6db98dda80c142d811fb0b15e0",
+          "message": "Merge pull request #24 from assimalign/claude/project-thread-aie4m6\n\nci(benchmarks): GitHub-hosted runners, weekly on Sundays, no macOS; pin cohesion ci.777",
+          "timestamp": "2026-12-18T17:51:10Z",
+          "url": "https://github.com/assimalign/cohesion-benchmarks/commit/5ef47a3aa8cd7b6db98dda80c142d811fb0b15e0"
+        },
+        "date": 1797627930309,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "AntiforgeryTokenBenchmarks.Issue - allocated",
+            "value": 1928,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "AntiforgeryTokenBenchmarks.Issue_AspNetCore - allocated",
+            "value": 2288,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "AntiforgeryTokenBenchmarks.Validate - allocated",
+            "value": 2224,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "AntiforgeryTokenBenchmarks.Validate_AspNetCore - allocated",
+            "value": 2600,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "ParameterBindingBenchmarks.Bind - allocated",
+            "value": 72,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "ParameterBindingBenchmarks.Bind_AspNetCore - allocated",
+            "value": 72,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "JwtBearerAuthenticationBenchmarks.Authenticate_AspNetCore - allocated",
+            "value": 11896,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "JwtBearerAuthenticationBenchmarks.Authenticate - allocated",
+            "value": 10648,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "CookieAuthenticationBenchmarks.Authenticate_AspNetCore - allocated",
+            "value": 6360,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "CookieAuthenticationBenchmarks.Authenticate - allocated",
+            "value": 5992,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "RolePolicyBenchmarks.Evaluate_AspNetCore - allocated",
+            "value": 704,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "RolePolicyBenchmarks.Evaluate - allocated",
+            "value": 72,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "OutputCacheBenchmarks.Serve(Bypass=False) - allocated",
+            "value": 504,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "OutputCacheBenchmarks.Serve_AspNetCore(Bypass=False) - allocated",
+            "value": 1424,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "OutputCacheBenchmarks.Serve(Bypass=True) - allocated",
+            "value": 128,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "OutputCacheBenchmarks.Serve_AspNetCore(Bypass=True) - allocated",
+            "value": 544,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "ErrorHandlingBenchmarks.Execute(Throw=False) - allocated",
+            "value": 72,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "ErrorHandlingBenchmarks.Execute(Throw=True) - allocated",
+            "value": 984,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "FeatureStampingBenchmarks.Dispatch(FeatureCount=4) - allocated",
+            "value": 1184,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "FeatureStampingBenchmarks.Dispatch(FeatureCount=16) - allocated",
+            "value": 1464,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "PipelineDispatchBenchmarks.Dispatch(MiddlewareCount=1) - allocated",
+            "value": 72,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "PipelineDispatchBenchmarks.Dispatch_AspNetCore(MiddlewareCount=1) - allocated",
+            "value": 72,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "PipelineDispatchBenchmarks.Dispatch(MiddlewareCount=10) - allocated",
+            "value": 72,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "PipelineDispatchBenchmarks.Dispatch_AspNetCore(MiddlewareCount=10) - allocated",
+            "value": 72,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "RateLimitingBenchmarks.Gate(Reject=False) - allocated",
+            "value": 352,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "RateLimitingBenchmarks.Gate_AspNetCore(Reject=False) - allocated",
+            "value": 312,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "RateLimitingBenchmarks.Gate(Reject=True) - allocated",
+            "value": 240,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "RateLimitingBenchmarks.Gate_AspNetCore(Reject=True) - allocated",
+            "value": 296,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "RouteMatchingBenchmarks.Select(RouteCount=1&Match=False) - allocated",
+            "value": 456,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "RouteMatchingBenchmarks.Select_AspNetCore(RouteCount=1&Match=False) - allocated",
+            "value": 120,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "RouteMatchingBenchmarks.Select(RouteCount=1&Match=True) - allocated",
+            "value": 568,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "RouteMatchingBenchmarks.Select_AspNetCore(RouteCount=1&Match=True) - allocated",
+            "value": 112,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "RouteMatchingBenchmarks.Select(RouteCount=100&Match=False) - allocated",
+            "value": 24216,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "RouteMatchingBenchmarks.Select_AspNetCore(RouteCount=100&Match=False) - allocated",
+            "value": 120,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "RouteMatchingBenchmarks.Select(RouteCount=100&Match=True) - allocated",
+            "value": 22752,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "RouteMatchingBenchmarks.Select_AspNetCore(RouteCount=100&Match=True) - allocated",
+            "value": 112,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "RoutePathBenchmarks.Match(Shape=catchall) - allocated",
+            "value": 512,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "RoutePathBenchmarks.Match(Shape=literal) - allocated",
+            "value": 192,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "RoutePathBenchmarks.Match(Shape=parameter) - allocated",
+            "value": 416,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "ContentNegotiationBenchmarks.Negotiate(Registrations=1&Scenario=Exact) - allocated",
+            "value": 504,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "ContentNegotiationBenchmarks.Negotiate(Registrations=1&Scenario=None) - allocated",
+            "value": 152,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "ContentNegotiationBenchmarks.Negotiate(Registrations=1&Scenario=Rejected) - allocated",
+            "value": 472,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "ContentNegotiationBenchmarks.Negotiate(Registrations=1&Scenario=Suffix) - allocated",
+            "value": 536,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "ContentNegotiationBenchmarks.Negotiate(Registrations=8&Scenario=Exact) - allocated",
+            "value": 944,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "ContentNegotiationBenchmarks.Negotiate(Registrations=8&Scenario=None) - allocated",
+            "value": 368,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "ContentNegotiationBenchmarks.Negotiate(Registrations=8&Scenario=Rejected) - allocated",
+            "value": 912,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "ContentNegotiationBenchmarks.Negotiate(Registrations=8&Scenario=Suffix) - allocated",
+            "value": 976,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "ContentRegistryBenchmarks.Reader(Registrations=1) - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "ContentRegistryBenchmarks.Writer(Registrations=1) - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "ContentRegistryBenchmarks.Reader(Registrations=8) - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "ContentRegistryBenchmarks.Writer(Registrations=8) - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "JsonContentBenchmarks.Read(TextLength=32) - allocated",
+            "value": 280,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "JsonContentBenchmarks.Read_AspNetCore(TextLength=32) - allocated",
+            "value": 544,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "JsonContentBenchmarks.Read(TextLength=4096) - allocated",
+            "value": 8408,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "JsonContentBenchmarks.Read_AspNetCore(TextLength=4096) - allocated",
+            "value": 12793,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "JsonContentBenchmarks.Write(TextLength=32) - allocated",
+            "value": 616,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "JsonContentBenchmarks.Write_AspNetCore(TextLength=32) - allocated",
+            "value": 72,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "JsonContentBenchmarks.Write(TextLength=4096) - allocated",
+            "value": 616,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "JsonContentBenchmarks.Write_AspNetCore(TextLength=4096) - allocated",
+            "value": 72,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "NegotiatedWriteBenchmarks.Write(Vary=) - allocated",
+            "value": 504,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "NegotiatedWriteBenchmarks.Write(Vary=Accept) - allocated",
+            "value": 504,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "NegotiatedWriteBenchmarks.Write(Vary=Origin) - allocated",
+            "value": 560,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "NegotiatedWriteBenchmarks.Write(Vary=Origin, *) - allocated",
+            "value": 504,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "NegotiatedWriteBenchmarks.Write(Vary=Origi(...)oding [23]) - allocated",
+            "value": 592,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "NegotiatedWriteBenchmarks.Write(Vary=Origi(...)CCEPT [31]) - allocated",
+            "value": 504,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "RequestValidationBenchmarks.Validate(Valid=False) - allocated",
+            "value": 12544,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
+          },
+          {
+            "name": "RequestValidationBenchmarks.Validate(Valid=True) - allocated",
+            "value": 2384,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009407"
           }
         ]
       }
