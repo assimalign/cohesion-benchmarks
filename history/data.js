@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797796195328,
+  "lastUpdate": 1797796198469,
   "repoUrl": "https://github.com/assimalign/cohesion-benchmarks",
   "entries": {
     "libraries/ApplicationModel - time": [
@@ -136799,6 +136799,100 @@ window.BENCHMARK_DATA = {
             "value": 3984,
             "unit": "B",
             "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009249"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Chase Crawford",
+            "username": "dotnetcadet",
+            "email": "56458944+dotnetcadet@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "5ef47a3aa8cd7b6db98dda80c142d811fb0b15e0",
+          "message": "Merge pull request #24 from assimalign/claude/project-thread-aie4m6\n\nci(benchmarks): GitHub-hosted runners, weekly on Sundays, no macOS; pin cohesion ci.777",
+          "timestamp": "2026-12-18T17:51:10Z",
+          "url": "https://github.com/assimalign/cohesion-benchmarks/commit/5ef47a3aa8cd7b6db98dda80c142d811fb0b15e0"
+        },
+        "date": 1797796197859,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "ClientBenchmarks.GetNamespace(EntryCount=8) - allocated",
+            "value": 4728,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011870"
+          },
+          {
+            "name": "ClientBenchmarks.ListNamespaces(EntryCount=8) - allocated",
+            "value": 2912,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011870"
+          },
+          {
+            "name": "ClientBenchmarks.GetNamespace(EntryCount=128) - allocated",
+            "value": 29352,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011870"
+          },
+          {
+            "name": "ClientBenchmarks.ListNamespaces(EntryCount=128) - allocated",
+            "value": 15728,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011870"
+          },
+          {
+            "name": "StoreBenchmarks.ReadNamespace(EntryCount=8) - allocated",
+            "value": 552,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011870"
+          },
+          {
+            "name": "StoreBenchmarks.ReadMissingNamespace(EntryCount=8) - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011870"
+          },
+          {
+            "name": "StoreBenchmarks.ListNamespaces(EntryCount=8) - allocated",
+            "value": 648,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011870"
+          },
+          {
+            "name": "StoreBenchmarks.ReadAndLookupKey(EntryCount=8) - allocated",
+            "value": 624,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011870"
+          },
+          {
+            "name": "StoreBenchmarks.ReadNamespace(EntryCount=128) - allocated",
+            "value": 3912,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011870"
+          },
+          {
+            "name": "StoreBenchmarks.ReadMissingNamespace(EntryCount=128) - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011870"
+          },
+          {
+            "name": "StoreBenchmarks.ListNamespaces(EntryCount=128) - allocated",
+            "value": 4008,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011870"
+          },
+          {
+            "name": "StoreBenchmarks.ReadAndLookupKey(EntryCount=128) - allocated",
+            "value": 3984,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011870"
           }
         ]
       }
