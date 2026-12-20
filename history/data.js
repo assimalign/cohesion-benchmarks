@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797794621913,
+  "lastUpdate": 1797794624736,
   "repoUrl": "https://github.com/assimalign/cohesion-benchmarks",
   "entries": {
     "libraries/ApplicationModel - time": [
@@ -58968,6 +58968,340 @@ window.BENCHMARK_DATA = {
             "value": 54536,
             "unit": "B",
             "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009052"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Chase Crawford",
+            "username": "dotnetcadet",
+            "email": "56458944+dotnetcadet@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "5ef47a3aa8cd7b6db98dda80c142d811fb0b15e0",
+          "message": "Merge pull request #24 from assimalign/claude/project-thread-aie4m6\n\nci(benchmarks): GitHub-hosted runners, weekly on Sundays, no macOS; pin cohesion ci.777",
+          "timestamp": "2026-12-18T17:51:10Z",
+          "url": "https://github.com/assimalign/cohesion-benchmarks/commit/5ef47a3aa8cd7b6db98dda80c142d811fb0b15e0"
+        },
+        "date": 1797794624367,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "BinaryReaderBenchmarks.ReadRecords(Records=8) - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "BinaryReaderBenchmarks.WriteRecords(Records=8) - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "BinaryReaderBenchmarks.ReadRecords(Records=128) - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "BinaryReaderBenchmarks.WriteRecords(Records=128) - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "BmffCursorBenchmarks.WalkHeaders - allocated",
+            "value": 7784,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "BmffDocumentBenchmarks.Load - allocated",
+            "value": 19168,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "BmffWritePlanBenchmarks.Save(Containers=1&Prefixed=False) - allocated",
+            "value": 1800,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "BmffWritePlanBenchmarks.Save(Containers=1&Prefixed=True) - allocated",
+            "value": 1864,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "BmffWritePlanBenchmarks.Save(Containers=16&Prefixed=False) - allocated",
+            "value": 21800,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "BmffWritePlanBenchmarks.Save(Containers=16&Prefixed=True) - allocated",
+            "value": 22824,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "CompositeContentBenchmarks.ReadParts - allocated",
+            "value": 3064,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "EbmlReaderBenchmarks.ReadValues - allocated",
+            "value": 4840,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "EbmlReaderBenchmarks.Load - allocated",
+            "value": 11480,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "ExecutableReaderBenchmarks.Read(Format=ELF) - allocated",
+            "value": 496,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "ExecutableReaderBenchmarks.Read(Format=MachO) - allocated",
+            "value": 408,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "ExecutableReaderBenchmarks.Read(Format=PE) - allocated",
+            "value": 664,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "HeifDocumentBenchmarks.Load(Brand=avif) - allocated",
+            "value": 41816,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "HeifDocumentBenchmarks.Load(Brand=heic) - allocated",
+            "value": 41816,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "MarkdownBenchmarks.Parse_Markdig - allocated",
+            "value": 20008,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "MarkdownBenchmarks.Parse - allocated",
+            "value": 128744,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "MarkdownBenchmarks.ToHtml_Markdig - allocated",
+            "value": 24248,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "MarkdownBenchmarks.ToHtml - allocated",
+            "value": 148752,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "MarkdownShapeBenchmarks.Parse(Shape=Blocks) - allocated",
+            "value": 238448,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "MarkdownShapeBenchmarks.Parse_Markdig(Shape=Blocks) - allocated",
+            "value": 32120,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "MarkdownShapeBenchmarks.Parse(Shape=Inline) - allocated",
+            "value": 139568,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "MarkdownShapeBenchmarks.Parse_Markdig(Shape=Inline) - allocated",
+            "value": 27752,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "MarkdownShapeBenchmarks.Render(Shape=Blocks) - allocated",
+            "value": 24792,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "MarkdownShapeBenchmarks.Render_Markdig(Shape=Blocks) - allocated",
+            "value": 4248,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "MarkdownShapeBenchmarks.Render(Shape=Inline) - allocated",
+            "value": 16776,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "MarkdownShapeBenchmarks.Render_Markdig(Shape=Inline) - allocated",
+            "value": 3336,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "MediaSampleBenchmarks.GetSample - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "MediaSampleBenchmarks.FindSample - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "MediaSampleBenchmarks.Seek - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "MkvBlockBenchmarks.Parse(Lacing=Xiph) - allocated",
+            "value": 456,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "MkvBlockBenchmarks.Parse(Lacing=FixedSize) - allocated",
+            "value": 456,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "MkvBlockBenchmarks.Parse(Lacing=Ebml) - allocated",
+            "value": 456,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "MkvDocumentBenchmarks.Load - allocated",
+            "value": 101704,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "MkvDocumentBenchmarks.ReadSamples - allocated",
+            "value": 6008,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "Mp4FileBenchmarks.Load - allocated",
+            "value": 58040,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "PdfPageBenchmarks.ReadGeometry(Pages=1) - allocated",
+            "value": 18688,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "PdfPageBenchmarks.ReadGeometry_PdfPig(Pages=1) - allocated",
+            "value": 2136235,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "PdfPageBenchmarks.ReadGeometry(Pages=8) - allocated",
+            "value": 44248,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "PdfPageBenchmarks.ReadGeometry_PdfPig(Pages=8) - allocated",
+            "value": 2162332,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "TextParsingBenchmarks.DecodeDetected - allocated",
+            "value": 16832,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "TextParsingBenchmarks.ReadLines - allocated",
+            "value": 5504,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "TextParsingBenchmarks.Tokenize - allocated",
+            "value": 2552,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "YamlBenchmarks.Parse_YamlDotNet - allocated",
+            "value": 55928,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "YamlBenchmarks.Parse - allocated",
+            "value": 47968,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "YamlEventBenchmarks.ParseEvents(Shape=Flow) - allocated",
+            "value": 68792,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "YamlEventBenchmarks.ParseEvents_YamlDotNet(Shape=Flow) - allocated",
+            "value": 67976,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "YamlEventBenchmarks.ParseEvents(Shape=Scalars) - allocated",
+            "value": 61624,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
+          },
+          {
+            "name": "YamlEventBenchmarks.ParseEvents_YamlDotNet(Shape=Scalars) - allocated",
+            "value": 54536,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011689"
           }
         ]
       }
