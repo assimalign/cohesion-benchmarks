@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797796868668,
+  "lastUpdate": 1797796910830,
   "repoUrl": "https://github.com/assimalign/cohesion-benchmarks",
   "entries": {
     "libraries/ApplicationModel - time": [
@@ -148867,6 +148867,56 @@ window.BENCHMARK_DATA = {
             "range": "± 180.688",
             "unit": "ns",
             "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009337\nmean 16413.033 ns"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Chase Crawford",
+            "username": "dotnetcadet",
+            "email": "56458944+dotnetcadet@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "5ef47a3aa8cd7b6db98dda80c142d811fb0b15e0",
+          "message": "Merge pull request #24 from assimalign/claude/project-thread-aie4m6\n\nci(benchmarks): GitHub-hosted runners, weekly on Sundays, no macOS; pin cohesion ci.777",
+          "timestamp": "2026-12-18T17:51:10Z",
+          "url": "https://github.com/assimalign/cohesion-benchmarks/commit/5ef47a3aa8cd7b6db98dda80c142d811fb0b15e0"
+        },
+        "date": 1797796890081,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "MediaHubApplicationBenchmarks.Build(ServiceCount=1)",
+            "value": 1843.845,
+            "range": "± 51.319",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011968\nmean 1839.671 ns"
+          },
+          {
+            "name": "MediaHubApplicationBenchmarks.BuildStartStop(ServiceCount=1)",
+            "value": 2604.644,
+            "range": "± 58.619",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011968\nmean 2591.055 ns"
+          },
+          {
+            "name": "MediaHubApplicationBenchmarks.Build(ServiceCount=16)",
+            "value": 5922.951,
+            "range": "± 81.019",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011968\nmean 5921.893 ns"
+          },
+          {
+            "name": "MediaHubApplicationBenchmarks.BuildStartStop(ServiceCount=16)",
+            "value": 9308.553,
+            "range": "± 227.78",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011968\nmean 9251.909 ns"
           }
         ]
       }
