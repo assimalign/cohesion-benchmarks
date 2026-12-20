@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797796527888,
+  "lastUpdate": 1797796562979,
   "repoUrl": "https://github.com/assimalign/cohesion-benchmarks",
   "entries": {
     "libraries/ApplicationModel - time": [
@@ -141772,6 +141772,63 @@ window.BENCHMARK_DATA = {
             "range": "± 4.713",
             "unit": "ns",
             "extra": "cohesion 11.0.0-preview.0.ci.777 (e6e2954578d4) on GitHub Actions 1000009288\nmean 219.813 ns"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Chase Crawford",
+            "username": "dotnetcadet",
+            "email": "56458944+dotnetcadet@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "5ef47a3aa8cd7b6db98dda80c142d811fb0b15e0",
+          "message": "Merge pull request #24 from assimalign/claude/project-thread-aie4m6\n\nci(benchmarks): GitHub-hosted runners, weekly on Sundays, no macOS; pin cohesion ci.777",
+          "timestamp": "2026-12-18T17:51:10Z",
+          "url": "https://github.com/assimalign/cohesion-benchmarks/commit/5ef47a3aa8cd7b6db98dda80c142d811fb0b15e0"
+        },
+        "date": 1797796544009,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "IdentityHubApplicationBenchmarks.Build(ClientCount=1)",
+            "value": 19095.294,
+            "range": "± 386.805",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011910\nmean 19094.727 ns"
+          },
+          {
+            "name": "IdentityHubApplicationBenchmarks.Build(ClientCount=16)",
+            "value": 27924.695,
+            "range": "± 358.845",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011910\nmean 27936.327 ns"
+          },
+          {
+            "name": "IdentitySigningBenchmarks.IssueAccessToken",
+            "value": 90118.732,
+            "range": "± 1019.463",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011910\nmean 90014.353 ns"
+          },
+          {
+            "name": "IdentitySigningBenchmarks.IssueIdentityToken",
+            "value": 89573.212,
+            "range": "± 1066.206",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011910\nmean 89598.163 ns"
+          },
+          {
+            "name": "IdentitySigningBenchmarks.WriteJwks",
+            "value": 193.794,
+            "range": "± 5.212",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011910\nmean 195.512 ns"
           }
         ]
       }
