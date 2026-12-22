@@ -37,8 +37,9 @@ On `main` and on the weekly run it measures each suite on **Linux and Windows**,
 the cases that opt into it; pull requests measure Linux only. Each leg records its own history series and is
 compared only against itself — see [Legs](CONVENTIONS.md#legs-operating-system-framework-and-runtime).
 
-**[The dashboard](https://assimalign.github.io/cohesion-benchmarks/)** shows that history: every area's movement
-since the previous run on one screen, a sidebar to each area, and a benchmark's own chart on demand. Its source is
+**[The dashboard](https://assimalign.github.io/cohesion-benchmarks/)** compares Cohesion with the .NET library you
+would otherwise use, on time and on allocations, for one operating system at a time. Open a library for its tests, and
+a test for its history. A second tab shows what changed since the previous run. Its source is
 [site/index.html](site/index.html) — one static page, no dependencies — published by
 [site.yml](.github/workflows/site.yml). The raw per-benchmark charts stay at
 [`/history/`](https://assimalign.github.io/cohesion-benchmarks/history/).
