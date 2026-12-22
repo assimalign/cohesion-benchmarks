@@ -259,44 +259,37 @@ $change = (./scripts/Resolve-CohesionVersion.ps1 -PullRequest 1700).Version
 
 ## The dashboard
 
-The site root is a dashboard over that history: every area's movement since the previous run on one screen, a
-sidebar to each area, and a benchmark's own chart on demand. Time and allocations are shown side by side
-throughout, and the **Time / Allocations** toggle decides which one the overview sorts by and the sparklines
-draw.
+The site root answers one question for someone who has never seen it: is Cohesion faster, and does it use less
+memory, than the .NET library they would otherwise use? What moved between runs is a second question with its own tab.
 
-Inside an area the benchmarks are split by what they measure:
+| View | Address | Shows |
+| --- | --- | --- |
+| Compare | `#linux` | How many comparisons Cohesion wins, ties and loses, then every library with its typical result |
+| One library | `#linux-http` | Every test as paired bars, Cohesion's over the other library's. Opening a test shows its history and its result on each operating system |
+| Changes | `#linux-changes` | What moved since the previous run |
 
-- **Measured against a counterpart** — the `Method` / `Method_Counterpart` pairs this document asks for. These
-  carry the number the comparison exists to produce, Cohesion ÷ the counterpart, for time and for allocations;
-  below 1× is Cohesion ahead. A subject measured against more than one counterpart shows each, worst first.
-- **Measured on its own** — a Cohesion API with nothing to compare against, where only the movement between runs
-  means anything.
+Three separations hold on every view:
 
-A **Measured on** row of chips picks the leg (above), and the whole dashboard follows it: the sidebar, the
-overview and the area views all show that leg alone. The chip count says how many areas recorded on it, because
-the non-baseline legs are partial by design — AOT measures only the opted-in cases. The row hides itself when
-only the baseline has ever recorded, so a repository that runs one leg is not offered a choice of one. An area
-view names the leg it is showing and links to the same area on the others; those are links rather than another
-column, because numbers from two machines do not belong in one comparison.
+- **Time and allocations are never mixed.** Each has its own panel, column and chart. They answer different questions,
+  and a library can win one and lose the other.
+- **Operating systems are never mixed.** The switch in the top bar picks one, and the page shows that one alone. A
+  second list beside it picks the runtime where an operating system has more than one leg. No total or average spans
+  two legs. An opened test lists its result on each leg as separate rows, because Cohesion against the other library
+  on one machine is a fair comparison and nanoseconds from two machines are not.
+- **Compared and not compared are never mixed.** The `Method` / `Method_Counterpart` pairs this document asks for
+  carry the comparison. A library or a test with nothing to compare against is listed under "Measured on their own",
+  outside the totals.
 
-**Expanding a benchmark charts its legs together.** Above the per-leg charts, one chart for time and one for
-allocations overlay every leg that recorded this benchmark, on shared axes, with each leg's latest value in the
-legend — this is where an operating system or framework difference is actually visible. Points are placed by
-**date**, not by position, because the legs record different numbers of runs and lining them up by index would
-put one machine's Monday beside another's Thursday. The chart is omitted when only one leg has the benchmark,
-so a single-leg repository sees exactly what it sees today.
+Results are written in words ("1.4× faster", "2.9× more"), so nobody has to know that a ratio below 1 is good. Blue
+is Cohesion ahead, orange is Cohesion behind, gray is the other library or no difference, and the words always say it
+too.
 
-A **Compare across** dropdown picks the axis: *Every leg*, or one of operating system, framework and runtime.
-Choosing an axis shows only the legs that differ along **that axis alone**, holding the others at baseline, and
-names each line by its value on it (`linux`, `windows`, `macos`). This is the difference between a comparison
-and a pile of lines: a leg such as `windows, aot` differs along two axes at once, so it belongs in *Every leg*
-and in neither single-axis view — including it would make a Windows-versus-Linux reading silently also a
-JIT-versus-AOT one. Only axes the legs actually vary along are offered, the choice is one setting for the page
-(changing it redraws every open benchmark, so two charts never answer different questions), and the dropdown
-appears only where there is more than one leg.
+**Changes reads time against the other library.** A whole run can land on a faster or slower machine and move every
+time in it. So a library's change is the median, over its pairs, of Cohesion's change divided by the counterpart's
+change in the same two runs. If both got 60% slower, it reads as steady. A library without counterparts shows its raw
+change and says that it may be the machine. Allocated bytes are exact, so each one that moved is listed.
 
-That split is derived from the names, so naming a counterpart after itself is what puts a benchmark in the first
-group. A suffixed name with no unsuffixed sibling stays a benchmark in its own right.
+The comparison is derived from the names, so naming a counterpart after itself is what puts a benchmark in it.
 
 ```
 site/index.html                       the source; one static page, no dependencies and no build step
@@ -313,18 +306,23 @@ Working on it: `site/` has no build step, so open `site/index.html` over HTTP wi
 `history/data.js` beside it (`site/history/data.js` is git-ignored for exactly this). A few conventions worth
 keeping if you edit it:
 
-- **Derive, never hardcode.** Areas, scopes, benchmark names and units all come out of `data.js`, so a new area
-  appears on the dashboard the first time it records, with no edit here.
+- **Derive, never hardcode.** Areas, benchmark names and legs all come out of `data.js`, so a new area appears on the
+  dashboard the first time it records, with no edit here. The maps at the top of the script only give recorded names a
+  friendlier label (`MicrosoftExtensions` reads "Microsoft.Extensions"), and a name that is missing from them still
+  shows. Add a new area to `ABOUT` and a new counterpart to `RIVALS` when you add the suite.
+- Two settings there do need an edit: `ENDED` when a leg stops being measured, and `BASE_TFM` when the first framework
+  changes, because the unlabelled series does not record which framework it ran on.
 - The allocation recorder names its benches `<Method> - allocated` and the time recorder does not; the page
   strips that suffix so one benchmark is one row with both metrics. Both recorders run on every recorded
-  commit even when one of them alerts, so the two series stay the same length; a row showing a trend for one
+  commit even when one of them alerts, so the two series stay the same length; a test with a result for one
   metric and not the other means a recording job failed, not that the benchmark skipped a metric.
-- An area's headline is the **median** ratio across its benchmarks, so one noisy outlier cannot move it, and a
-  change under 2% reads as flat. The red dot is the workflow's own alert threshold.
+- A library's typical result is the **median** ratio across its comparisons, so one outlier cannot move it. Within 5%
+  reads as "about the same". On Changes, a time under 10% reads as steady.
+- An area with no result for three weeks before the newest run is left out of the totals and named under "Not in the
+  latest run".
 - Counterparts are found by pairing `Method` with `Method_Suffix` inside the same class and parameters. Only a
   suffixed name beside an unsuffixed sibling counts, so `Parse_Large` on its own is not read as a rival.
+  A suffix that names another way to call Cohesion, not another library, goes in `OWN_VARIANTS` (`FromStrings` does).
 - It must survive an empty or missing `data.js` (the state before the first recording run) without throwing.
-- Each view carries a collapsed **How to read this table** panel and every column header a tooltip. The one
-  thing they exist to prevent is reading Δ as vs: Δ is this benchmark against its own previous run, vs is
-  Cohesion against its counterpart inside the latest run. Add or rename a column and that panel is part of the
-  change.
+- The Compare view ends with **How to read these results**, four plain answers for a first-time reader. A change to
+  what a word, a color or a threshold means changes that section too.
