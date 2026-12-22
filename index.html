@@ -4,1137 +4,766 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cohesion benchmarks</title>
-<meta name="description" content="Benchmark history for Cohesion, by area.">
+<meta name="description" content="How Cohesion compares with the usual .NET libraries on time and allocations, by operating system.">
 <style>
 :root {
-  color-scheme: light dark;
-  --bg: #ffffff;
-  --panel: #f6f7f9;
-  --panel-2: #ffffff;
-  --line: #e3e6ea;
-  --line-strong: #cfd4da;
-  --fg: #1b1f24;
-  --fg-dim: #5a6472;
-  --fg-faint: #8b95a3;
-  --accent: #2563eb;
-  --accent-soft: #e8efff;
-  --good: #137a4b;
-  --good-soft: #e3f5ec;
-  --bad: #b32318;
-  --bad-soft: #fdeceb;
-  --warn: #8a5a00;
-  --flat: #6b7483;
-  --radius: 8px;
+  color-scheme: light;
+  --bg: #ffffff; --soft: #f3f5fe; --line: #dfe3f0; --line-2: #c3c9dc;
+  --ink: #292b31; --dim: #5b6070;
+  --ahead: #1d66a7; --behind: #b8500f; --same: #8f96a8; --other: #a3a9bb; --track: #e8ebf6;
+  --top: 61px;
+  --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0d1117; --panel: #161b22; --panel-2: #11161d; --line: #262d36; --line-strong: #39414c;
-    --fg: #e6edf3; --fg-dim: #9aa6b2; --fg-faint: #6e7a87; --accent: #4f8cff; --accent-soft: #15233d;
-    --good: #3fb950; --good-soft: #10261a; --bad: #f85149; --bad-soft: #2d1513;
-    --warn: #d29922; --flat: #8b949e;
+  :root {
+    color-scheme: dark;
+    --bg: #161826; --soft: #1e2133; --line: #2e3247; --line-2: #454b66;
+    --ink: #e9e9ed; --dim: #a5aabc;
+    --ahead: #5197db; --behind: #e2803a; --same: #7d8499; --other: #6c738a; --track: #262a3e;
   }
 }
-:root[data-theme="dark"] {
-  --bg: #0d1117; --panel: #161b22; --panel-2: #11161d; --line: #262d36; --line-strong: #39414c;
-  --fg: #e6edf3; --fg-dim: #9aa6b2; --fg-faint: #6e7a87; --accent: #4f8cff; --accent-soft: #15233d;
-  --good: #3fb950; --good-soft: #10261a; --bad: #f85149; --bad-soft: #2d1513;
-  --warn: #d29922; --flat: #8b949e;
+/* The header band keeps the brand's dark ground in both themes, so it carries the on-dark set everywhere. */
+.dark {
+  --bg: #161826; --soft: #1f2236; --line: #333852; --line-2: #4b5170;
+  --ink: #e9e9ed; --dim: #b1b6c8;
+  --ahead: #5197db; --behind: #e2803a; --same: #7d8499; --track: #262a3e;
+  background: var(--bg); color: var(--ink); color-scheme: dark;
 }
-* { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; }
-body {
-  background: var(--bg); color: var(--fg); font-family: var(--sans);
-  font-size: 14px; line-height: 1.45; -webkit-font-smoothing: antialiased;
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: calc(var(--top) + 90px); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+h1, h2, h3, p { margin: 0; }
+a { color: var(--ahead); }
+button, select, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ahead); outline-offset: 2px; border-radius: 4px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-inline: max(20px, 3vw); }
+.dim { color: var(--dim); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- top bar: where you are, and which operating system you are looking at ---------- */
+.bar { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid var(--line); }
+.bar .wrap { padding-block: 8px; display: flex; align-items: center; gap: 8px 28px; flex-wrap: wrap; }
+.logo { display: flex; align-items: center; gap: 6px; color: var(--ink); text-decoration: none; font-weight: 500; letter-spacing: -.015em; font-size: 17px; }
+.logo svg { width: 34px; height: 34px; margin-left: -6px; }
+.logo span { color: var(--dim); }
+.tabs { display: flex; gap: 20px; }
+.tabs a { color: var(--dim); text-decoration: none; font-size: 15px; line-height: 42px; border-bottom: 2px solid transparent; }
+.tabs a:hover { color: var(--ink); }
+.tabs a[aria-current] { color: var(--ink); border-color: var(--ahead); }
+.pick { margin-left: auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: 8px; padding: 2px; }
+.seg a { padding: 0 14px; line-height: 38px; font-size: 14.5px; border-radius: 6px; color: var(--dim); text-decoration: none; white-space: nowrap; }
+.seg a:hover { color: var(--ink); }
+.seg a[aria-current] { background: var(--ink); color: var(--bg); font-weight: 600; }
+select { height: 44px; padding: 0 10px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--bg); font-size: 14.5px; max-width: 100%; }
+.pick select { max-width: 210px; }
+
+/* ---------- header band ---------- */
+.hero { padding-block: clamp(28px, 4vw, 52px) clamp(28px, 4vw, 48px); }
+.crumb { font-size: 14.5px; margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.crumb a { line-height: 44px; }
+h1 { font-size: clamp(30px, 4.2vw, 46px); line-height: 1.08; letter-spacing: -.025em; font-weight: 600; text-wrap: balance; max-width: 22ch; }
+.lead { margin-top: 16px; font-size: 17px; color: var(--dim); max-width: 66ch; text-wrap: pretty; }
+.lead strong { color: var(--ink); font-weight: 500; }
+.when { margin-top: 12px; font-size: 14px; color: var(--dim); }
+.notice { margin-top: 18px; padding: 10px 14px; border: 1px solid var(--line-2); border-radius: 8px; font-size: 14.5px; max-width: 80ch; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 56px); margin-top: clamp(26px, 3.4vw, 42px); }
+/* Both panels share their rows, so the two bars line up even when one headline takes a second line. */
+.sum { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+.sum h2 { font-size: 17px; font-weight: 600; }
+.sum h2 span { font-weight: 400; color: var(--dim); }
+.sum .big { font-size: clamp(23px, 2.3vw, 29px); line-height: 1.15; letter-spacing: -.02em; font-weight: 600; margin: 8px 0 16px; }
+.split { display: flex; gap: 2px; height: 28px; }
+.split i { display: block; border-radius: 4px; min-width: 3px; }
+.keys { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 10px; font-size: 14.5px; }
+.keys b { font-weight: 600; }
+.dot { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; background: var(--same); }
+.ahead { background: var(--ahead); } .behind { background: var(--behind); } .same { background: var(--same); }
+
+/* ---------- lists: name, then time, then allocations. The same three columns on every view ---------- */
+.sect { padding-block: clamp(26px, 3.4vw, 44px); }
+.sect-top { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: end; justify-content: space-between; margin-bottom: 10px; }
+.sect-top h2 { font-size: 24px; letter-spacing: -.015em; line-height: 1.2; font-weight: 600; }
+.sect-top p { color: var(--dim); font-size: 15px; margin-top: 6px; max-width: 72ch; }
+.tools { display: flex; gap: 10px; flex-wrap: wrap; }
+input[type=search] { height: 44px; width: 240px; padding: 0 12px; font-size: 16px; background: var(--bg); border: 1px solid var(--line-2); border-radius: 8px; }
+.row, .cols { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr) minmax(0, 1.25fr); column-gap: clamp(20px, 3vw, 44px); }
+.cols { position: sticky; top: var(--top); z-index: 3; background: var(--bg); border-bottom: 1px solid var(--line-2); padding-block: 12px 8px; align-items: end; font-size: 13.5px; color: var(--dim); }
+.cols strong { display: block; font-size: 16px; color: var(--ink); font-weight: 600; }
+.axis { display: grid; grid-template-columns: 1fr 1fr; margin-top: 4px; font-size: 13px; }
+.axis span:last-child { text-align: right; }
+.row { border-bottom: 1px solid var(--line); padding-block: 13px; align-items: center; }
+a.row { color: inherit; text-decoration: none; }
+a.row:hover, .test > .row:hover { background: var(--soft); box-shadow: -14px 0 var(--soft), 14px 0 var(--soft); }
+.nm { font-weight: 600; font-size: 16.5px; }
+.nm + p { font-size: 14px; color: var(--dim); line-height: 1.4; }
+.cell-t { display: none; }
+
+/* one library: how far its typical test sits to either side of "the same" */
+.div { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 14px; align-items: center; }
+.verdict { font-weight: 600; font-size: 15px; line-height: 1.3; }
+.verdict small { display: block; font-weight: 400; font-size: 13px; color: var(--dim); }
+.scale { position: relative; height: 22px; background: linear-gradient(var(--line-2), var(--line-2)) 50% 0 / 1px 100% no-repeat; }
+.scale::before { content: ""; position: absolute; inset: 9px 0; background: var(--track); border-radius: 2px; }
+.scale i { position: absolute; top: 4px; bottom: 4px; }
+.scale .ahead { right: 50%; border-radius: 4px 0 0 4px; } .scale .behind { left: 50%; border-radius: 0 4px 4px 0; }
+.scale .same { left: calc(50% - 4px); width: 9px; border-radius: 3px; }
+.scale .over { width: 50% !important; }
+.scale .over::after { content: ""; position: absolute; top: 0; bottom: 0; width: 3px; background: var(--bg); transform: skewX(-18deg); }
+.scale .ahead.over::after { left: 12px; } .scale .behind.over::after { right: 12px; }
+
+/* one test: Cohesion's bar over the other library's, on the same scale */
+.says { font-size: 15px; font-weight: 600; line-height: 1.35; margin-bottom: 6px; display: flex; align-items: baseline; }
+.says .dot { align-self: center; }
+.says span { font-weight: 400; color: var(--dim); font-size: 14px; margin-left: .35em; }
+.pair { display: grid; grid-template-columns: minmax(96px, 34%) minmax(0, 1fr); gap: 3px 12px; align-items: center; font-size: 13.5px; }
+.pair > span:nth-child(odd) { color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pair > span:nth-child(1) { color: var(--ink); font-weight: 500; }
+.track { display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.track i { height: 9px; border-radius: 0 4px 4px 0; min-width: 2px; background: var(--other); flex: 0 1 auto; }
+.track i.ahead { background: var(--ahead); } .track i.behind { background: var(--behind); } .track i.same { background: var(--same); }
+.solo { font-variant-numeric: tabular-nums; font-size: 15px; }
+.solo small { color: var(--dim); font-size: 13.5px; margin-left: 8px; }
+
+.group { margin-top: 30px; padding-bottom: 8px; font-size: 18px; font-weight: 600; letter-spacing: -.01em; border-bottom: 1px solid var(--line-2); }
+.group:first-of-type { margin-top: 18px; }
+.open { display: block; width: 100%; min-height: 44px; text-align: left; background: none; border: 0; padding: 0 0 0 22px; cursor: pointer; }
+.open .nm::before { content: ""; position: absolute; left: -19px; top: 7px; width: 7px; height: 7px; border: solid var(--dim); border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+.open[aria-expanded=true] .nm::before { transform: rotate(45deg); }
+.open .nm { display: block; position: relative; font-size: 15.5px; }
+.open .ps { display: block; font-size: 13.5px; color: var(--dim); }
+
+/* ---------- a test, opened ---------- */
+.more { background: var(--soft); padding: 22px clamp(14px, 2vw, 26px) 24px; border-bottom: 1px solid var(--line-2); }
+.more h3 { font-size: 15.5px; font-weight: 600; margin-bottom: 8px; }
+.charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px clamp(24px, 4vw, 48px); }
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: 168px; overflow: visible; }
+.chart text { font: 12.5px var(--sans); fill: var(--dim); font-variant-numeric: tabular-nums; }
+.lgd { display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: 13.5px; color: var(--dim); margin-bottom: 8px; }
+.lgd i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: 3px; }
+.tip { position: absolute; pointer-events: none; background: var(--bg); border: 1px solid var(--line-2); border-radius: 8px; padding: 8px 10px; font-size: 13px; line-height: 1.45; white-space: nowrap; box-shadow: 0 6px 20px rgb(0 0 0 / .16); z-index: 2; }
+.scroll { overflow-x: auto; margin-top: 24px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+caption { text-align: left; font-weight: 600; font-size: 15.5px; padding-bottom: 8px; }
+th, td { text-align: left; padding: 8px 16px 8px 0; border-bottom: 1px solid var(--line); white-space: nowrap; vertical-align: top; }
+th { font-weight: 500; color: var(--dim); font-size: 13.5px; }
+td:first-child { font-weight: 500; }
+.legs { table-layout: fixed; }
+.legs th, .legs td { white-space: normal; }
+.legs th:first-child, .legs td:first-child { padding-left: 12px; }
+.legs p + p { margin-top: 6px; }
+.legs .dim { font-weight: 400; font-size: 13.5px; }
+tr.now td { background: color-mix(in srgb, var(--ahead) 9%, transparent); }
+.meta { margin-top: 18px; font-size: 13.5px; color: var(--dim); display: flex; flex-wrap: wrap; gap: 4px 22px; }
+code { font-family: var(--mono); font-size: .93em; overflow-wrap: anywhere; }
+
+/* ---------- libraries with nothing to compare against, and the explanation ---------- */
+.band { background: var(--soft); }
+.links { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0 clamp(20px, 3vw, 40px); }
+.links a { display: block; color: inherit; text-decoration: none; padding: 11px 0; border-bottom: 1px solid var(--line-2); }
+.links a:hover .nm { text-decoration: underline; }
+.links .nm { font-size: 15.5px; }
+.links small { font-size: 13.5px; color: var(--dim); display: block; }
+.qa { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 26px clamp(24px, 4vw, 56px); margin-top: 8px; }
+.qa h3 { font-size: 16.5px; font-weight: 600; margin-bottom: 4px; }
+.qa p { font-size: 15px; color: var(--dim); max-width: 60ch; }
+.foot { font-size: 14px; color: var(--dim); display: flex; flex-wrap: wrap; gap: 6px 24px; padding-block: 24px 40px; }
+.none { padding: 28px 0; color: var(--dim); }
+[hidden] { display: none !important; }
+
+@media (max-width: 960px) {
+  .cols { display: none; }
+  .row { grid-template-columns: minmax(0, 1fr); row-gap: 12px; padding-block: 18px; }
+  .cell-t { display: block; font-size: 13.5px; font-weight: 600; color: var(--dim); margin-bottom: 2px; }
+  .charts { grid-template-columns: minmax(0, 1fr); }
+  html { scroll-padding-top: 20px; }
+  /* A library keeps time and allocations side by side at every width. */
+  a.row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  a.row > :first-child { grid-column: 1 / -1; }
+  .div { grid-template-columns: minmax(0, 1fr); gap: 6px; align-content: start; }
+  a.row { align-items: start; }
 }
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
-
-/* ---------- shell ---------- */
-.shell { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: 100vh; }
-@media (max-width: 860px) { .shell { grid-template-columns: minmax(0, 1fr); } }
-
-/* ---------- sidebar ---------- */
-.side {
-  border-right: 1px solid var(--line); background: var(--panel);
-  display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; overflow: hidden;
+@media (min-width: 600px) and (max-width: 960px) {
+  .test > .row { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .test > .row > :first-child { grid-column: 1 / -1; }
 }
-@media (max-width: 860px) { .side { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); } }
-.brand { padding: 14px 16px 10px; border-bottom: 1px solid var(--line); }
-.brand h1 { margin: 0; font-size: 14px; letter-spacing: .01em; }
-.brand p { margin: 2px 0 0; font-size: 11.5px; color: var(--fg-faint); }
-.side-search { padding: 10px 12px; border-bottom: 1px solid var(--line); }
-.side-search input {
-  width: 100%; padding: 6px 9px; font: inherit; font-size: 12.5px; color: var(--fg);
-  background: var(--panel-2); border: 1px solid var(--line-strong); border-radius: 6px;
+@media (max-width: 760px) {
+  .bar { position: static; }
+  .bar .wrap { padding-block: 8px 12px; }
+  .legs th:first-child { width: 27%; }
+  .legs th, .legs td { padding-right: 8px; }
+  .legs th:first-child, .legs td:first-child { padding-left: 8px; }
+  .pick { margin-left: 0; width: 100%; }
+  .two { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .sum { display: block; }
+  .tools, input[type=search], .tools select { width: 100%; }
 }
-.side-search input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
-.nav { overflow-y: auto; padding: 6px 0 16px; flex: 1; }
-@media (max-width: 860px) { .nav { max-height: 44vh; } }
-.nav-group { padding: 10px 16px 4px; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--fg-faint); }
-.nav a {
-  display: flex; align-items: center; gap: 8px; padding: 5px 16px; color: var(--fg-dim);
-  font-size: 13px; border-left: 2px solid transparent;
-}
-.nav a:hover { background: var(--panel-2); color: var(--fg); text-decoration: none; }
-.nav a.on { background: var(--accent-soft); color: var(--fg); border-left-color: var(--accent); font-weight: 600; }
-.nav a .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.nav a .ct { font-size: 11px; color: var(--fg-faint); font-variant-numeric: tabular-nums; }
-
-/* ---------- main ---------- */
-.main { min-width: 0; padding: 20px 24px 64px; }
-@media (max-width: 860px) { .main { padding: 16px; } }
-.head { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: baseline; margin-bottom: 4px; }
-.head h2 { margin: 0; font-size: 20px; }
-.head .sub { color: var(--fg-dim); font-size: 12.5px; }
-.note { color: var(--fg-dim); font-size: 12.5px; margin: 6px 0 18px; max-width: 76ch; }
-
-/* ---------- kpis ---------- */
-.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 0 0 20px; }
-.kpi { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; }
-.kpi .k { font-size: 10.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--fg-faint); }
-.kpi .v { font-size: 21px; font-weight: 650; font-variant-numeric: tabular-nums; margin-top: 2px; }
-.kpi .v small { display: block; font-size: 12px; font-weight: 400; color: var(--fg-dim); }
-
-/* ---------- table ---------- */
-/* The card scrolls sideways whenever the table needs more width than it has, at any window size, rather
-   than clipping its right-hand columns; `overflow-y: hidden` keeps the sticky header sticking to the page.
-   The min-width stops the columns squashing into each other before the scrollbar appears. */
-.card { background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius); overflow-x: auto; overflow-y: hidden; }
-.card table { min-width: 760px; }
-/* The benchmark name is the one column you cannot skim when it is wrapped to three lines. Give it room and
-   let the card scroll instead; before the card scrolled, this would have clipped the right-hand columns. */
-td.bench-name { min-width: 260px; }
-table { width: 100%; border-collapse: collapse; }
-th, td { text-align: left; padding: 7px 12px; border-bottom: 1px solid var(--line); }
-th { vertical-align: middle; }
-/* Top, not middle: a row with several counterparts is taller than one line, and centring its cells
-   would float the single-line values between the stacked ratios instead of beside the first one. */
-td { vertical-align: top; }
-th {
-  font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--fg-faint);
-  background: var(--panel); position: sticky; top: 0; z-index: 1; white-space: nowrap; font-weight: 600;
-}
-/* A header sits over its numbers, so it is aligned the same way they are. */
-th.num { text-align: right; }
-
-/* ---------- metric groups ---------- */
-/* Time and allocations are different measures; a rule between them stops the eye reading across the boundary. */
-.gsep { border-left: 2px solid var(--line-strong); }
-thead tr.groups th {
-  height: 26px; padding: 4px 12px; top: 0;
-  font-size: 10px; letter-spacing: .09em; color: var(--fg-dim); text-align: center;
-}
-thead tr.groups th.blank { background: var(--panel); }
-thead tr.cols th { top: 26px; }
-th.sortable { cursor: pointer; user-select: none; }
-th.sortable:hover { color: var(--fg); }
-th .arrow { opacity: .45; font-size: 9px; }
-tbody tr:last-child td { border-bottom: 0; }
-tbody tr.clickable { cursor: pointer; }
-tbody tr.clickable:hover { background: var(--panel); }
-td.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono); font-size: 12px; white-space: nowrap; }
-td.name { font-weight: 550; }
-td.name .scope { color: var(--fg-faint); font-weight: 400; font-size: 11.5px; }
-.bench-name { font-family: var(--mono); font-size: 12px; word-break: break-word; }
-.bench-name .cls { color: var(--fg-faint); }
-
-/* ---------- deltas ---------- */
-.d { display: inline-block; min-width: 62px; text-align: right; padding: 1px 6px; border-radius: 999px; font-variant-numeric: tabular-nums; font-size: 11.5px; font-weight: 600; font-family: var(--mono); }
-.d.up { color: var(--bad); background: var(--bad-soft); }
-.d.down { color: var(--good); background: var(--good-soft); }
-.d.flat { color: var(--flat); }
-.d.none { color: var(--fg-faint); font-weight: 400; }
-.alertdot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--bad); margin-left: 6px; vertical-align: 1px; }
-.rival { font-size: 10.5px; color: var(--fg-faint); font-family: var(--sans); }
-/* Counterpart ratios stack one per line; the grid keeps the ratios in one column and the names in
-   another, so several counterparts read down the column instead of staggering with the name lengths. */
-.vslist { display: inline-grid; grid-template-columns: auto auto; column-gap: 6px; row-gap: 3px; align-items: center; }
-.vslist .rival { justify-self: start; text-align: left; }
-
-/* ---------- leg picker ---------- */
-.variants { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0 2px; }
-.vlabel { font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--fg-faint); margin-right: 2px; }
-.vchip {
-  font: inherit; font-size: 12px; padding: 3px 10px; cursor: pointer; border-radius: 999px;
-  border: 1px solid var(--line-strong); background: var(--panel-2); color: var(--fg-dim); font-family: var(--mono);
-}
-.vchip:hover { color: var(--fg); }
-.vchip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
-.vcount { opacity: .65; font-size: 10.5px; margin-left: 3px; }
-.alsoon { font-size: 12px; color: var(--fg-dim); margin: 8px 0 0; }
-.alsoon a { color: var(--accent); text-decoration: none; }
-.alsoon a:hover { text-decoration: underline; }
-
-/* ---------- metric toggle ---------- */
-.toggle { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 6px; overflow: hidden; margin-left: auto; }
-.toggle button {
-  font: inherit; font-size: 12px; padding: 3px 11px; border: 0; cursor: pointer;
-  background: var(--panel-2); color: var(--fg-dim);
-}
-.toggle button + button { border-left: 1px solid var(--line-strong); }
-.toggle button:hover { color: var(--fg); }
-.toggle button.on { background: var(--accent); color: #fff; }
-
-/* ---------- section rows ---------- */
-tr.sect td {
-  background: var(--panel); font-size: 11px; color: var(--fg-dim); padding: 6px 12px;
-  border-top: 1px solid var(--line-strong);
-}
-tr.sect td span { color: var(--fg-faint); }
-
-/* ---------- spark ---------- */
-.spark { display: block; }
-.spark path.ln { fill: none; stroke: var(--accent); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
-.spark path.ar { fill: var(--accent); opacity: .10; }
-.spark circle { fill: var(--accent); }
-.spark .flatline { stroke: var(--fg-faint); }
-
-/* ---------- detail ---------- */
-.detail { padding: 14px 12px 18px; background: var(--panel); border-top: 1px solid var(--line); }
-.chartwrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
-.chart { background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px 6px; min-width: 0; }
-.chart h4 { margin: 0 0 2px; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--fg-faint); }
-.chart .cur { font-family: var(--mono); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.chart svg { width: 100%; height: 108px; overflow: visible; }
-/* ---------- across-legs axis picker ---------- */
-.axispick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; }
-.axispick .axislabel { font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--fg-faint); }
-.axispick select {
-  font: inherit; font-size: 12px; font-family: var(--mono); padding: 3px 8px; border-radius: 6px;
-  border: 1px solid var(--line-strong); background: var(--panel-2); color: var(--fg);
-}
-.axisnote { font-size: 11.5px; color: var(--fg-faint); }
-
-/* The cross-leg chart spans the detail grid: several lines in one 560px column is unreadable. */
-.chart.wide { grid-column: 1 / -1; }
-.chart.wide svg { height: 132px; }
-.chart.wide .lbl { font-size: 13px; }
-.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 2px 0 6px; }
-.lgi { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--fg-dim); font-family: var(--mono); }
-.lgi i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
-.lgi b { color: var(--fg); font-weight: 600; font-variant-numeric: tabular-nums; }
-.chart .gl { stroke: var(--line); stroke-width: 1; }
-.chart .lbl { fill: var(--fg-faint); font-size: 9.5px; font-family: var(--mono); }
-.runs { margin-top: 12px; font-size: 12px; color: var(--fg-dim); }
-.runs code { font-family: var(--mono); font-size: 11.5px; }
-.empty { padding: 28px 16px; text-align: center; color: var(--fg-faint); font-size: 13px; }
-
-/* ---------- how to read ---------- */
-.howto { margin: 0 0 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
-.howto > summary {
-  cursor: pointer; padding: 7px 12px; font-size: 12.5px; color: var(--fg-dim); list-style: none;
-  display: flex; align-items: center; gap: 7px; user-select: none;
-}
-.howto > summary::-webkit-details-marker { display: none; }
-.howto > summary::before { content: "?"; display: inline-grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 10px; font-weight: 700; }
-.howto > summary:hover { color: var(--fg); }
-.howto[open] > summary { border-bottom: 1px solid var(--line); color: var(--fg); }
-.howto .body { padding: 10px 12px 12px; font-size: 12.5px; color: var(--fg-dim); }
-.howto dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 14px; margin: 0 0 10px; }
-@media (max-width: 620px) { .howto dl { grid-template-columns: minmax(0, 1fr); gap: 1px; } .howto dd { margin-bottom: 7px; } }
-.howto dt { font-weight: 650; color: var(--fg); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; padding-top: 1px; }
-.howto dd { margin: 0; }
-.howto p { margin: 8px 0 0; max-width: 84ch; }
-.howto .ex { font-family: var(--mono); font-size: 11.5px; color: var(--fg); }
-.foot { margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--fg-faint); font-size: 11.5px; display: flex; flex-wrap: wrap; gap: 6px 16px; }
-.pill { display: inline-block; font-family: var(--mono); font-size: 11px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; color: var(--fg-dim); }
-.legend { font-size: 11.5px; color: var(--fg-faint); margin: 10px 0 0; }
 </style>
 </head>
 <body>
-<div class="shell">
-  <aside class="side">
-    <div class="brand">
-      <h1>Cohesion benchmarks</h1>
-      <p id="brandsub">loading…</p>
-    </div>
-    <div class="side-search"><input id="filter" type="search" placeholder="Filter areas…" autocomplete="off" aria-label="Filter areas"></div>
-    <nav class="nav" id="nav"></nav>
-  </aside>
-  <main class="main" id="main"></main>
-</div>
+<div class="bar dark"><div class="wrap">
+  <a class="logo" id="home" href="#">
+    <svg viewBox="14 14 68 68" aria-hidden="true"><path d="M62.9 34.6A20 20 0 1 0 62.9 61.4" fill="none" stroke="#e9e9ed" stroke-width="7" stroke-linecap="round"/><circle cx="48" cy="48" r="10" fill="#5197db" opacity=".2"/><circle cx="48" cy="48" r="5.5" fill="#5197db"/></svg>
+    cohesion <span>benchmarks</span>
+  </a>
+  <nav class="tabs" id="tabs" aria-label="Views"></nav>
+  <div class="pick" id="pick"></div>
+</div></div>
+<main id="main"><div class="wrap none">Loading the benchmark history…</div></main>
+<noscript><div class="wrap none">This page needs JavaScript to read the benchmark history.</div></noscript>
 
 <script src="history/data.js"></script>
 <script>
 "use strict";
+{
+// ------------------------------------------------------------------ settings
+// How the page works and what to keep when editing it: CONVENTIONS.md, "The dashboard".
+// Everything on the page is read from history/data.js, which github-action-benchmark writes. The maps below only
+// give recorded names a friendlier label; a name that is missing from them still shows, spelled as it was recorded.
 
-// ---------------------------------------------------------------- data model
-// history/data.js is written by github-action-benchmark: entries are keyed
-// "<scope>/<Area> - time" and "<scope>/<Area> - allocations", each an array of
-// runs (one per recorded commit) holding one bench per benchmark method.
-var RAW = (window.BENCHMARK_DATA && window.BENCHMARK_DATA.entries) || {};
-var LAST_UPDATE = (window.BENCHMARK_DATA || {}).lastUpdate || 0;
-var REPO = (window.BENCHMARK_DATA || {}).repoUrl || "https://github.com/assimalign/cohesion-benchmarks";
+// Within this distance of the other library a result reads as "about the same".
+const SAME = 0.05;
+// A change between two runs has to pass this, after the machine's own speed is taken out, to be called a change.
+const MOVED = 0.10;
+// The workflow's alert threshold for time (benchmarks.yml): raw current / previous.
+const ALERT = 1.5;
+// An area with no result this long before the newest run has left the suite, and stays out of today's totals.
+const GONE = 21 * 864e5;
+// The scale of the library bars: 8x either way fills its half.
+const FULL = 8;
+// The unlabelled series follow the suite's first framework, which changed on this date.
+const BASE_TFM = [["net10.0", 0], ["net11.0", Date.UTC(2026, 11, 13)]];
 
-// The workflow's alert thresholds: a ratio past these fails the run.
-var ALERT = { time: 1.5, alloc: 1.1 };
-// Below this, a change is reported as flat: shared runners are noisy.
-var NOISE = 0.02;
-// Which metric the overview sorts by and the sparklines draw. Both are always shown as columns.
-var PRIMARY = "time";
+const OS = { linux: "Linux", windows: "Windows", macos: "macOS" };
+// Series that get no new points (CONVENTIONS.md, "Legs"). They stay readable and say that they ended.
+const ENDED = new Set(["macos", "self-hosted"]);
 
-function metricOf(key) {
-  if (/ - time$/.test(key)) return "time";
-  if (/ - allocations?$/.test(key)) return "alloc";
-  return null;
-}
-function areaOf(key) { return key.replace(/ - (time|allocations?)$/, ""); }
+const RIVALS = {
+  AspNetCore: "ASP.NET Core", MicrosoftExtensions: "Microsoft.Extensions", MicrosoftIdentityModel: "Microsoft.IdentityModel",
+  MicrosoftOpenApi: "Microsoft.OpenApi", SystemIO: "System.IO", SystemIOPipelines: "System.IO.Pipelines",
+  SystemNetHttp: "System.Net.Http", SystemNetServerSentEvents: "System.Net.ServerSentEvents",
+  SystemSecurityCryptography: "System.Security.Cryptography", SystemThreadingRateLimiting: "System.Threading.RateLimiting",
+  AmqpNetLite: "AMQPNetLite", Sqlite: "SQLite", ConcurrentDictionary: "ConcurrentDictionary", MemoryPool: "MemoryPool<T>",
+  String: "string methods", Regex: "Regex", PdfPig: "PdfPig", YamlDotNet: "YamlDotNet", AutoMapper: "AutoMapper",
+  FluentValidation: "FluentValidation",
+};
+// Suffixes that name another way of calling Cohesion, not another library.
+const OWN_VARIANTS = new Set(["FromStrings"]);
 
-// CI measures each suite on more than one machine and runtime. The baseline leg -- Linux, the first framework,
-// the JIT -- records under the bare area name, as it always has; every other leg appends its label, so
-// "libraries/Http (windows)" and "libraries/Http (aot)" are separate series rather than extra points in the
-// Linux one. Mixing runners into one series would make every point a comparison between machines.
-// The unlabelled baseline series crossed from .NET 10 to .NET 11 on 2026-12-13.
-// The cohesion pin moved from 10.0.0-preview.0.ci.185 to 11.0.0-preview.0.ci.434, and BenchmarkDotNet
-// moved from 0.15.8 to 0.16.0-preview.2. A step there reflects the runtime and BenchmarkDotNet upgrades.
-var BASELINE_TFM = "net11.0";
-var BASELINE_VARIANT = "linux · " + BASELINE_TFM + " · jit";
-function splitVariant(id) {
-  var m = /^(.*?)\s*\(([^()]*)\)\s*$/.exec(id);
-  return m ? { base: m[1], variant: m[2] } : { base: id, variant: "" };
-}
-function variantLabel(v) { return v === "" ? BASELINE_VARIANT : v; }
+const ABOUT = {
+  Amqp: "Encode and decode AMQP 1.0 messages", ApplicationModel: "Application graphs and deployment plans",
+  Cache: "In-memory caching", Configuration: "Settings from JSON, XML, INI, environment and command line",
+  Connections: "Network connection streams and pipes", Content: "Markdown, YAML, PDF and media files",
+  Core: "Paths, globs, ULIDs and other small building blocks", DependencyInjection: "Build a service container and resolve services",
+  Dns: "Read and write DNS messages", FileSystem: "Files, folders and glob matching", Hosting: "Start and stop an application host",
+  Http: "Headers, cookies, forms and HTTP/1 requests", IdentityModel: "Tokens, signing keys and claims", Logging: "Log entries and scopes",
+  ObjectMapping: "Copy data between object types", ObjectPool: "Reuse objects instead of allocating new ones",
+  ObjectValidation: "Check objects against rules", OpenApi: "Build, read and write OpenAPI documents",
+  OpenTelemetry: "Export logs over OTLP", Resilience: "Retries, timeouts, fallbacks and circuit breakers",
+  Security: "Data protection and certificates", ApiManager: "API management service", ConfigurationStore: "Central settings service",
+  Database: "SQL and key-value queries", EmailHub: "Email service", EventHub: "Event streaming service", IdentityHub: "Identity service",
+  IoTHub: "Device messaging service", LoadBalancer: "Spreads traffic over servers", LogSpace: "Log storage and search", MediaHub: "Media service",
+  MessageHub: "Queues and topics", NatGateway: "Shared outbound addresses", NotificationHub: "Notification service", Rezolvr: "DNS server",
+  Scheduler: "Cron schedules and job dispatch", SecretStore: "Secrets and certificates", VpnGateway: "Private network connections",
+  Web: "Routing, middleware, authentication and JSON",
+};
+const PHRASES = [["OpenIdConnect", "OpenID connect"], ["OpenApi", "OpenAPI"], ["OpenTelemetry", "OpenTelemetry"], ["NatGateway", "NAT gateway"], ["VpnGateway", "VPN gateway"],
+  ["SetCookie", "Set-Cookie"], ["XForwardedFor", "X-Forwarded-For"], ["Utf8", "UTF-8"],
+  ["Pkcs12", "PKCS#12"], ["Http1", "HTTP/1"], ["Http2", "HTTP/2"], ["Mp4", "MP4"], ["IoT", "IoT"]];
+const CAPS = new Set("url json xml yaml ini pdf html http tls jwt jwks saml dns sql otlp pem mkv bmff ebml heif ulid id aaaa cname ns ptr mx txt soa srv edns amqp api".split(" "));
 
-// A variant label is the non-default parts of (os, framework, runtime), comma-joined, so "windows",
-// "aot" and "windows, aot" are all possible. Classify each part back into its axis so the charts can
-// ask one question at a time: an OS comparison must hold the framework and runtime still, or it is not
-// a comparison of operating systems.
-// "macos" is no longer measured (2026-12-14) but stays so its recorded series keep their label.
-var LEG_OS = ["linux", "windows", "macos"];
-var LEG_RUNTIME = ["jit", "aot"];
-function legDims(variant) {
-  var dims = { os: "linux", tfm: BASELINE_TFM, runtime: "jit" };
-  String(variant).split(",").map(function (p) { return p.trim(); }).filter(Boolean).forEach(function (p) {
-    if (LEG_OS.indexOf(p) >= 0) dims.os = p;
-    else if (LEG_RUNTIME.indexOf(p) >= 0) dims.runtime = p;
-    else if (/^net\d/i.test(p)) dims.tfm = p;
-  });
-  return dims;
-}
+// ------------------------------------------------------------------ data
+const DATA = window.BENCHMARK_DATA || {};
+const REPO = /^https:/.test(DATA.repoUrl || "") ? DATA.repoUrl : "https://github.com/assimalign/cohesion-benchmarks";
 
-// The axes worth offering: one where the legs differ only along it, everything else at baseline.
-var LEG_AXES = [
-  { key: "os", label: "Operating system" },
-  { key: "tfm", label: "Framework" },
-  { key: "runtime", label: "Runtime" },
-];
-function axisLegs(areasForBase, axis) {
-  return areasForBase.filter(function (a) {
-    var d = legDims(a.variant);
-    return LEG_AXES.every(function (ax) {
-      return ax.key === axis || d[ax.key] === (ax.key === "os" ? "linux" : ax.key === "tfm" ? BASELINE_TFM : "jit");
-    });
-  });
-}
+// "libraries/Http (windows, aot) - time" -> one series. The unlabelled series is the baseline leg: Linux, the first
+// framework, the JIT. Every other leg carries the parts that differ. Legs are never mixed: they are other machines.
+const AREAS = new Map(); // "libraries/Http" -> { scope, name, legs: Map(variant -> { time: [run], alloc: [run] }) }
+const LEGS = new Map();  // variant -> { variant, os, note, slug }
 
-var AREAS = (function () {
-  var map = new Map();
-  Object.keys(RAW).forEach(function (key) {
-    var metric = metricOf(key);
-    if (!metric) return;
-    var id = areaOf(key);
-    if (!map.has(id)) {
-      var split = splitVariant(id);
-      var bits = split.base.split("/");
-      map.set(id, {
-        id: id, base: split.base, variant: split.variant,
-        scope: bits[0] || "", name: bits.slice(1).join("/") || split.base,
-        time: [], alloc: [],
-      });
-    }
-    // Oldest first, so the last element is always the newest run.
-    map.get(id)[metric] = (RAW[key] || []).slice().sort(function (a, b) { return a.date - b.date; });
-  });
-  return Array.from(map.values()).sort(function (a, b) {
-    return a.scope.localeCompare(b.scope) || a.name.localeCompare(b.name) || a.variant.localeCompare(b.variant);
-  });
-})();
-
-// Every leg that has recorded anything, baseline first. One entry means CI has only ever run the baseline, and
-// the selector stays hidden rather than offering a choice of one.
-var VARIANTS = (function () {
-  var seen = [];
-  AREAS.forEach(function (a) { if (seen.indexOf(a.variant) < 0) seen.push(a.variant); });
-  return seen.sort(function (a, b) { return a === "" ? -1 : b === "" ? 1 : a.localeCompare(b); });
-})();
-
-// The leg the dashboard is showing. Everything below reads this rather than filtering AREAS directly, so a
-// deep link into a non-baseline area selects that leg on load.
-var VARIANT = "";
-function visibleAreas() { return AREAS.filter(function (a) { return a.variant === VARIANT; }); }
-// The same area measured on the other legs, for the "also measured on" line in an area view.
-function siblingVariants(area) {
-  return AREAS.filter(function (a) { return a.base === area.base && a.variant !== area.variant; });
-}
-
-function runsOf(area, metric) { return area[metric] || []; }
-function latestRun(area, metric) { var r = runsOf(area, metric); return r.length ? r[r.length - 1] : null; }
-
-// The allocation recorder names its benches "<Method> - allocated"; the time recorder does not. Strip the
-// suffix so both metrics of one benchmark share a key instead of showing up as two benchmarks.
-function normName(n) { return String(n).replace(/ - allocated$/, ""); }
-
-// One benchmark's value through every run of a metric, oldest first.
-function seriesFor(area, metric, benchName) {
-  return runsOf(area, metric).map(function (run) {
-    var hit = (run.benches || []).find(function (b) { return normName(b.name) === benchName; });
-    return hit ? { date: run.date, commit: run.commit, value: hit.value, unit: hit.unit, range: hit.range, extra: hit.extra } : null;
-  }).filter(Boolean);
-}
-
-// Every benchmark name in an area, from the newest run of each metric.
-function benchNames(area) {
-  var names = new Set();
-  ["time", "alloc"].forEach(function (m) {
-    var run = latestRun(area, m);
-    if (run) (run.benches || []).forEach(function (b) { names.add(normName(b.name)); });
-  });
-  return Array.from(names).sort();
-}
-
-// "Class.Method_Counterpart(Param=x)" -> its parts. The convention names a counterpart's method after it
-// (CONVENTIONS.md, "Writing a benchmark"): Parse is Cohesion, Parse_SystemTextJson is what it is measured against.
-function parseName(full) {
-  var m = /^(.*?)\(([^)]*)\)\s*$/.exec(full);
-  var head = m ? m[1] : full;
-  var params = m ? m[2] : "";
-  var dot = head.lastIndexOf(".");
-  var cls = dot > 0 ? head.slice(0, dot) : "";
-  var method = dot > 0 ? head.slice(dot + 1) : head;
-  var us = method.indexOf("_");
+function describeLeg(variant) {
+  const parts = variant.split(",").map(p => p.trim()).filter(Boolean);
+  const os = parts.find(p => OS[p]) || "linux";
+  const tfm = parts.find(p => /^net\d/.test(p));
+  const self = parts.includes("self-hosted");
+  const extra = parts.filter(p => !OS[p] && p !== "aot" && p !== "self-hosted" && !/^net\d/.test(p));
+  // What the code ran on, for a run recorded at that moment.
+  const label = (date = Infinity) => [".NET " + (tfm || BASE_TFM.filter(([, since]) => date >= since).pop()[0]).replace(/^net/, "").replace(/\.0$/, ""),
+    parts.includes("aot") && "native AOT", ...extra, self && "self-hosted machine"].filter(Boolean).join(", ");
   return {
-    full: full, cls: cls, method: method, params: params,
-    base: us > 0 ? method.slice(0, us) : method,
-    suffix: us > 0 ? method.slice(us + 1) : null
+    variant, os, self, label, ended: ENDED.has(self ? "self-hosted" : os),
+    slug: [os].concat(parts.filter(p => p !== os)).join("-").toLowerCase().replace(/[^a-z0-9]+/g, "-"),
   };
 }
 
-// An area's benchmarks, folded into one entry per subject. A subject with a counterpart ("compared") carries the
-// rivals it is measured against; one without stands alone. Only a suffixed name *beside* an unsuffixed sibling
-// counts as a counterpart, so a lone Parse_Large stays a benchmark in its own right rather than a phantom rival.
-function benchGroups(area) {
-  var buckets = new Map();
-  benchNames(area).forEach(function (n) {
-    var p = parseName(n);
-    var key = p.cls + "." + p.base + "(" + p.params + ")";
-    if (!buckets.has(key)) buckets.set(key, []);
-    buckets.get(key).push(p);
-  });
+for (const key of Object.keys(DATA.entries || {})) {
+  const m = /^(.+?)(?:\s*\(([^()]*)\))? - (time|allocations?)$/.exec(key);
+  if (!m) continue;
+  const [, base, variant = "", kind] = m;
+  if (!AREAS.has(base)) AREAS.set(base, { base, scope: base.split("/")[0], name: base.split("/").slice(1).join("/") || base, legs: new Map() });
+  if (!LEGS.has(variant)) LEGS.set(variant, describeLeg(variant));
+  const legs = AREAS.get(base).legs;
+  if (!legs.has(variant)) legs.set(variant, { time: [], alloc: [] });
+  legs.get(variant)[kind === "time" ? "time" : "alloc"] = DATA.entries[key].map(run => ({
+    date: run.date, commit: (run.commit || {}).id || "", build: buildOf(((run.benches || [])[0] || {}).extra),
+    // The allocation recorder names a test "<name> - allocated"; dropping that keeps both measures of a test together.
+    values: new Map((run.benches || []).map(b => [String(b.name).replace(/ - allocated$/, ""), b.value])),
+  })).sort((a, b) => a.date - b.date);
+}
+const LEG_LIST = [...LEGS.values()].sort((a, b) =>
+  Object.keys(OS).indexOf(a.os) - Object.keys(OS).indexOf(b.os) || a.self - b.self || a.variant.localeCompare(b.variant));
 
-  var groups = [];
-  buckets.forEach(function (members, key) {
-    var subject = members.find(function (p) { return p.suffix === null; });
-    var rivals = members.filter(function (p) { return p.suffix !== null; });
-    if (subject && rivals.length) {
-      groups.push({
-        key: key, kind: "compared", display: subject.cls + "." + subject.base + (subject.params ? "(" + subject.params + ")" : ""),
-        subject: subject.full, rivals: rivals.map(function (p) { return { name: p.full, label: p.suffix }; })
-      });
-    } else {
-      // No pairing: every member is its own standalone subject.
-      members.forEach(function (p) {
-        groups.push({ key: p.full, kind: "standalone", display: p.full, subject: p.full, rivals: [] });
-      });
-    }
-  });
-  return groups.sort(function (a, b) { return a.display.localeCompare(b.display); });
-}
-
-// Cohesion ÷ counterpart on the newest run: below 1 means Cohesion is ahead. This is the number a comparative
-// benchmark exists to produce, and it is not the same question as "did it move since last night".
-function versusRatio(area, metric, group) {
-  if (!group.rivals.length) return null;
-  var mine = seriesFor(area, metric, group.subject);
-  var theirs = seriesFor(area, metric, group.rivals[0].name);
-  if (!mine.length || !theirs.length) return null;
-  var a = mine[mine.length - 1].value, b = theirs[theirs.length - 1].value;
-  if (!(b > 0)) return null;
-  return a / b;
-}
-
-// latest / previous for one benchmark, or null when there is no history yet.
-function ratio(series) {
-  if (series.length < 2) return null;
-  var prev = series[series.length - 2].value, cur = series[series.length - 1].value;
-  if (!(prev > 0)) return null;
-  return cur / prev;
-}
-
-// An area's headline movement: the median ratio across its benchmarks, which
-// one outlier cannot drag, plus how many breached the workflow's threshold.
-function areaMovement(area, metric) {
-  var ratios = [], alerts = 0, threshold = ALERT[metric];
-  benchNames(area).forEach(function (n) {
-    var r = ratio(seriesFor(area, metric, n));
-    if (r === null) return;
-    ratios.push(r);
-    if (r >= threshold) alerts++;
-  });
-  if (!ratios.length) return { ratio: null, alerts: 0, count: 0 };
-  ratios.sort(function (a, b) { return a - b; });
-  var mid = Math.floor(ratios.length / 2);
-  var med = ratios.length % 2 ? ratios[mid] : (ratios[mid - 1] + ratios[mid]) / 2;
-  return { ratio: med, alerts: alerts, count: ratios.length };
-}
-
-// ---------------------------------------------------------------- formatting
-function fmtNum(v) {
-  if (v === null || v === undefined || !isFinite(v)) return "—";
-  var a = Math.abs(v);
-  if (a >= 1e9) return (v / 1e9).toFixed(2) + "B";
-  if (a >= 1e6) return (v / 1e6).toFixed(2) + "M";
-  if (a >= 1e4) return Math.round(v).toLocaleString("en-US");
-  if (a >= 100) return v.toFixed(1);
-  if (a >= 1) return v.toFixed(2);
-  if (a === 0) return "0";
-  return v.toPrecision(3);
-}
-function fmtValue(v, unit) { return fmtNum(v) + (unit ? " " + unit : ""); }
-function fmtDate(ms) {
-  if (!ms) return "—";
-  return new Date(ms).toISOString().slice(0, 10);
-}
-function sinceText(ms) {
-  if (!ms) return "";
-  var days = Math.floor((Date.now() - ms) / 86400000);
-  if (days <= 0) return "today";
-  if (days === 1) return "yesterday";
-  if (days < 30) return days + " days ago";
-  return fmtDate(ms);
-}
-function esc(s) {
-  return String(s).replace(/[&<>"']/g, function (c) {
-    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-  });
-}
-// "cohesion 11.0.0-preview.0.ci.434 (123983cdf05b) on GitHub Actions 123" -> the build it measured
-function cohesionOf(extra) {
-  var m = /cohesion (\S+) \(([0-9a-f]+)\)/.exec(extra || "");
+function buildOf(extra) {
+  const m = /cohesion (\S+) \(([0-9a-f]+)\)/.exec(extra || "");
   return m ? { version: m[1], commit: m[2] } : null;
 }
+const last = (list, back = 0) => list[list.length - 1 - back] || null;
+const runsOf = (area, variant) => area.legs.get(variant) || { time: [], alloc: [] };
+const newestOf = (area, variant) => { const r = runsOf(area, variant); return Math.max((last(r.time) || {}).date || 0, (last(r.alloc) || {}).date || 0); };
 
-// Cohesion ÷ counterpart as a multiplier chip: 0.72x is Cohesion ahead, 2.4x behind.
-function versusCell(r, label) {
-  if (r === null) return '<span class="d none">—</span>';
-  var cls = Math.abs(r - 1) < NOISE ? "flat" : (r > 1 ? "up" : "down");
-  var txt = (r >= 10 ? r.toFixed(0) : r.toFixed(2)) + "×";
-  return '<span class="d ' + cls + '" title="Cohesion ÷ ' + esc(label) + '">' + txt + "</span>" +
-    '<span class="rival">' + esc(label) + "</span>";
+// "Class.Method_Rival(Params)" -> its parts. Parameters can hold dots and parentheses, so cut at the first "(".
+function parse(full) {
+  const cut = full.indexOf("("), head = cut < 0 ? full : full.slice(0, cut);
+  const params = cut < 0 ? "" : full.slice(cut + 1).replace(/\)\s*$/, "");
+  const dot = head.lastIndexOf("."), method = head.slice(dot + 1), us = method.indexOf("_");
+  return { full, params, cls: head.slice(0, Math.max(dot, 0)), method: us > 0 ? method.slice(0, us) : method, suffix: us > 0 ? method.slice(us + 1) : "" };
 }
 
-// One chip per counterpart, worst for Cohesion first. The rows go in a two-column grid rather than
-// being right-aligned individually: with one line per counterpart, right alignment lines up the ends
-// of the names and staggers the ratios, which is the wrong way round for comparing the ratios.
-function versusCells(area, metric, g) {
-  if (!g.rivals.length) return '<span class="d none">—</span>';
-  return '<span class="vslist">' + g.rivals.map(function (rv) {
-    var mine = seriesFor(area, metric, g.subject), theirs = seriesFor(area, metric, rv.name);
-    var r = (mine.length && theirs.length && theirs[theirs.length - 1].value > 0)
-      ? mine[mine.length - 1].value / theirs[theirs.length - 1].value : null;
-    return { r: r, html: versusCell(r, rv.label) };
-  }).sort(function (a, b) {
-    return (b.r === null ? -Infinity : b.r) - (a.r === null ? -Infinity : a.r);
-  }).map(function (x) { return x.html; }).join("") + "</span>";
-}
-
-// A ratio as a signed percentage chip. Lower is better for both metrics
-// (the recorder uses customSmallerIsBetter), so "up" is always the bad way.
-function deltaCell(r, metric) {
-  if (r === null) return '<span class="d none" title="No previous run to compare with">new</span>';
-  var pct = (r - 1) * 100;
-  var cls = Math.abs(r - 1) < NOISE ? "flat" : (r > 1 ? "up" : "down");
-  var sign = pct > 0 ? "+" : "";
-  var txt = Math.abs(pct) < 0.05 ? "0.0%" : sign + pct.toFixed(1) + "%";
-  var alert = metric && r >= ALERT[metric] ? '<span class="alertdot" title="Past the alert threshold"></span>' : "";
-  return '<span class="d ' + cls + '">' + txt + "</span>" + alert;
-}
-
-// ---------------------------------------------------------------- svg charts
-function sparkline(values, w, h) {
-  if (!values.length) return "";
-  if (values.length === 1) {
-    return '<svg class="spark" viewBox="0 0 ' + w + " " + h + '" width="' + w + '" height="' + h +
-      '" aria-hidden="true"><line class="flatline" x1="2" y1="' + (h / 2) + '" x2="' + (w - 2) + '" y2="' + (h / 2) +
-      '" stroke-width="1" stroke-dasharray="2 2"/><circle cx="' + (w - 2) + '" cy="' + (h / 2) + '" r="2"/></svg>';
+// Every test in the newest run of an area on one leg, each with the libraries it is measured against. A suffixed
+// name counts as another library only beside an unsuffixed sibling (CONVENTIONS.md, "Writing a benchmark").
+const memo = new Map();
+function testsOf(area, variant) {
+  const key = area.base + "|" + variant;
+  if (memo.has(key)) return memo.get(key);
+  const runs = runsOf(area, variant), time = last(runs.time), alloc = last(runs.alloc);
+  const names = new Set([...(time ? time.values.keys() : []), ...(alloc ? alloc.values.keys() : [])]);
+  const buckets = new Map();
+  for (const name of names) {
+    const p = parse(name), id = p.cls + "." + p.method + "(" + p.params + ")";
+    if (!buckets.has(id)) buckets.set(id, []);
+    buckets.get(id).push(p);
   }
-  var min = Math.min.apply(null, values), max = Math.max.apply(null, values);
-  var span = max - min || Math.abs(max) || 1;
-  var pad = 2;
-  var x = function (i) { return pad + (i * (w - pad * 2)) / (values.length - 1); };
-  var y = function (v) { return h - pad - ((v - min) / span) * (h - pad * 2); };
-  var line = values.map(function (v, i) { return (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1); }).join(" ");
-  var area = line + " L" + x(values.length - 1).toFixed(1) + " " + (h - pad) + " L" + x(0).toFixed(1) + " " + (h - pad) + " Z";
-  return '<svg class="spark" viewBox="0 0 ' + w + " " + h + '" width="' + w + '" height="' + h + '" aria-hidden="true">' +
-    '<path class="ar" d="' + area + '"/><path class="ln" d="' + line + '"/>' +
-    '<circle cx="' + x(values.length - 1).toFixed(1) + '" cy="' + y(values[values.length - 1]).toFixed(1) + '" r="2"/></svg>';
+  const value = (run, name) => run && run.values.has(name) ? run.values.get(name) : null;
+  const make = (p, rivals) => ({
+    ...p, title: words(p.method) + (p.suffix ? ", " + words(p.suffix).toLowerCase() : ""), group: groupName(p.cls, area.name), detail: paramText(p.params),
+    time: value(time, p.full), alloc: value(alloc, p.full),
+    rivals: rivals.map(r => {
+      const t = value(time, r.full), a = value(alloc, r.full);
+      return { full: r.full, label: RIVALS[r.suffix] || words(r.suffix), time: t, alloc: a, timeRatio: ratio(value(time, p.full), t), allocRatio: ratio(value(alloc, p.full), a) };
+    }),
+  });
+  const out = [];
+  for (const members of buckets.values()) {
+    const own = members.find(p => !p.suffix), rivals = members.filter(p => p.suffix && !OWN_VARIANTS.has(p.suffix));
+    const rest = members.filter(p => p !== own && !(own && rivals.includes(p)));
+    if (own) out.push(make(own, rivals));
+    rest.forEach(p => out.push(make(p, [])));
+  }
+  out.sort((a, b) => a.group.localeCompare(b.group) || a.title.localeCompare(b.title) || a.detail.localeCompare(b.detail, "en", { numeric: true }));
+  memo.set(key, out);
+  return out;
 }
 
-function chart(series, label, unit) {
-  if (!series.length) return "";
-  var w = 560, h = 108, padL = 46, padR = 8, padT = 8, padB = 18;
-  var values = series.map(function (p) { return p.value; });
-  var min = Math.min.apply(null, values), max = Math.max.apply(null, values);
-  if (min === max) { min = min * 0.95 || -1; max = max * 1.05 || 1; }
-  var span = max - min;
-  var x = function (i) { return series.length === 1 ? padL + (w - padL - padR) / 2 : padL + (i * (w - padL - padR)) / (series.length - 1); };
-  var y = function (v) { return padT + (1 - (v - min) / span) * (h - padT - padB); };
-  var parts = [];
-  [0, 0.5, 1].forEach(function (f) {
-    var yy = padT + f * (h - padT - padB);
-    var val = max - f * span;
-    parts.push('<line class="gl" x1="' + padL + '" y1="' + yy.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + yy.toFixed(1) + '"/>');
-    parts.push('<text class="lbl" x="' + (padL - 5) + '" y="' + (yy + 3).toFixed(1) + '" text-anchor="end">' + esc(fmtNum(val)) + "</text>");
-  });
-  if (series.length > 1) {
-    var line = series.map(function (p, i) { return (i ? "L" : "M") + x(i).toFixed(1) + " " + y(p.value).toFixed(1); }).join(" ");
-    parts.push('<path class="ar" d="' + line + " L" + x(series.length - 1).toFixed(1) + " " + (h - padB) + " L" + x(0).toFixed(1) + " " + (h - padB) + ' Z"/>');
-    parts.push('<path class="ln" d="' + line + '"/>');
+// Cohesion / the other library. Below 1 is Cohesion ahead. Zero bytes is a real result, so it is not "missing".
+function ratio(mine, theirs) {
+  if (mine === null || theirs === null) return null;
+  if (theirs === 0) return mine === 0 ? 1 : Infinity;
+  return mine / theirs;
+}
+function median(list) {
+  const v = list.filter(x => x !== null && !Number.isNaN(x)).sort((a, b) => a - b);
+  if (!v.length) return null;
+  const mid = v.length >> 1;
+  return v.length % 2 ? v[mid] : v[mid] === Infinity ? Infinity : Math.sqrt(v[mid - 1] * v[mid]);
+}
+const sideOf = (r, band = SAME) => r === null ? null : r < 1 - band ? "ahead" : r > 1 + band ? "behind" : "same";
+function tally(ratios, band) {
+  const t = { ahead: 0, same: 0, behind: 0, total: 0 };
+  ratios.forEach(r => { const s = sideOf(r, band); if (s) { t[s]++; t.total++; } });
+  return t;
+}
+const comparisons = tests => tests.flatMap(t => t.rivals);
+
+// What moved between the two newest runs of one measure. Whole runs land on faster or slower machines, so a time is
+// read against the other library's movement in the same pair of runs; what is left over is Cohesion's own.
+function movement(area, variant, kind) {
+  const runs = runsOf(area, variant)[kind], now = last(runs), before = last(runs, 1);
+  if (!now || !before) return null;
+  const change = name => { const a = now.values.get(name), b = before.values.get(name); return a === undefined || b === undefined ? null : ratio(a, b); };
+  const tests = testsOf(area, variant), own = [], other = [], net = [], each = [];
+  for (const t of tests) {
+    const mine = change(t.full);
+    if (mine === null) continue;
+    each.push({ test: t, ratio: mine, from: before.values.get(t.full), to: now.values.get(t.full) });
+    for (const r of t.rivals) { const theirs = change(r.full); if (theirs) { own.push(mine); other.push(theirs); net.push(mine / theirs); } }
   }
-  series.forEach(function (p, i) {
-    var co = cohesionOf(p.extra);
-    var tip = fmtValue(p.value, unit) + "  ·  " + fmtDate(p.date) + "  ·  " + p.commit.id.slice(0, 8) + (co ? "  ·  cohesion " + co.version : "");
-    parts.push('<circle cx="' + x(i).toFixed(1) + '" cy="' + y(p.value).toFixed(1) + '" r="2.5"><title>' + esc(tip) + "</title></circle>");
-  });
-  parts.push('<text class="lbl" x="' + padL + '" y="' + (h - 4) + '">' + esc(fmtDate(series[0].date)) + "</text>");
-  if (series.length > 1) {
-    parts.push('<text class="lbl" x="' + (w - padR) + '" y="' + (h - 4) + '" text-anchor="end">' + esc(fmtDate(series[series.length - 1].date)) + "</text>");
-  }
-  return '<div class="chart"><h4>' + esc(label) + '</h4><div class="cur">' +
-    esc(fmtValue(series[series.length - 1].value, unit)) + '</div><svg viewBox="0 0 ' + w + " " + h +
-    '" preserveAspectRatio="none" role="img" aria-label="' + esc(label) + ' history">' + parts.join("") + "</svg></div>";
+  const raw = [...now.values.keys()].map(change).filter(r => r !== null);
+  return { from: before, to: now, own: median(own.length ? own : each.map(e => e.ratio)), other: median(other), net: median(net), each, raw };
 }
 
-// One benchmark, every leg it recorded on, on one set of axes. Points are placed by date rather than by
-// index: legs record different numbers of runs (a pull request measures Linux only, AOT measures five areas),
-// so lining them up by position would put a Monday Windows run above a Thursday Linux one.
-var LEG_COLOURS = ["#5b9dff", "#e8a33d", "#46b97a", "#c07ddb", "#e2706b", "#54bcc4"];
+// ------------------------------------------------------------------ words and numbers
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-function chartLegs(sets, label, unit) {
-  var live = sets.filter(function (s) { return s.series.length; });
-  if (live.length < 2) return "";
+// "DecodeUrlEncoded" -> "Decode URL encoded"
+function words(name) {
+  let s = String(name);
+  PHRASES.forEach(([from, to], i) => { s = s.split(from).join(" \u0001" + i + " "); });
+  const out = s.split(/\s+/).filter(Boolean).flatMap(part => part[0] === "\u0001" ? [PHRASES[+part.slice(1)][1]]
+    : (part.match(/[A-Z]+(?![a-z])|[A-Z]?[a-z]+|\d+|[^A-Za-z\d]+/g) || [part]).map(w => CAPS.has(w.toLowerCase()) ? w.toUpperCase() : /^[A-Z]{2,}$/.test(w) ? w : w.toLowerCase()));
+  const text = out.join(" ");
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+function groupName(cls, area) {
+  let s = cls.replace(/^.*\./, "").replace(/Benchmarks$/, "");
+  if (s.startsWith(area) && /^[A-Z]/.test(s.slice(area.length))) s = s.slice(area.length);
+  return words(s);
+}
+const areaName = a => words(a.name);
+function paramText(params) {
+  if (!params) return "";
+  return params.split(/&(?=[A-Za-z]\w*=)/).map(p => {
+    const at = p.indexOf("=");
+    if (at < 0) return p;
+    const v = p.slice(at + 1);
+    return words(p.slice(0, at)).replace(/ count$/, "s") + ": " + (v === "True" ? "yes" : v === "False" ? "no" : v === "" ? "none" : /^\d+$/.test(v) ? Number(v).toLocaleString("en-US") : v);
+  }).join(" · ");
+}
+const digits = v => v >= 100 ? Math.round(v).toLocaleString("en-US") : v >= 10 ? v.toFixed(1).replace(/\.0$/, "") : v.toFixed(2).replace(/\.?0+$/, "");
+function fmt(v, kind) {
+  if (v === null || v === undefined) return "not measured";
+  if (kind === "alloc") return v === 0 ? "0\u00a0B" : v < 1024 ? Math.round(v) + "\u00a0B" : v < 1048576 ? digits(v / 1024) + "\u00a0KB" : digits(v / 1048576) + "\u00a0MB";
+  return v < 1000 ? digits(v) + "\u00a0ns" : v < 1e6 ? digits(v / 1e3) + "\u00a0µs" : v < 1e9 ? digits(v / 1e6) + "\u00a0ms" : digits(v / 1e9) + "\u00a0s";
+}
+const times = r => (r >= 10 ? Math.round(r).toLocaleString("en-US") : r.toFixed(1)) + "×";
+// The one place a ratio turns into words.
+function verdict(r, kind) {
+  if (r === null) return "not compared";
+  if (sideOf(r) === "same") return "about the same";
+  if (kind === "alloc" && r === Infinity) return "allocates, the other doesn’t";
+  if (kind === "alloc" && r === 0) return "allocates nothing";
+  return r < 1 ? times(1 / r) + (kind === "time" ? " faster" : " less") : times(r) + (kind === "time" ? " slower" : " more");
+}
+const percent = r => r === null ? "–" : !isFinite(r) ? "from zero" : Math.abs(r - 1) < 0.005 ? "no change" : (r > 1 ? "+" : "−") + Math.abs((r - 1) * 100).toFixed(Math.abs(r - 1) < 0.1 ? 1 : 0) + "%";
+const day = ms => ms ? new Date(ms).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }) : "never";
+const plural = (n, one, many = one + "s") => n.toLocaleString("en-US") + " " + (n === 1 ? one : many);
+const listed = names => names.length < 2 ? names.join("") : names.slice(0, -1).join(", ") + " and " + last(names);
+const shortBuild = b => b ? b.version.replace(/^.*?(ci|pr)\./, "$1.") : "";
 
-  // A wider nominal viewBox than the narrow charts: these span the whole detail row, and with
-  // preserveAspectRatio="none" a 560-wide box stretched to full width stretches the axis text with it.
-  var w = 1000, h = 128, padL = 60, padR = 14, padT = 8, padB = 18;
-  var all = live.reduce(function (acc, s) { return acc.concat(s.series); }, []);
-  var values = all.map(function (p) { return p.value; });
-  var min = Math.min.apply(null, values), max = Math.max.apply(null, values);
-  if (min === max) { min = min * 0.95 || -1; max = max * 1.05 || 1; }
-  var span = max - min;
-  var dates = all.map(function (p) { return p.date; });
-  var minD = Math.min.apply(null, dates), maxD = Math.max.apply(null, dates);
-  var x = function (d) { return maxD === minD ? padL + (w - padL - padR) / 2 : padL + ((d - minD) / (maxD - minD)) * (w - padL - padR); };
-  var y = function (v) { return padT + (1 - (v - min) / span) * (h - padT - padB); };
+// ------------------------------------------------------------------ routes
+// #linux, #windows-http, #linux-changes. Links from the previous dashboard ("#libraries/Http (windows)") still open.
+const ROUTES = new Map();
+for (const leg of LEG_LIST) {
+  ROUTES.set(leg.slug, { leg, view: "compare" });
+  ROUTES.set(leg.slug + "-changes", { leg, view: "changes" });
+  for (const area of AREAS.values()) {
+    const route = { leg, view: "area", area };
+    ROUTES.set(leg.slug + "-" + area.name.toLowerCase(), route);
+    ROUTES.set(area.base + (leg.variant ? " (" + leg.variant + ")" : ""), route);
+  }
+}
+const href = (leg, tail) => "#" + leg.slug + (tail ? "-" + tail.toLowerCase() : "");
+const state = { sort: "time", find: "" };
+let at = null;
 
-  var parts = [];
-  [0, 0.5, 1].forEach(function (f) {
-    var yy = padT + f * (h - padT - padB);
-    parts.push('<line class="gl" x1="' + padL + '" y1="' + yy.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + yy.toFixed(1) + '"/>');
-    parts.push('<text class="lbl" x="' + (padL - 5) + '" y="' + (yy + 3).toFixed(1) + '" text-anchor="end">' + esc(fmtNum(max - f * span)) + "</text>");
-  });
+// ------------------------------------------------------------------ pieces
+const WHAT = {
+  time: { title: "Time", what: "how long one operation takes", good: "faster", bad: "slower" },
+  alloc: { title: "Allocations", what: "how much memory one operation allocates", good: "less", bad: "more" },
+};
 
-  live.forEach(function (s, idx) {
-    var colour = LEG_COLOURS[idx % LEG_COLOURS.length];
-    var pts = s.series.slice().sort(function (a, b) { return a.date - b.date; });
-    if (pts.length > 1) {
-      var d = pts.map(function (p, i) { return (i ? "L" : "M") + x(p.date).toFixed(1) + " " + y(p.value).toFixed(1); }).join(" ");
-      parts.push('<path d="' + d + '" fill="none" stroke="' + colour + '" stroke-width="1.6"/>');
-    }
-    pts.forEach(function (p) {
-      var co = cohesionOf(p.extra);
-      var tip = s.leg + "  ·  " + fmtValue(p.value, unit) + "  ·  " + fmtDate(p.date) + "  ·  " + p.commit.id.slice(0, 8) +
-        (co ? "  ·  cohesion " + co.version : "");
-      parts.push('<circle cx="' + x(p.date).toFixed(1) + '" cy="' + y(p.value).toFixed(1) + '" r="2.6" fill="' + colour +
-        '"><title>' + esc(tip) + "</title></circle>");
-    });
-  });
-  parts.push('<text class="lbl" x="' + padL + '" y="' + (h - 4) + '">' + esc(fmtDate(minD)) + "</text>");
-  parts.push('<text class="lbl" x="' + (w - padR) + '" y="' + (h - 4) + '" text-anchor="end">' + esc(fmtDate(maxD)) + "</text>");
+function summary(kind, counts, headline, labels) {
+  const w = WHAT[kind], names = labels || [w.good, "about the same", w.bad];
+  const parts = [["ahead", counts.ahead], ["same", counts.same], ["behind", counts.behind]];
+  return `<section class="sum"><h2>${w.title} <span>${w.what}</span></h2>
+    <p class="big">${headline}</p>
+    <div class="split" aria-hidden="true">${parts.map(([c, n]) => n ? `<i class="${c}" style="flex:${n}"></i>` : "").join("")}</div>
+    <div class="keys">${parts.map(([c, n], i) => `<span><i class="dot ${c}"></i><b>${n}</b> ${names[i]}</span>`).join("")}</div></section>`;
+}
+function compareSummary(list) {
+  const t = tally(list.map(c => c.timeRatio)), a = tally(list.map(c => c.allocRatio));
+  return `<div class="two">${summary("time", t, `Faster in ${t.ahead} of ${plural(t.total, "comparison")}`)}${
+    summary("alloc", a, `Less memory in ${a.ahead} of ${plural(a.total, "comparison")}`)}</div>`;
+}
+function lean(r) {
+  const side = sideOf(r);
+  if (!side) return "";
+  if (side === "same") return `<div class="scale" aria-hidden="true"><i class="same"></i></div>`;
+  const reach = r === 0 || r === Infinity ? Infinity : Math.abs(Math.log2(r)) / Math.log2(FULL);
+  return `<div class="scale" aria-hidden="true"><i class="${side}${reach > 1 ? " over" : ""}" style="width:${(Math.min(reach, 1) * 50).toFixed(1)}%"></i></div>`;
+}
+function leanCell(kind, list) {
+  const ratios = list.map(c => c[kind + "Ratio"]).filter(r => r !== null), t = tally(ratios), mid = median(ratios);
+  return `<div><span class="cell-t">${WHAT[kind].title}</span><div class="div"><p class="verdict">${verdict(mid, kind)}<small>${WHAT[kind].good} in ${t.ahead} of ${t.total}</small></p>${lean(mid)}</div></div>`;
+}
+function pairCell(kind, test) {
+  const mine = test[kind], rivals = test.rivals.filter(r => r[kind] !== null);
+  if (mine === null || !rivals.length) return `<div><span class="cell-t">${WHAT[kind].title}</span><p class="solo">${fmt(mine, kind)}</p></div>`;
+  const top = Math.max(mine, ...rivals.map(r => r[kind])) || 1;
+  const bar = (v, cls) => `<span class="track"><i class="${cls}" style="width:calc((100% - 70px) * ${(v / top).toFixed(4)})"></i>${fmt(v, kind)}</span>`;
+  // With several libraries the bar takes the color of the least favorable result, so a loss is never hidden.
+  const worst = rivals.reduce((w, r) => Math.max(w, r[kind + "Ratio"]), 0);
+  return `<div><span class="cell-t">${WHAT[kind].title}</span>${rivals.map(r => `<p class="says"><i class="dot ${sideOf(r[kind + "Ratio"])}"></i>${verdict(r[kind + "Ratio"], kind)}${
+    rivals.length > 1 ? `<span>vs ${esc(r.label)}</span>` : ""}</p>`).join("")}
+    <div class="pair"><span>Cohesion</span>${bar(mine, sideOf(worst))}${rivals.map(r => `<span title="${esc(r.label)}">${esc(r.label)}</span>${bar(r[kind], "")}`).join("")}</div></div>`;
+}
+function columns(first, timeNote, allocNote) {
+  return `<div class="cols"><span>${first}</span><span><strong>Time</strong>${timeNote}</span><span><strong>Allocations</strong>${allocNote}</span></div>`;
+}
+const AXIS = (l, r) => `<span class="axis"><span>← ${l}</span><span>${r} →</span></span>`;
 
-  // The legend doubles as the readout: each leg's latest value, so the comparison is a number and not an eyeball.
-  var legend = live.map(function (s, idx) {
-    var latest = s.series[s.series.length - 1];
-    return '<span class="lgi"><i style="background:' + LEG_COLOURS[idx % LEG_COLOURS.length] + '"></i>' +
-      esc(s.leg) + ' <b>' + esc(fmtValue(latest.value, unit)) + "</b></span>";
+function measured(leg, areas) {
+  const newest = areas.reduce((best, a) => { const run = last(runsOf(a, leg.variant).time); return run && (!best || run.date > best.date) ? run : best; }, null);
+  if (!newest) return "";
+  return `${OS[leg.os]}, ${esc(leg.label(newest.date))} · latest run ${day(newest.date)}${newest.build ? ` · Cohesion build ${esc(shortBuild(newest.build))}` : ""}`;
+}
+const endedNote = (leg, areas) => leg.ended ? `<p class="notice">${leg.self ? "The self-hosted machines are" : OS[leg.os] + " is"} no longer measured. These are the last results, recorded up to ${day(Math.max(...areas.map(a => newestOf(a, leg.variant))))}.</p>` : "";
+
+// ------------------------------------------------------------------ view: compare
+function viewCompare({ leg }) {
+  const here = [...AREAS.values()].filter(a => a.legs.has(leg.variant));
+  const newest = Math.max(...here.map(a => newestOf(a, leg.variant)));
+  const stale = leg.ended ? [] : here.filter(a => newest - newestOf(a, leg.variant) > GONE);
+  const live = here.filter(a => !stale.includes(a));
+  const rows = live.map(area => { const tests = testsOf(area, leg.variant); return { area, tests, list: comparisons(tests) }; });
+  const compared = rows.filter(r => r.list.length), alone = rows.filter(r => !r.list.length);
+
+  return `<div class="dark"><div class="wrap hero">
+    <h1>How fast is Cohesion, and how much memory does it use?</h1>
+    <p class="lead">Each comparison does <strong>the same job twice on the same machine</strong>: once with Cohesion, and once with the .NET library you would otherwise use, such as ASP.NET Core or Microsoft.Extensions.</p>
+    <p class="when">${measured(leg, live)}</p>${endedNote(leg, live)}
+    ${compareSummary(compared.flatMap(r => r.list))}
+  </div></div>
+  <div class="wrap sect">
+    <div class="sect-top"><div><h2>Library by library</h2><p>Bars show the typical result: half of a library’s comparisons do better, half do worse. Open one to see every test.</p></div>
+      <div class="tools"><label class="sr" for="find">Find a library</label><input id="find" type="search" placeholder="Find a library" value="${esc(state.find)}" autocomplete="off">
+      <label class="sr" for="sort">Sort by</label><select id="sort">${[["time", "Fastest first"], ["alloc", "Least memory first"], ["name", "By name"]].map(([v, t]) => `<option value="${v}"${state.sort === v ? " selected" : ""}>${t}</option>`).join("")}</select></div></div>
+    ${columns("Cohesion library", AXIS("Cohesion faster", "Cohesion slower"), AXIS("Cohesion uses less", "Cohesion uses more"))}
+    <div id="list">${compareRows(leg, compared)}</div>
+    <p class="none" id="nohit" hidden>No library matches that.</p>
+  </div>
+  ${alone.length ? `<div class="band"><div class="wrap sect"><div class="sect-top"><div><h2>Measured on their own</h2><p>These have no like-for-like .NET library in the suite, so they show Cohesion’s own numbers and how they change between runs.</p></div></div>
+    <div class="links">${alone.map(r => `<a href="${href(leg, r.area.name)}"><span class="nm">${esc(areaName(r.area))}</span><small>${esc(ABOUT[r.area.name] || r.area.base)} · ${plural(r.tests.length, "test")}</small></a>`).join("")}</div>
+    ${stale.length ? `<p class="when">Not in the latest run: ${stale.map(a => `<a href="${href(leg, a.name)}">${esc(areaName(a))}</a>, last measured ${day(newestOf(a, leg.variant))}`).join("; ")}.</p>` : ""}</div></div>` : ""}
+  <div class="wrap sect"><div class="sect-top"><h2>How to read these results</h2></div><div class="qa">
+    <div><h3>What does “2× slower” mean?</h3><p>Cohesion took twice as long as the other library for the same job. “2× more” means it allocated twice as many bytes. Within ${SAME * 100}% counts as about the same.</p></div>
+    <div><h3>Why are time and allocations separate?</h3><p>They answer different questions, and a library can win one and lose the other. Allocated bytes are exact. Time is the median of repeated runs and varies a little.</p></div>
+    <div><h3>Why pick an operating system?</h3><p>Linux and Windows run on different machines, so their numbers are never added together or averaged. Open any test to see its result on each one.</p></div>
+    <div><h3>How often does this update?</h3><p>Once a week, against the newest Cohesion build. <a href="${href(leg, "changes")}">Changes</a> shows what moved since the run before.</p></div>
+  </div></div>`;
+}
+function compareRows(leg, rows) {
+  const by = {
+    time: r => median(r.list.map(c => c.timeRatio)) ?? Infinity,
+    alloc: r => median(r.list.map(c => c.allocRatio)) ?? Infinity,
+  }[state.sort];
+  const cmp = (x, y) => x === y ? 0 : x < y ? -1 : 1;
+  return rows.slice().sort((a, b) => (by ? cmp(by(a), by(b)) : 0) || a.area.name.localeCompare(b.area.name)).map(r => {
+    const rivals = [...new Set(r.list.map(c => c.label))];
+    return `<a class="row" href="${href(leg, r.area.name)}" data-find="${esc((r.area.name + " " + areaName(r.area) + " " + (ABOUT[r.area.name] || "") + " " + rivals.join(" ")).toLowerCase())}">
+      <div><span class="nm">${esc(areaName(r.area))}</span><p>${esc(ABOUT[r.area.name] || r.area.base)}<br>vs ${esc(rivals.length > 3 ? rivals.slice(0, 2).join(", ") + " and " + (rivals.length - 2) + " more" : listed(rivals))}</p></div>
+      ${leanCell("time", r.list)}${leanCell("alloc", r.list)}</a>`;
   }).join("");
-
-  return '<div class="chart wide"><h4>' + esc(label) + '</h4><div class="legend">' + legend + "</div>" +
-    '<svg viewBox="0 0 ' + w + " " + h + '" preserveAspectRatio="none" role="img" aria-label="' +
-    esc(label) + '">' + parts.join("") + "</svg></div>";
 }
 
-// ---------------------------------------------------------------- views
-function headerBits() {
-  var newest = null, build = null;
-  AREAS.forEach(function (a) {
-    ["time", "alloc"].forEach(function (m) {
-      var r = latestRun(a, m);
-      if (r && (!newest || r.date > newest.date)) {
-        newest = r;
-        var b = (r.benches || [])[0];
-        build = b ? cohesionOf(b.extra) : null;
-      }
-    });
-  });
-  return { newest: newest, build: build };
-}
-
-function renderOverview() {
-  var bits = headerBits();
-  var totalBench = 0, totalCompared = 0;
-  var moved = { time: { up: 0, down: 0 }, alloc: { up: 0, down: 0 } };
-  var alerts = { time: 0, alloc: 0 };
-
-  var rows = visibleAreas().map(function (a) {
-    var names = benchNames(a);
-    var groups = benchGroups(a);
-    var compared = groups.filter(function (g) { return g.kind === "compared"; }).length;
-    totalBench += names.length;
-    totalCompared += compared;
-    var t = areaMovement(a, "time"), al = areaMovement(a, "alloc");
-    alerts.time += t.alerts; alerts.alloc += al.alerts;
-    [["time", t], ["alloc", al]].forEach(function (pair) {
-      var r = pair[1].ratio;
-      if (r === null) return;
-      if (r > 1 + NOISE) moved[pair[0]].up++; else if (r < 1 - NOISE) moved[pair[0]].down++;
-    });
-    var last = latestRun(a, "time") || latestRun(a, "alloc");
-    // The area's own trend line: the median of its benchmarks per run, in whichever metric is in front.
-    var trend = runsOf(a, PRIMARY).map(function (run) {
-      var vals = (run.benches || []).map(function (b) { return b.value; }).sort(function (p, q) { return p - q; });
-      if (!vals.length) return null;
-      var mid = Math.floor(vals.length / 2);
-      return vals.length % 2 ? vals[mid] : (vals[mid - 1] + vals[mid]) / 2;
-    }).filter(function (v) { return v !== null; });
-    return { area: a, names: names, compared: compared, t: t, al: al, last: last, trend: trend };
-  });
-
-  // Sort by the metric in front, worst first; areas with no history yet sink to the bottom.
-  rows.sort(function (p, q) {
-    var pr = (PRIMARY === "time" ? p.t : p.al).ratio, qr = (PRIMARY === "time" ? q.t : q.al).ratio;
-    if (pr === null && qr === null) return p.area.id.localeCompare(q.area.id);
-    if (pr === null) return 1;
-    if (qr === null) return -1;
-    return qr - pr || p.area.id.localeCompare(q.area.id);
-  });
-
-  var html = '<div class="head"><h2>Overview</h2><span class="sub">' + visibleAreas().length + " areas · " + totalBench +
-    " benchmarks · " + totalCompared + " measured against a counterpart · lower is better</span>" + metricToggle() + "</div>" +
-    variantPicker() +
-    '<p class="note">Time and allocations both read as the change from the previous recorded run. An area\'s figure is ' +
-    'the <strong>median</strong> across its benchmarks, so one noisy outlier cannot move it. A red dot marks a ' +
-    'benchmark past the workflow\'s alert threshold (time ' + Math.round(ALERT.time * 100) + '%, allocations ' +
-    Math.round(ALERT.alloc * 100) + '%). Changes under ' + (NOISE * 100) + '% read as flat: time on shared runners ' +
-    'is noisy, though allocations are exact and a real move there is worth a look however small.</p>';
-
-  html += '<div class="kpis">' +
-    kpi("Areas", visibleAreas().length, totalCompared + " comparisons") +
-    kpi("Benchmarks", totalBench, "") +
-    kpi("Time", "+" + moved.time.up + " / −" + moved.time.down, "areas slower / faster") +
-    kpi("Allocations", "+" + moved.alloc.up + " / −" + moved.alloc.down, "areas up / down") +
-    kpi("Past threshold", alerts.time + alerts.alloc, alerts.time + " time, " + alerts.alloc + " allocation") +
-    kpi("Last run", bits.newest ? sinceText(bits.newest.date) : "—", bits.build ? "cohesion " + bits.build.version.replace(/^10\.0\.0-preview\.0\./, "") : "") +
-    "</div>";
-
-  html += howTo("overview");
-  html += '<div class="card"><table><thead><tr>' +
-    '<th>Area</th>' +
-    '<th class="num" title="Benchmark methods this area records">Benchmarks</th>' +
-    '<th class="num" title="How many are measured against a counterpart such as ASP.NET Core or SQLite">Compared</th>' +
-    '<th class="num gsep" title="Median change in time since the previous recorded run. Red is slower.">Time</th>' +
-    '<th class="num gsep" title="Median change in allocated bytes since the previous recorded run. Red is heavier.">Allocations</th>' +
-    '<th class="num gsep" title="The median of this area\'s benchmarks in every recorded run, oldest to newest">' +
-    (PRIMARY === "time" ? "Time trend" : "Allocation trend") + '</th>' +
-    '<th class="num" title="Date of the most recent recorded run">Last run</th></tr></thead><tbody>';
-
-  rows.forEach(function (r) {
-    html += '<tr class="clickable" data-area="' + esc(r.area.id) + '">' +
-      '<td class="name"><span class="scope">' + esc(r.area.scope) + "/</span>" + esc(r.area.name) + "</td>" +
-      '<td class="num">' + r.names.length + "</td>" +
-      '<td class="num">' + (r.compared ? r.compared : '<span class="d none">—</span>') + "</td>" +
-      '<td class="num gsep">' + deltaCell(r.t.ratio, "time") + "</td>" +
-      '<td class="num gsep">' + deltaCell(r.al.ratio, "alloc") + "</td>" +
-      '<td class="num gsep">' + sparkline(r.trend, 90, 22) + "</td>" +
-      '<td class="num">' + (r.last ? fmtDate(r.last.date) : "—") + "</td></tr>";
-  });
-
-  html += "</tbody></table></div>";
-  html += '<p class="legend"><strong>Compared</strong> counts the benchmarks measured against a counterpart ' +
-    '(ASP.NET Core, SQLite, Regex and the rest); the others measure a Cohesion API on its own. Open an area to see ' +
-    'which, and by how much. Trend is the median of the area\'s benchmarks per run, oldest to newest.</p>';
-  html += footer(bits);
-  return html;
-}
-
-// The two comparisons in these tables answer different questions, and reading one as the other is the easy
-// mistake: a benchmark can be slower than it was last night and still far ahead of its counterpart.
-function howTo(kind) {
-  var shared =
-    '<p><strong>Trust the vs column more than the Δ column.</strong> Both sides of a vs ratio are measured on ' +
-    'the same machine seconds apart, so it is unaffected by how busy the runner was; Δ compares two runs on ' +
-    'different days and shared runners vary. When a counterpart moves by about as much as Cohesion did, the run ' +
-    'was slow, not the code. Allocation numbers are deterministic, so a real move there means more than the same ' +
-    'move in time.</p>';
-
-  if (kind === "overview") {
-    return '<details class="howto"><summary>How to read this table</summary><div class="body"><dl>' +
-      "<dt>Benchmarks</dt><dd>How many benchmark methods the area records.</dd>" +
-      "<dt>Compared</dt><dd>How many of them are measured against a counterpart such as ASP.NET Core or SQLite. " +
-      "The rest measure a Cohesion API that has nothing to compare against.</dd>" +
-      "<dt>Time, Allocations</dt><dd>The change from the previous recorded run, as the <strong>median</strong> " +
-      "across the area's benchmarks, so one noisy outlier cannot move it. Red is slower or heavier, green is " +
-      "faster or lighter, and under " + (NOISE * 100) + "% reads as flat. A red dot marks a benchmark past the " +
-      "workflow's alert threshold, which fails the run.</dd>" +
-      "<dt>new</dt><dd>Only one run recorded so far, so there is nothing to compare against yet.</dd>" +
-      "<dt>Trend</dt><dd>The median of the area's benchmarks in every recorded run, oldest to newest.</dd>" +
-      "</dl>" + shared + "<p>Open an area to see its individual benchmarks and how each compares with its " +
-      "counterpart.</p></div></details>";
+// ------------------------------------------------------------------ view: one library
+function viewArea({ leg, area }) {
+  const tests = testsOf(area, leg.variant), list = comparisons(tests);
+  const compared = tests.filter(t => t.rivals.length), alone = tests.filter(t => !t.rivals.length);
+  const rivals = [...new Set(list.map(c => c.label))];
+  const others = [...AREAS.values()].filter(a => a.legs.has(leg.variant)).sort((a, b) => a.name.localeCompare(b.name));
+  const head = `<div class="dark"><div class="wrap hero">
+    <div class="crumb"><a href="${href(leg)}">All libraries</a><label class="sr" for="jump">Go to a library</label>
+      <select id="jump">${(others.includes(area) ? others : [area, ...others]).map(a => `<option value="${href(leg, a.name)}"${a === area ? " selected" : ""}>${esc(areaName(a))}</option>`).join("")}</select></div>
+    <h1>${esc(areaName(area))}</h1>
+    <p class="lead">${esc(ABOUT[area.name] || area.base)}.${rivals.length ? ` Compared with <strong>${esc(listed(rivals))}</strong>.` : ""}</p>`;
+  if (!tests.length) {
+    const where = LEG_LIST.filter(l => area.legs.has(l.variant));
+    return head + `<p class="notice">${esc(areaName(area))} has not been measured on ${OS[leg.os]}, ${esc(leg.label())}. It has results on ${where.map(l => `<a href="${href(l, area.name)}">${OS[l.os]}, ${esc(l.label(newestOf(area, l.variant)))}</a>`).join("; ")}.</p></div></div>`;
   }
-
-  return '<details class="howto"><summary>How to read this table</summary><div class="body">' +
-    "<p>The two Δ columns and the two vs columns answer different questions. <strong>Δ compares a " +
-    "benchmark with its own previous run. vs compares Cohesion with its counterpart inside the latest run.</strong> " +
-    "A benchmark can be slower than it was last night and still well ahead of its counterpart.</p><dl>" +
-    "<dt>Time</dt><dd>What Cohesion's method measured in the latest run, as a mean per operation.</dd>" +
-    "<dt>Δ</dt><dd>Against this benchmark's previous run. Red is slower, green is faster, under " +
-    (NOISE * 100) + "% is flat. A red dot means it passed the alert threshold (time " +
-    Math.round(ALERT.time * 100) + "%, allocations " + Math.round(ALERT.alloc * 100) + "%), which fails the run.</dd>" +
-    "<dt>vs</dt><dd>Cohesion ÷ the counterpart, both from the latest run. <strong>Below 1× means Cohesion " +
-    "is ahead.</strong> <span class=\"ex\">0.18×</span> is about a fifth of the counterpart's time or bytes; " +
-    "<span class=\"ex\">1.97×</span> is about twice. A benchmark measured against more than one counterpart " +
-    "lists each, worst first.</dd>" +
-    "<dt>Allocated</dt><dd>Bytes allocated per operation, with its own Δ and vs.</dd>" +
-    "<dt>new</dt><dd>Only one run recorded so far, so Δ has nothing to compare against. A vs ratio still " +
-    "works, because it needs only the one run.</dd>" +
-    "<dt>Trend</dt><dd>This benchmark in every recorded run, oldest to newest, in whichever metric the toggle " +
-    "has in front.</dd>" +
-    "</dl>" + shared + "<p>Click any row for its full history, including a chart per counterpart.</p></div></details>";
+  return head + `<p class="when">${measured(leg, [area])}</p>${endedNote(leg, [area])}${list.length ? compareSummary(list) : ""}</div></div>
+  <div class="wrap sect">
+    <div class="sect-top"><div><h2>${compared.length ? "Test by test" : "Every test"}</h2><p>${compared.length ? "Shorter bars are better. Open a test for its history and its result on each operating system." : "There is no other library to compare with here, so a change in time may be the machine, not Cohesion. Open a test for its history and its result on each operating system."}</p></div>
+      <div class="tools"><label class="sr" for="find">Find a test</label><input id="find" type="search" placeholder="Find a test" autocomplete="off"></div></div>
+    ${columns("Test", "for one operation", "bytes for one operation")}
+    ${testRows(compared)}
+    ${alone.length && compared.length ? `<div class="sect-top" style="margin-top:44px"><div><h2>Measured on their own</h2><p>No like-for-like test in another library, so there is only Cohesion’s number and its change since the previous run. A change in time may be the machine.</p></div></div>` : ""}
+    ${testRows(alone)}
+    <p class="none" id="nohit" hidden>No test matches that.</p>
+  </div>`;
+}
+function testRows(tests) {
+  let group = null;
+  return tests.map(t => {
+    const head = t.group !== group ? `<h3 class="group">${esc(group = t.group)}</h3>` : "";
+    return `${head}<div class="test" data-test="${esc(t.full)}" data-find="${esc((t.full + " " + t.group + " " + t.title + " " + t.detail + " " + t.rivals.map(r => r.label).join(" ")).toLowerCase())}"><div class="row">
+      <button class="open" type="button" aria-expanded="false"><span class="nm">${esc(t.title)}</span>${t.detail ? `<span class="ps">${esc(t.detail)}</span>` : ""}</button>
+      ${t.rivals.length ? pairCell("time", t) + pairCell("alloc", t) : soloCell("time", t) + soloCell("alloc", t)}</div><div class="more" hidden></div></div>`;
+  }).join("");
+}
+function soloCell(kind, t) {
+  const runs = runsOf(at.area, at.leg.variant)[kind], now = last(runs), before = last(runs, 1);
+  const change = now && before && before.values.has(t.full) && t[kind] !== null ? ratio(t[kind], before.values.get(t.full)) : null;
+  return `<div><span class="cell-t">${WHAT[kind].title}</span><p class="solo">${fmt(t[kind], kind)}${change === null ? "" : `<small>${percent(change)}${Math.abs(change - 1) < 0.005 ? "" : " since " + day(before.date).replace(/, \d+$/, "")}</small>`}</p></div>`;
 }
 
-function metricToggle() {
-  return '<span class="toggle" role="group" aria-label="Metric in front">' +
-    '<button type="button" data-metric="time" class="' + (PRIMARY === "time" ? "on" : "") + '">Time</button>' +
-    '<button type="button" data-metric="alloc" class="' + (PRIMARY === "alloc" ? "on" : "") + '">Allocations</button>' +
-    "</span>";
-}
-
-// The legs CI measured on. Hidden until there is more than one, so a repository that only ever runs the
-// baseline shows no choice of one. Each chip says how many areas recorded on that leg, because the
-// non-baseline legs are partial by design: AOT measures only the opted-in cases.
-function variantPicker() {
-  if (VARIANTS.length < 2) return "";
-  return '<div class="variants" role="group" aria-label="Measured on">' +
-    '<span class="vlabel">Measured on</span>' +
-    VARIANTS.map(function (v) {
-      var n = AREAS.filter(function (a) { return a.variant === v; }).length;
-      return '<button type="button" data-variant="' + esc(v) + '" class="vchip' + (v === VARIANT ? " on" : "") +
-        '" title="' + esc(variantLabel(v)) + ' · ' + n + ' areas">' + esc(variantLabel(v)) +
-        ' <span class="vcount">' + n + "</span></button>";
-    }).join("") +
-    "</div>";
-}
-
-function kpi(k, v, sub) {
-  return '<div class="kpi"><div class="k">' + esc(k) + '</div><div class="v">' + esc(String(v)) +
-    (sub ? " <small>" + esc(sub) + "</small>" : "") + "</div></div>";
-}
-
-function renderArea(id) {
-  var area = AREAS.find(function (a) { return a.id === id; });
-  if (!area) return '<div class="empty">No area named ' + esc(id) + ".</div>";
-  var names = benchNames(area);
-  var t = areaMovement(area, "time"), al = areaMovement(area, "alloc");
-  var last = latestRun(area, "time") || latestRun(area, "alloc");
-  var build = last && (last.benches || [])[0] ? cohesionOf(last.benches[0].extra) : null;
-
-  var gs = benchGroups(area);
-  var comparedCount = gs.filter(function (g) { return g.kind === "compared"; }).length;
-  var soloCount = gs.length - comparedCount;
-  var html = '<div class="head"><h2>' + esc(area.name) + '</h2><span class="sub">' + esc(area.scope) + " · " +
-    names.length + " benchmarks · " + comparedCount + " compared, " + soloCount + " on their own · " +
-    runsOf(area, "time").length + " recorded runs · measured on " + esc(variantLabel(area.variant)) +
-    "</span>" + metricToggle() + "</div>";
-
-  // The same area on the other legs. Numbers are not comparable across legs -- different machine, different
-  // runtime -- so these are links, not another column.
-  var siblings = siblingVariants(area);
-  if (siblings.length) {
-    html += '<p class="alsoon">Also measured on ' + siblings.map(function (s) {
-      return '<a href="#' + encodeURIComponent(s.id) + '">' + esc(variantLabel(s.variant)) + "</a>";
-    }).join(", ") + ". Each leg is its own series: a number here and a number there are different machines, " +
-      "so compare each against its own history rather than against the other.</p>";
-  }
-
-  html += '<div class="kpis">' +
-    kpi("Median time", deltaPlain(t.ratio), "vs previous run") +
-    kpi("Median allocations", deltaPlain(al.ratio), "vs previous run") +
-    kpi("Past threshold", t.alerts + al.alerts, "benchmarks") +
-    kpi("Last run", last ? fmtDate(last.date) : "—", build ? "cohesion " + build.version.replace(/^10\.0\.0-preview\.0\./, "") : "") +
-    "</div>";
-
-  html += howTo("area");
-  html += '<div class="card"><table><thead>' +
-    '<tr class="groups"><th class="blank"></th>' +
-    '<th colspan="3" class="gsep" title="How long one operation takes">Time</th>' +
-    '<th colspan="3" class="gsep" title="Memory allocated by one operation">Allocations</th>' +
-    '<th class="gsep"></th></tr>' +
-    '<tr class="cols"><th>Benchmark</th>' +
-    '<th class="num gsep" title="Mean per operation in the latest run">Mean</th>' +
-    '<th class="num" title="Change against this benchmark\'s own previous run. Red is slower.">Δ</th>' +
-    '<th class="num" title="Cohesion ÷ the counterpart, both from the latest run. Below 1× is Cohesion ahead.">vs</th>' +
-    '<th class="num gsep" title="Bytes allocated per operation in the latest run">Bytes</th>' +
-    '<th class="num" title="Change against this benchmark\'s own previous run. Red is heavier.">Δ</th>' +
-    '<th class="num" title="Cohesion ÷ the counterpart in allocated bytes. Below 1× is Cohesion leaner.">vs</th>' +
-    '<th class="num gsep" title="This benchmark in every recorded run, oldest to newest">Trend</th>' +
-    "</tr></thead><tbody>";
-
-  var groups = benchGroups(area);
-  var sections = [
-    { kind: "compared", title: "Measured against a counterpart", hint: "Cohesion ÷ the counterpart; below 1× is Cohesion ahead" },
-    { kind: "standalone", title: "Measured on its own", hint: "a Cohesion API with no counterpart to compare against" }
-  ];
-
-  sections.forEach(function (section) {
-    var mine = groups.filter(function (g) { return g.kind === section.kind; });
-    if (!mine.length) return;
-    html += '<tr class="sect"><td colspan="8"><strong>' + esc(section.title) + "</strong> · " + mine.length +
-      " · <span>" + esc(section.hint) + "</span></td></tr>";
-    mine.forEach(function (g) { html += benchRow(area, g); });
-  });
-
-  html += "</tbody></table></div>";
-  html += '<p class="legend">Click a benchmark for its history, including each counterpart. Hover a point for the ' +
-    'value, date, commit and cohesion build.</p>';
-  html += footer(headerBits());
-  return html;
-}
-
-function benchRow(area, g) {
-  var ts = seriesFor(area, "time", g.subject), as = seriesFor(area, "alloc", g.subject);
-  var tl = ts.length ? ts[ts.length - 1] : null, al = as.length ? as[as.length - 1] : null;
-  var parts = g.display.split(".");
-  var shown = parts.length > 1
-    ? '<span class="cls">' + esc(parts.slice(0, -1).join(".")) + ".</span>" + esc(parts[parts.length - 1])
-    : esc(g.display);
-  // Every counterpart, not just the first: a group can be measured against an external library and an
-  // internal variant at once (Glob's Filter is, against Microsoft.Extensions and against FromStrings), and
-  // picking one of them to headline would be an arbitrary choice the reader cannot see.
-  var vsT = versusCells(area, "time", g), vsA = versusCells(area, "alloc", g);
-  return '<tr class="clickable bench" data-group="' + esc(g.key) + '">' +
-    '<td class="bench-name">' + shown + "</td>" +
-    '<td class="num gsep">' + (tl ? esc(fmtValue(tl.value, tl.unit)) : "—") + "</td>" +
-    '<td class="num">' + deltaCell(ratio(ts), "time") + "</td>" +
-    '<td class="num">' + vsT + "</td>" +
-    '<td class="num gsep">' + (al ? esc(fmtValue(al.value, al.unit)) : "—") + "</td>" +
-    '<td class="num">' + deltaCell(ratio(as), "alloc") + "</td>" +
-    '<td class="num">' + vsA + "</td>" +
-    '<td class="num gsep">' + sparkline((PRIMARY === "time" ? ts : as).map(function (p) { return p.value; }), 90, 22) + "</td></tr>" +
-    '<tr class="detailrow" data-for="' + esc(g.key) + '" hidden><td colspan="8" class="detail"></td></tr>';
-}
-
-function deltaPlain(r) {
-  if (r === null) return "new";
-  var pct = (r - 1) * 100;
-  return (pct > 0 ? "+" : "") + pct.toFixed(1) + "%";
-}
-
-function footer(bits) {
-  var when = LAST_UPDATE ? new Date(LAST_UPDATE).toISOString().replace("T", " ").slice(0, 16) + " UTC" : "unknown";
-  return '<div class="foot"><span>History updated ' + esc(when) + "</span>" +
-    '<span><a href="' + esc(REPO) + '">Repository</a></span>' +
-    '<span><a href="history/">Raw per-benchmark charts</a></span>' +
-    (bits.build ? '<span class="pill">cohesion ' + esc(bits.build.version) + " · " + esc(bits.build.commit.slice(0, 8)) + "</span>" : "") +
-    "</div>";
-}
-
-// ---------------------------------------------------------------- navigation
-function renderNav(current, filter) {
-  var q = (filter || "").trim().toLowerCase();
-  var html = '<a href="#" data-route="" class="' + (current ? "" : "on") + '"><span class="nm">Overview</span></a>';
-  var scope = null;
-  var shown = 0;
-  visibleAreas().forEach(function (a) {
-    if (q && a.id.toLowerCase().indexOf(q) === -1) return;
-    shown++;
-    if (a.scope !== scope) { scope = a.scope; html += '<div class="nav-group">' + esc(scope) + "</div>"; }
-    html += '<a href="#' + encodeURIComponent(a.id) + '" data-route="' + esc(a.id) + '" class="' +
-      (current === a.id ? "on" : "") + '"><span class="nm">' + esc(a.name) + '</span><span class="ct">' +
-      benchNames(a).length + "</span></a>";
-  });
-  if (!shown && q) html += '<div class="nav-group">no match</div>';
-  return html;
-}
-
-function route() {
-  var id = decodeURIComponent((location.hash || "").replace(/^#/, ""));
-  var main = document.getElementById("main");
-  var valid = id && AREAS.some(function (a) { return a.id === id; });
-  // A deep link carries the leg in the id, so following one from another leg selects it rather than
-  // landing on an area the sidebar is not showing.
-  if (valid) { VARIANT = splitVariant(id).variant; }
-  main.innerHTML = valid ? renderArea(id) : renderOverview();
-  document.getElementById("nav").innerHTML = renderNav(valid ? id : "", document.getElementById("filter").value);
-  main.scrollTop = 0;
-  window.scrollTo(0, 0);
-  document.title = valid ? id + " · Cohesion benchmarks" : "Cohesion benchmarks";
-}
-
-document.addEventListener("click", function (e) {
-  var row = e.target.closest && e.target.closest("tr.clickable");
-  if (!row) return;
-  if (row.dataset.area) { location.hash = "#" + encodeURIComponent(row.dataset.area); return; }
-  if (row.dataset.group) {
-    var key = row.dataset.group;
-    var det = row.parentNode.querySelector('tr.detailrow[data-for="' + CSS.escape(key) + '"]');
-    if (!det) return;
-    if (!det.hidden) { det.hidden = true; return; }
-    var id = decodeURIComponent((location.hash || "").replace(/^#/, ""));
-    var area = AREAS.find(function (a) { return a.id === id; });
-    var group = benchGroups(area).find(function (g) { return g.key === key; });
-    if (!group) return;
-
-    det.querySelector("td").innerHTML = renderDetail(area, group);
-    det.hidden = false;
-  }
-});
-
-// Which axis the across-legs charts compare along: "all", or one of LEG_AXES. Kept across redraws so
-// choosing "Operating system" once holds while you open other benchmarks.
-var LEG_AXIS = "all";
-
-function renderDetail(area, group) {
-  var siblings = AREAS.filter(function (a) { return a.base === area.base; });
-  var chosen = LEG_AXIS === "all" ? siblings : axisLegs(siblings, LEG_AXIS);
-
-  // Only offer an axis the legs actually differ along; with one framework, "Framework" would be a
-  // dropdown entry that changes nothing.
-  var axes = LEG_AXES.filter(function (ax) {
-    var vals = {};
-    siblings.forEach(function (a) { vals[legDims(a.variant)[ax.key]] = 1; });
-    return Object.keys(vals).length > 1;
-  });
-
-  var legSets = function (metric) {
-    return chosen.map(function (a) {
-      var d = legDims(a.variant);
-      // When comparing along one axis, name each line by its value on that axis: "windows" reads better
-      // than "windows · net11.0 · jit" when the rest is held still by construction.
-      return {
-        leg: LEG_AXIS === "all" ? variantLabel(a.variant) : d[LEG_AXIS],
-        series: seriesFor(a, metric, group.subject),
-      };
-    });
+// One test, opened: its history on this operating system, then its result on every one.
+function openTest(area, leg, test) {
+  const runs = runsOf(area, leg.variant), subjects = [{ full: test.full, label: "Cohesion" }, ...test.rivals];
+  const chart = kind => {
+    const sets = subjects.map(s => ({ label: s.label, points: runs[kind].filter(r => r.values.has(s.full)).map(r => ({ date: r.date, v: r.values.get(s.full), run: r })) })).filter(s => s.points.length);
+    return `<div><h3>${WHAT[kind].title} on ${OS[leg.os]}, run by run</h3><div class="lgd">${sets.map((s, i) => `<span><i style="background:${INK[i % INK.length]}"></i>${esc(s.label)}</span>`).join("")}</div><div class="chart" data-kind="${kind}"></div></div>`;
   };
-
-  var tUnit = (seriesFor(area, "time", group.subject)[0] || {}).unit || "";
-  var aUnit = (seriesFor(area, "alloc", group.subject)[0] || {}).unit || "";
-  var axisName = LEG_AXIS === "all" ? "legs"
-    : (LEG_AXES.find(function (a) { return a.key === LEG_AXIS; }) || {}).label.toLowerCase();
-  var across = chartLegs(legSets("time"), "Cohesion · time across " + axisName, tUnit) +
-    chartLegs(legSets("alloc"), "Cohesion · allocated across " + axisName, aUnit);
-
-  var picker = "";
-  if (axes.length && siblings.length > 1) {
-    picker = '<div class="axispick"><span class="axislabel">Compare across</span>' +
-      '<select class="legaxis" aria-label="Compare the across-legs charts along"><option value="all"' + (LEG_AXIS === "all" ? " selected" : "") + ">Every leg</option>" +
-      axes.map(function (ax) {
-        return '<option value="' + ax.key + '"' + (LEG_AXIS === ax.key ? " selected" : "") + ">" + esc(ax.label) + "</option>";
-      }).join("") + "</select>" +
-      (LEG_AXIS === "all" ? "" : '<span class="axisnote">other axes held at ' + esc(BASELINE_VARIANT) + "</span>") +
-      "</div>";
-    // With one leg on the chosen axis there is nothing to overlay; say so rather than showing a gap.
-    if (!across) {
-      across = '<p class="note">Only one leg has recorded this benchmark on that axis, so there is nothing to ' +
-        "compare yet. The first multi-leg run fills this in.</p>";
-    }
-  }
-
-  var subjects = [{ name: group.subject, label: "Cohesion" }].concat(group.rivals);
-  var perLeg = subjects.map(function (s) {
-    var ts = seriesFor(area, "time", s.name), as = seriesFor(area, "alloc", s.name);
-    return chart(ts, s.label + " · time · " + variantLabel(area.variant), ts.length ? ts[0].unit : "") +
-      chart(as, s.label + " · allocated · " + variantLabel(area.variant), as.length ? as[0].unit : "");
+  const legs = LEG_LIST.filter(l => area.legs.has(l.variant)).map(l => ({ l, t: testsOf(area, l.variant).find(x => x.full === test.full) })).filter(x => x.t);
+  const cell = (kind, t) => !test.rivals.length ? fmt(t[kind], kind) : test.rivals.map(r => {
+    const o = t.rivals.find(x => x.full === r.full);
+    return o ? `<p><i class="dot ${sideOf(o[kind + "Ratio"]) || ""}"></i>${verdict(o[kind + "Ratio"], kind)}${test.rivals.length > 1 ? ` <span class="dim">vs ${esc(r.label)}</span>` : ""}<br><span class="dim">${fmt(t[kind], kind)} <span style="white-space:nowrap">against ${fmt(o[kind], kind)}</span></span></p>` : "<p>–</p>";
   }).join("");
+  const now = last(runs.time) || last(runs.alloc);
+  return `<div class="charts">${chart("time")}${chart("alloc")}</div>
+    <div class="scroll"><table class="legs"><caption>On each operating system</caption><thead><tr><th>Measured on</th><th>Time</th><th>Allocations</th></tr></thead>
+    <tbody>${legs.map(({ l, t }) => `<tr${l === leg ? ' class="now"' : ""}><td>${OS[l.os]}<br><span class="dim">${esc(l.label(newestOf(area, l.variant)))}${l.ended ? ", ended" : ""}</span></td><td>${cell("time", t)}</td><td>${cell("alloc", t)}</td></tr>`).join("")}</tbody></table></div>
+    <p class="meta"><span>Recorded as <code>${esc(test.full)}</code></span>${now && now.build ? `<span>Cohesion ${esc(now.build.version)} (${esc(now.build.commit.slice(0, 8))})</span>` : ""}<a href="${esc(REPO)}/tree/${esc((now && now.commit) || "main")}/benchmarks/${esc(area.base)}">Test source</a></p>`;
+}
+const INK = ["var(--ahead)", "var(--dim)", "var(--other)", "var(--line-2)"];
 
-  var base = seriesFor(area, "time", group.subject);
-  var runs = base.length ? base : seriesFor(area, "alloc", group.subject);
-  var list = runs.slice().reverse().slice(0, 6).map(function (p) {
-    var co = cohesionOf(p.extra);
-    return '<code>' + esc(p.commit.id.slice(0, 8)) + "</code> " + esc(fmtDate(p.date)) +
-      (co ? " · cohesion " + esc(co.version.replace(/^10\.0\.0-preview\.0\./, "")) : "");
-  }).join("<br>");
-
-  return picker + '<div class="chartwrap">' + across + perLeg + "</div>" +
-    (list ? '<div class="runs"><strong>Recent runs</strong><br>' + list + "</div>" : "");
+function drawCharts(root, area, leg, test) {
+  const runs = runsOf(area, leg.variant), subjects = [{ full: test.full, label: "Cohesion" }, ...test.rivals];
+  root.querySelectorAll(".chart").forEach(box => {
+    const kind = box.dataset.kind;
+    const sets = subjects.map(s => ({ label: s.label, points: runs[kind].filter(r => r.values.has(s.full)).map(r => ({ date: r.date, v: r.values.get(s.full), run: r })) })).filter(s => s.points.length);
+    const draw = () => {
+      const w = box.clientWidth, h = 168, L = 66, R = 10, T = 8, B = 26;
+      if (!w || !sets.length) return;
+      const dates = [...new Set(sets.flatMap(s => s.points.map(p => p.date)))].sort((a, b) => a - b);
+      // From zero, so a line's height is its size and a small wobble looks small.
+      const top = nice(Math.max(...sets.flatMap(s => s.points.map(p => p.v))) || 1, kind);
+      const x = d => dates.length === 1 ? L + (w - L - R) / 2 : L + (d - dates[0]) / (last(dates) - dates[0]) * (w - L - R);
+      const y = v => T + (1 - v / top) * (h - T - B);
+      let g = [0, .5, 1].map(f => `<line x1="${L}" x2="${w - R}" y1="${y(top * f)}" y2="${y(top * f)}" stroke="var(--line)"/><text x="${L - 8}" y="${y(top * f) + 4}" text-anchor="end">${fmt(top * f, kind)}</text>`).join("");
+      g += `<text x="${L}" y="${h - 4}">${day(dates[0])}</text>` + (dates.length > 1 ? `<text x="${w - R}" y="${h - 4}" text-anchor="end">${day(last(dates))}</text>` : "");
+      sets.map((s, i) => [s, INK[i % INK.length]]).reverse().forEach(([s, ink]) => {
+        g += `<path d="${s.points.map((p, i) => (i ? "L" : "M") + x(p.date).toFixed(1) + " " + y(p.v).toFixed(1)).join("")}" fill="none" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>`
+          + s.points.map(p => `<circle cx="${x(p.date).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="4" fill="${ink}" stroke="var(--soft)" stroke-width="2"/>`).join("");
+      });
+      box.innerHTML = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(WHAT[kind].title + " per run: " + sets.map(s => s.label + " " + s.points.map(p => day(p.date) + " " + fmt(p.v, kind)).join(", ")).join("; "))}">${g}</svg><div class="tip" hidden></div>`;
+      const tip = box.querySelector(".tip");
+      box.onpointermove = e => {
+        const px = e.clientX - box.getBoundingClientRect().left;
+        const d = dates.reduce((a, b) => Math.abs(x(b) - px) < Math.abs(x(a) - px) ? b : a);
+        const run = sets.flatMap(s => s.points).find(p => p.date === d).run;
+        tip.innerHTML = `<b>${day(d)}</b>${run.build ? " · build " + esc(shortBuild(run.build)) : ""} · ${esc(leg.label(d).split(",")[0])}<br>` + sets.map(s => { const p = s.points.find(q => q.date === d); return p ? esc(s.label) + " " + fmt(p.v, kind) : ""; }).filter(Boolean).join("<br>");
+        tip.hidden = false;
+        tip.style.left = Math.max(0, Math.min(w - tip.offsetWidth, x(d) - tip.offsetWidth / 2)) + "px";
+        tip.style.top = "-" + (tip.offsetHeight - 6) + "px";
+      };
+      box.onpointerleave = () => { tip.hidden = true; };
+    };
+    new ResizeObserver(draw).observe(box);
+  });
+}
+function nice(v, kind) {
+  const unit = kind === "alloc" ? (v < 1024 ? 1 : v < 1048576 ? 1024 : 1048576) : v < 1e3 ? 1 : v < 1e6 ? 1e3 : v < 1e9 ? 1e6 : 1e9;
+  const n = v / unit, p = 10 ** Math.floor(Math.log10(n));
+  return [1, 1.2, 1.6, 2, 3, 4, 5, 6, 8, 10].map(k => k * p).find(k => k >= n * .999) * unit;
 }
 
-// Changing the axis redraws every open detail, not just the one whose dropdown was used: the axis is one
-// setting for the page, and leaving other open rows on the previous axis makes two charts that look alike
-// answer different questions.
-document.addEventListener("change", function (e) {
-  var sel = e.target.closest && e.target.closest(".legaxis");
-  if (!sel) return;
-  LEG_AXIS = sel.value;
-  var det = sel.closest("tr.detailrow");
-  var id = decodeURIComponent((location.hash || "").replace(/^#/, ""));
-  var area = AREAS.find(function (a) { return a.id === id; });
-  if (!area) return;
-  var groups = benchGroups(area);
-  Array.prototype.forEach.call(document.querySelectorAll("tr.detailrow:not([hidden])"), function (open) {
-    var group = groups.find(function (g) { return g.key === open.dataset.for; });
-    if (group) open.querySelector("td").innerHTML = renderDetail(area, group);
-  });
-  // Keep the keyboard where it was; the node was replaced by the redraw.
-  var again = det && det.querySelector(".legaxis");
-  if (again) again.focus();
-});
+// ------------------------------------------------------------------ view: changes since the previous run
+function viewChanges({ leg }) {
+  const here = [...AREAS.values()].filter(a => a.legs.has(leg.variant));
+  const newest = Math.max(...here.map(a => newestOf(a, leg.variant)));
+  const rows = here.filter(a => leg.ended || newest - newestOf(a, leg.variant) <= GONE)
+    .map(area => ({ area, t: movement(area, leg.variant, "time"), a: movement(area, leg.variant, "alloc") })).filter(r => r.t || r.a);
+  const hero = body => `<div class="dark"><div class="wrap hero"><h1>What changed since the previous run?</h1>${body}</div></div>`;
+  if (!rows.length) return hero(`<p class="lead">Only one run has been recorded on ${OS[leg.os]}, ${esc(leg.label())}, so there is nothing to compare it with yet.</p>${endedNote(leg, here)}`);
 
-// The metric toggle decides what the overview sorts by and what the sparklines show.
-document.addEventListener("click", function (e) {
-  var btn = e.target.closest && e.target.closest(".toggle button");
-  if (!btn) return;
-  PRIMARY = btn.dataset.metric === "alloc" ? "alloc" : "time";
-  route();
-});
+  const nets = tally(rows.map(r => r.t ? r.t.net : null), MOVED);
+  const bytes = rows.flatMap(r => r.a ? r.a.each.map(e => ({ ...e, area: r.area })) : []);
+  const exact = tally(bytes.map(e => e.ratio), 0.005);
+  const flagged = list => list.filter(x => x > ALERT).length;
+  const raw = rows.reduce((n, r) => n + (r.t ? flagged(r.t.raw) : 0), 0), ours = rows.reduce((n, r) => n + (r.t ? flagged(r.t.each.map(e => e.ratio)) : 0), 0);
+  const first = rows.reduce((b, r) => { const m = r.t || r.a; return !b || m.to.date > b.to.date ? m : b; }, null);
+  const size = r => r.t && r.t.net !== null ? Math.abs(Math.log(r.t.net)) : -1;
+  const moved = bytes.filter(e => sideOf(e.ratio, 0.005) !== "same").sort((a, b) => b.ratio - a.ratio);
 
-// Switching leg goes back to the overview: the area being viewed may not have recorded on the new leg,
-// and silently showing a different area would be worse than showing the list.
-document.addEventListener("click", function (e) {
-  var btn = e.target.closest && e.target.closest(".vchip");
-  if (!btn) return;
-  VARIANT = btn.dataset.variant || "";
-  var id = decodeURIComponent((location.hash || "").replace(/^#/, ""));
-  var here = AREAS.find(function (a) { return a.id === id; });
-  var moved = here && AREAS.find(function (a) { return a.base === here.base && a.variant === VARIANT; });
-  if (moved) { location.hash = "#" + encodeURIComponent(moved.id); return; }
-  if (location.hash && location.hash !== "#") { location.hash = ""; return; }
-  route();
-});
+  return hero(`<p class="lead">A whole run can land on a faster or a slower machine. So time is read <strong>against the other library in the same two runs</strong>: if both got 60% slower, the machine did, not Cohesion.</p>
+    <p class="when">${OS[leg.os]}, ${esc(leg.label(first.to.date))} · ${day(first.from.date)} to ${day(first.to.date)}${first.from.build && first.to.build ? ` · Cohesion build ${esc(shortBuild(first.from.build))} to ${esc(shortBuild(first.to.build))}` : ""}</p>${endedNote(leg, here)}
+    <div class="two">${summary("time", nets, nets.behind ? `${plural(nets.behind, "library", "libraries")} got slower` : "No library got slower", ["libraries faster", "steady", "slower"])}${
+      summary("alloc", exact, exact.behind ? `${plural(exact.behind, "test")} allocate${exact.behind === 1 ? "s" : ""} more` : "No test allocates more", ["tests down", "unchanged", "up"])}</div>`)
+  + `<div class="wrap sect"><div class="sect-top"><div><h2>Library by library</h2><p>Largest change first. Under ${MOVED * 100}% reads as steady, and one run is a hint, not proof.${raw > ours ? ` On raw times alone, ${plural(raw, "test")} here got more than ${ALERT}× slower, and ${raw - ours} of those are the other libraries’ own.` : ""}</p></div>
+      <div class="tools"><label class="sr" for="find">Find a library</label><input id="find" type="search" placeholder="Find a library" autocomplete="off"></div></div>
+    ${columns("Cohesion library", "typical change, machine taken out", "tests that changed")}
+    ${rows.sort((x, y) => size(y) - size(x) || x.area.name.localeCompare(y.area.name)).map(r => {
+      const t = r.t, side = t && t.net !== null ? sideOf(t.net, MOVED) : null;
+      const a = r.a ? tally(r.a.each.map(e => e.ratio), 0.005) : null;
+      return `<a class="row" href="${href(leg, r.area.name)}" data-find="${esc((r.area.name + " " + areaName(r.area)).toLowerCase())}"><div><span class="nm">${esc(areaName(r.area))}</span></div>
+        <div><span class="cell-t">Time</span>${!t ? '<p class="dim">Only one run</p>' : side ? `<p class="verdict"><i class="dot ${side}"></i>${side === "same" ? "steady" : verdict(t.net, "time")}<small>raw time: Cohesion ${percent(t.own)}, the other library ${percent(t.other)}</small></p>`
+          : `<p class="verdict" style="font-weight:400">${percent(t.own)}<small>nothing to compare with, so this may be the machine</small></p>`}</div>
+        <div><span class="cell-t">Allocations</span>${!a ? '<p class="dim">Only one run</p>' : `<p class="verdict">${a.behind || a.ahead ? [a.behind ? `<i class="dot behind"></i>${a.behind} up` : "", a.ahead ? `<i class="dot ahead"></i>${a.ahead} down` : ""].filter(Boolean).join("&ensp;") : '<i class="dot same"></i>unchanged'}<small>of ${plural(a.total, "test")}</small></p>`}</div></a>`;
+    }).join("")}<p class="none" id="nohit" hidden>No library matches that.</p></div>`
+  + (moved.length ? `<div class="band"><div class="wrap sect"><div class="sect-top"><div><h2>Tests whose allocations changed</h2><p>Allocated bytes are exact, so every one of these is a real change.</p></div></div>
+    <div class="scroll" style="margin-top:0"><table><thead><tr><th>Library</th><th>Test</th><th>Before</th><th>Now</th><th>Change</th></tr></thead><tbody>${moved.slice(0, 40).map(e => `<tr><td><a href="${href(leg, e.area.name)}">${esc(areaName(e.area))}</a></td><td>${esc(e.test.group)}: ${esc(e.test.title.toLowerCase())}${e.test.detail ? ` <span class="dim">${esc(e.test.detail)}</span>` : ""}</td><td>${fmt(e.from, "alloc")}</td><td>${fmt(e.to, "alloc")}</td><td><i class="dot ${sideOf(e.ratio, 0.005)}"></i>${percent(e.ratio)}</td></tr>`).join("")}</tbody></table></div>
+    ${moved.length > 40 ? `<p class="when">And ${moved.length - 40} more, smaller.</p>` : ""}</div></div>` : "");
+}
 
-document.getElementById("filter").addEventListener("input", function () {
-  var id = decodeURIComponent((location.hash || "").replace(/^#/, ""));
-  var valid = id && AREAS.some(function (a) { return a.id === id; });
-  document.getElementById("nav").innerHTML = renderNav(valid ? id : "", this.value);
-});
+// ------------------------------------------------------------------ shell
+const main = document.getElementById("main");
+function tail(route) { return route.view === "changes" ? "changes" : route.view === "area" ? route.area.name : ""; }
 
-window.addEventListener("hashchange", route);
+function render() {
+  let hash = location.hash.slice(1);
+  try { hash = decodeURIComponent(hash); } catch { /* a malformed link opens the start view */ }
+  at = ROUTES.get(hash) || ROUTES.get(LEG_LIST[0].slug);
+  const { leg, view } = at;
+  document.getElementById("home").href = href(leg);
+  document.getElementById("tabs").innerHTML = [["compare", "Compare", ""], ["changes", "Changes", "changes"]].map(([v, t, to]) =>
+    `<a href="${href(leg, to)}"${view === v || (view === "area" && v === "compare") ? ' aria-current="page"' : ""}>${t}</a>`).join("");
+  const systems = Object.keys(OS).filter(os => LEG_LIST.some(l => l.os === os)), peers = LEG_LIST.filter(l => l.os === leg.os);
+  document.getElementById("pick").innerHTML = `<span class="seg" role="group" aria-label="Operating system">${systems.map(os => {
+      const to = LEG_LIST.find(l => l.os === os);
+      return `<a href="${href(os === leg.os ? leg : to, tail(at))}"${os === leg.os ? ' aria-current="true"' : ""}>${OS[os]}</a>`; }).join("")}</span>`
+    + (peers.length > 1 ? `<label class="sr" for="runtime">Runtime</label><select id="runtime">${peers.map(l => `<option value="${href(l, tail(at))}"${l === leg ? " selected" : ""}>${esc(l.label())}</option>`).join("")}</select>` : "");
+  main.innerHTML = { compare: viewCompare, changes: viewChanges, area: viewArea }[view](at)
+    + `<div class="wrap foot"><span>History updated ${day(DATA.lastUpdate)}</span><a href="${esc(REPO)}">Repository</a><a href="${esc(REPO)}/blob/main/CONVENTIONS.md">How the tests are written</a><a href="history/">Raw charts</a></div>`;
+  document.title = (view === "area" ? areaName(at.area) + " on " + OS[leg.os] + " · " : view === "changes" ? "Changes · " : "") + "Cohesion benchmarks";
+  if (state.find && view === "compare") filter(state.find);
+}
+function filter(text) {
+  const q = text.trim().toLowerCase(), items = [...main.querySelectorAll("[data-find]")];
+  let hits = 0;
+  items.forEach(el => { el.hidden = !!q && !el.dataset.find.includes(q); if (!el.hidden) hits++; });
+  main.querySelectorAll(".group").forEach(h => { let n = h.nextElementSibling, any = false; while (n && n.matches(".test")) { any = any || !n.hidden; n = n.nextElementSibling; } h.hidden = !any; });
+  document.getElementById("nohit").hidden = hits > 0;
+}
 
-(function init() {
-  var bits = headerBits();
-  // Distinct areas, not area-leg pairs: the same area measured on three machines is still one area.
-  var bases = new Set(AREAS.map(function (a) { return a.base; }));
-  document.getElementById("brandsub").textContent =
-    bases.size + " areas · " + (VARIANTS.length > 1 ? VARIANTS.length + " legs · " : "") +
-    (bits.newest ? sinceText(bits.newest.date) : "no runs yet");
-  if (!AREAS.length) {
-    document.getElementById("main").innerHTML =
-      '<div class="empty">No benchmark history yet. The nightly run records the first entries.</div>';
-    return;
+main.addEventListener("click", e => {
+  const button = e.target.closest(".open") || (e.target.closest(".test > .row") || { querySelector: () => null }).querySelector(".open");
+  if (!button || String(getSelection())) return;
+  const box = button.closest(".test"), more = box.querySelector(".more"), show = more.hidden;
+  if (show && !more.innerHTML) {
+    const test = testsOf(at.area, at.leg.variant).find(t => t.full === box.dataset.test);
+    more.innerHTML = openTest(at.area, at.leg, test);
+    drawCharts(more, at.area, at.leg, test);
   }
-  route();
-})();
+  more.hidden = !show;
+  button.setAttribute("aria-expanded", show);
+});
+document.addEventListener("input", e => { if (e.target.id === "find") { if (at.view === "compare") state.find = e.target.value; filter(e.target.value); } });
+document.addEventListener("change", e => {
+  if (e.target.id === "sort") { state.sort = e.target.value; const y = scrollY; render(); scrollTo(0, y); document.getElementById("sort").focus({ preventScroll: true }); }
+  if (e.target.id === "jump" || e.target.id === "runtime") location.hash = e.target.value;
+});
+let view = "";
+addEventListener("hashchange", () => {
+  const before = view; render(); view = at.view + tail(at);
+  // Switching the operating system keeps your place; going to another view starts at its top.
+  if (view !== before) scrollTo(0, 0);
+});
+
+if (!AREAS.size) main.innerHTML = '<div class="wrap none">No benchmark history yet. The first recorded run fills this page.</div>';
+else { render(); view = at.view + tail(at); }
+}
 </script>
 </body>
 </html>
