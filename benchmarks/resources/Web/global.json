@@ -4,7 +4,7 @@
     "rollForward": "latestFeature"
   },
   "msbuild-sdks": {
-    "Assimalign.Cohesion.Sdk": "11.0.0-preview.0.ci.777",
-    "Assimalign.Cohesion.Sdk.Web": "11.0.0-preview.0.ci.777"
+    "Assimalign.Cohesion.Sdk": "11.0.0-preview.0.ci.1058",
+    "Assimalign.Cohesion.Sdk.Web": "11.0.0-preview.0.ci.1058"
   }
 }
