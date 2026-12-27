@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798403898258,
+  "lastUpdate": 1798403901620,
   "repoUrl": "https://github.com/assimalign/cohesion-benchmarks",
   "entries": {
     "libraries/ApplicationModel - time": [
@@ -39852,6 +39852,220 @@ window.BENCHMARK_DATA = {
             "value": 664,
             "unit": "B",
             "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011845"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Chase Crawford",
+            "username": "dotnetcadet",
+            "email": "56458944+dotnetcadet@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "d7913a26fb07aa383ce4155c09f026c24e16f525",
+          "message": "Merge pull request #26 from assimalign/claude/project-thread-8q4zwp\n\nfeat(site): lead the dashboard with how Cohesion compares",
+          "timestamp": "2026-12-22T06:43:32Z",
+          "url": "https://github.com/assimalign/cohesion-benchmarks/commit/d7913a26fb07aa383ce4155c09f026c24e16f525"
+        },
+        "date": 1798403901281,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "CertificateLoadingBenchmarks.LoadPem(WithPrivateKey=False) - allocated",
+            "value": 12104,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022418"
+          },
+          {
+            "name": "CertificateLoadingBenchmarks.LoadPem_SystemSecurityCryptography(WithPrivateKey=False) - allocated",
+            "value": 12104,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022418"
+          },
+          {
+            "name": "CertificateLoadingBenchmarks.LoadPem(WithPrivateKey=True) - allocated",
+            "value": 39377,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022418"
+          },
+          {
+            "name": "CertificateLoadingBenchmarks.LoadPem_SystemSecurityCryptography(WithPrivateKey=True) - allocated",
+            "value": 39393,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022418"
+          },
+          {
+            "name": "CertificateLoadingBenchmarks.LoadPkcs12(WithPrivateKey=False) - allocated",
+            "value": 1540,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022418"
+          },
+          {
+            "name": "CertificateLoadingBenchmarks.LoadPkcs12_SystemSecurityCryptography(WithPrivateKey=False) - allocated",
+            "value": 1508,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022418"
+          },
+          {
+            "name": "CertificateLoadingBenchmarks.LoadPkcs12(WithPrivateKey=True) - allocated",
+            "value": 4561,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022418"
+          },
+          {
+            "name": "CertificateLoadingBenchmarks.LoadPkcs12_SystemSecurityCryptography(WithPrivateKey=True) - allocated",
+            "value": 4529,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022418"
+          },
+          {
+            "name": "CertificateLoadingBenchmarks.LoadPkcs12File(WithPrivateKey=False) - allocated",
+            "value": 5853,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022418"
+          },
+          {
+            "name": "CertificateLoadingBenchmarks.LoadPkcs12File_SystemSecurityCryptography(WithPrivateKey=False) - allocated",
+            "value": 5853,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022418"
+          },
+          {
+            "name": "CertificateLoadingBenchmarks.LoadPkcs12File(WithPrivateKey=True) - allocated",
+            "value": 8874,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022418"
+          },
+          {
+            "name": "CertificateLoadingBenchmarks.LoadPkcs12File_SystemSecurityCryptography(WithPrivateKey=True) - allocated",
+            "value": 8874,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022418"
+          },
+          {
+            "name": "DataProtectorBenchmarks.Protect_AspNetCore(PayloadSize=64) - allocated",
+            "value": 1224,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022418"
+          },
+          {
+            "name": "DataProtectorBenchmarks.Protect(PayloadSize=64) - allocated",
+            "value": 168,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022418"
+          },
+          {
+            "name": "DataProtectorBenchmarks.Protect_AspNetCore(PayloadSize=1024) - allocated",
+            "value": 3144,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022418"
+          },
+          {
+            "name": "DataProtectorBenchmarks.Protect(PayloadSize=1024) - allocated",
+            "value": 1128,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022418"
+          },
+          {
+            "name": "DataProtectorBenchmarks.RoundTrip_AspNetCore(PayloadSize=64) - allocated",
+            "value": 1808,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022418"
+          },
+          {
+            "name": "DataProtectorBenchmarks.RoundTrip(PayloadSize=64) - allocated",
+            "value": 288,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022418"
+          },
+          {
+            "name": "DataProtectorBenchmarks.RoundTrip_AspNetCore(PayloadSize=1024) - allocated",
+            "value": 4688,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022418"
+          },
+          {
+            "name": "DataProtectorBenchmarks.RoundTrip(PayloadSize=1024) - allocated",
+            "value": 2208,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022418"
+          },
+          {
+            "name": "DataProtectorBenchmarks.Unprotect_AspNetCore(PayloadSize=64) - allocated",
+            "value": 584,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022418"
+          },
+          {
+            "name": "DataProtectorBenchmarks.Unprotect(PayloadSize=64) - allocated",
+            "value": 120,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022418"
+          },
+          {
+            "name": "DataProtectorBenchmarks.Unprotect_AspNetCore(PayloadSize=1024) - allocated",
+            "value": 1544,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022418"
+          },
+          {
+            "name": "DataProtectorBenchmarks.Unprotect(PayloadSize=1024) - allocated",
+            "value": 1080,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022418"
+          },
+          {
+            "name": "PurposeChainBenchmarks.CreateAndRoundTrip(Depth=1) - allocated",
+            "value": 464,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022418"
+          },
+          {
+            "name": "PurposeChainBenchmarks.CreateAndRoundTrip_AspNetCore(Depth=1) - allocated",
+            "value": 1592,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022418"
+          },
+          {
+            "name": "PurposeChainBenchmarks.CreateAndRoundTrip(Depth=4) - allocated",
+            "value": 1128,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022418"
+          },
+          {
+            "name": "PurposeChainBenchmarks.CreateAndRoundTrip_AspNetCore(Depth=4) - allocated",
+            "value": 2488,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022418"
+          },
+          {
+            "name": "PurposeChainBenchmarks.CreateChain(Depth=1) - allocated",
+            "value": 176,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022418"
+          },
+          {
+            "name": "PurposeChainBenchmarks.CreateChain_AspNetCore(Depth=1) - allocated",
+            "value": 136,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022418"
+          },
+          {
+            "name": "PurposeChainBenchmarks.CreateChain(Depth=4) - allocated",
+            "value": 840,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022418"
+          },
+          {
+            "name": "PurposeChainBenchmarks.CreateChain_AspNetCore(Depth=4) - allocated",
+            "value": 664,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022418"
           }
         ]
       }
