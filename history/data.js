@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798403116455,
+  "lastUpdate": 1798403120196,
   "repoUrl": "https://github.com/assimalign/cohesion-benchmarks",
   "entries": {
     "libraries/ApplicationModel - time": [
@@ -110261,6 +110261,520 @@ window.BENCHMARK_DATA = {
             "value": 3800,
             "unit": "B",
             "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011755"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Chase Crawford",
+            "username": "dotnetcadet",
+            "email": "56458944+dotnetcadet@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "d7913a26fb07aa383ce4155c09f026c24e16f525",
+          "message": "Merge pull request #26 from assimalign/claude/project-thread-8q4zwp\n\nfeat(site): lead the dashboard with how Cohesion compares",
+          "timestamp": "2026-12-22T06:43:32Z",
+          "url": "https://github.com/assimalign/cohesion-benchmarks/commit/d7913a26fb07aa383ce4155c09f026c24e16f525"
+        },
+        "date": 1798403119828,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "HttpAntiforgeryBenchmarks.Issue - allocated",
+            "value": 616,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpAntiforgeryBenchmarks.Validate - allocated",
+            "value": 408,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "Http1RequestBenchmarks.ServeRequest(Header=bearer) - allocated",
+            "value": 4784,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "Http1RequestBenchmarks.ServeRequest(Header=cookie) - allocated",
+            "value": 5504,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "Http1RequestBenchmarks.ServeRequest(Header=none) - allocated",
+            "value": 3280,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpCookieBenchmarks.FormatSetCookie_AspNetCore - allocated",
+            "value": 360,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpCookieBenchmarks.FormatSetCookie - allocated",
+            "value": 1040,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpCookieBenchmarks.ParseCookieHeader_AspNetCore - allocated",
+            "value": 496,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpCookieBenchmarks.ParseCookieHeader - allocated",
+            "value": 2176,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpDigestFieldBenchmarks.Parse - allocated",
+            "value": 1304,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpDigestFieldBenchmarks.Format - allocated",
+            "value": 1376,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpDigestFieldBenchmarks.ParsePreferences - allocated",
+            "value": 968,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpDigestFieldBenchmarks.Verify - allocated",
+            "value": 272,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpDigestFieldBenchmarks.Compute - allocated",
+            "value": 896,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpFormBenchmarks.DecodeMultipart(Fields=4) - allocated",
+            "value": 17312,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpFormBenchmarks.DecodeMultipart_AspNetCore(Fields=4) - allocated",
+            "value": 51824,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpFormBenchmarks.DecodeMultipart(Fields=32) - allocated",
+            "value": 103184,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpFormBenchmarks.DecodeMultipart_AspNetCore(Fields=32) - allocated",
+            "value": 374464,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpFormBenchmarks.DecodeUrlEncoded(Fields=4) - allocated",
+            "value": 9824,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpFormBenchmarks.DecodeUrlEncoded_AspNetCore(Fields=4) - allocated",
+            "value": 2128,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpFormBenchmarks.DecodeUrlEncoded(Fields=32) - allocated",
+            "value": 25600,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpFormBenchmarks.DecodeUrlEncoded_AspNetCore(Fields=32) - allocated",
+            "value": 9568,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpAcceptOrderingBenchmarks.ParseMedia(Entries=1) - allocated",
+            "value": 320,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpAcceptOrderingBenchmarks.ParseTokens(Entries=1) - allocated",
+            "value": 200,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpAcceptOrderingBenchmarks.ParseMedia(Entries=8) - allocated",
+            "value": 1384,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpAcceptOrderingBenchmarks.ParseTokens(Entries=8) - allocated",
+            "value": 744,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpAcceptOrderingBenchmarks.ParseMedia(Entries=9) - allocated",
+            "value": 2928,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpAcceptOrderingBenchmarks.ParseTokens(Entries=9) - allocated",
+            "value": 1080,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpAcceptOrderingBenchmarks.ParseMedia(Entries=16) - allocated",
+            "value": 4056,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpAcceptOrderingBenchmarks.ParseTokens(Entries=16) - allocated",
+            "value": 1472,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpAcceptOrderingBenchmarks.ParseMedia(Entries=17) - allocated",
+            "value": 5280,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpAcceptOrderingBenchmarks.ParseTokens(Entries=17) - allocated",
+            "value": 2960,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpAcceptOrderingBenchmarks.ParseMedia(Entries=64) - allocated",
+            "value": 15048,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpAcceptOrderingBenchmarks.ParseTokens(Entries=64) - allocated",
+            "value": 7800,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpAcceptParserBenchmarks.ParseAccept_AspNetCore - allocated",
+            "value": 1664,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpAcceptParserBenchmarks.ParseAccept - allocated",
+            "value": 1416,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpForwardedBenchmarks.ParseForwarded - allocated",
+            "value": 2144,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpForwardedBenchmarks.ParseXForwardedFor - allocated",
+            "value": 696,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpHeaderParserBenchmarks.ParseContentType - allocated",
+            "value": 432,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpHeaderParserBenchmarks.ParseContentType_AspNetCore - allocated",
+            "value": 280,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpHeaderParserBenchmarks.ParseContentType_SystemNetHttp - allocated",
+            "value": 424,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpHeaderParserBenchmarks.ParseRange - allocated",
+            "value": 416,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpHeaderParserBenchmarks.ParseRange_AspNetCore - allocated",
+            "value": 304,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpHeaderParserBenchmarks.ParseRange_SystemNetHttp - allocated",
+            "value": 248,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpMediaTypeBenchmarks.Format(Scenario=Charset) - allocated",
+            "value": 376,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpMediaTypeBenchmarks.Format_AspNetCore(Scenario=Charset) - allocated",
+            "value": 280,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpMediaTypeBenchmarks.Format(Scenario=Escaped) - allocated",
+            "value": 584,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpMediaTypeBenchmarks.Format_AspNetCore(Scenario=Escaped) - allocated",
+            "value": 472,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpMediaTypeBenchmarks.Format(Scenario=Multiple) - allocated",
+            "value": 520,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpMediaTypeBenchmarks.Format_AspNetCore(Scenario=Multiple) - allocated",
+            "value": 488,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpMediaTypeBenchmarks.Format(Scenario=Plain) - allocated",
+            "value": 56,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpMediaTypeBenchmarks.Format_AspNetCore(Scenario=Plain) - allocated",
+            "value": 160,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpMediaTypeBenchmarks.Parse(Scenario=Charset) - allocated",
+            "value": 176,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpMediaTypeBenchmarks.Parse_AspNetCore(Scenario=Charset) - allocated",
+            "value": 224,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpMediaTypeBenchmarks.Parse(Scenario=Escaped) - allocated",
+            "value": 424,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpMediaTypeBenchmarks.Parse_AspNetCore(Scenario=Escaped) - allocated",
+            "value": 336,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpMediaTypeBenchmarks.Parse(Scenario=Multiple) - allocated",
+            "value": 424,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpMediaTypeBenchmarks.Parse_AspNetCore(Scenario=Multiple) - allocated",
+            "value": 280,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpMediaTypeBenchmarks.Parse(Scenario=Plain) - allocated",
+            "value": 80,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpMediaTypeBenchmarks.Parse_AspNetCore(Scenario=Plain) - allocated",
+            "value": 48,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpMediaTypeEqualityBenchmarks.EqualsMediaTypes(Parameters=1&Reversed=False) - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpMediaTypeEqualityBenchmarks.EqualsMediaTypes(Parameters=1&Reversed=True) - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpMediaTypeEqualityBenchmarks.EqualsMediaTypes(Parameters=2&Reversed=False) - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpMediaTypeEqualityBenchmarks.EqualsMediaTypes(Parameters=2&Reversed=True) - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpMediaTypeEqualityBenchmarks.EqualsMediaTypes(Parameters=65&Reversed=False) - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpMediaTypeEqualityBenchmarks.EqualsMediaTypes(Parameters=65&Reversed=True) - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpMediaTypeEqualityBenchmarks.EqualsMediaTypes(Parameters=4097&Reversed=False) - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpMediaTypeEqualityBenchmarks.EqualsMediaTypes(Parameters=4097&Reversed=True) - allocated",
+            "value": 544,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpRequestLimitsBenchmarks.ReadLimitedBody(Bounded=False) - allocated",
+            "value": 10176,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpRequestLimitsBenchmarks.ReadLimitedBody(Bounded=True) - allocated",
+            "value": 10176,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "ServerSentEventBenchmarks.Format(Multiline=False) - allocated",
+            "value": 424,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "ServerSentEventBenchmarks.Write(Multiline=False) - allocated",
+            "value": 32,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "ServerSentEventBenchmarks.Format(Multiline=True) - allocated",
+            "value": 472,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "ServerSentEventBenchmarks.Write(Multiline=True) - allocated",
+            "value": 32,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "ServerSentEventStreamBenchmarks.FormatBatch - allocated",
+            "value": 640,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "ServerSentEventStreamBenchmarks.FormatBatch_SystemNetServerSentEvents - allocated",
+            "value": 152,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpSessionSerializerBenchmarks.Serialize(Entries=4) - allocated",
+            "value": 744,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpSessionSerializerBenchmarks.Deserialize(Entries=4) - allocated",
+            "value": 1264,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpSessionSerializerBenchmarks.Serialize(Entries=32) - allocated",
+            "value": 4936,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpSessionSerializerBenchmarks.Deserialize(Entries=32) - allocated",
+            "value": 8656,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpResponseStreamingBenchmarks.StreamResponse(Writes=1) - allocated",
+            "value": 3800,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
+          },
+          {
+            "name": "HttpResponseStreamingBenchmarks.StreamResponse(Writes=16) - allocated",
+            "value": 3800,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022327"
           }
         ]
       }
