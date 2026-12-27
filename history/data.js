@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798403247417,
+  "lastUpdate": 1798403250448,
   "repoUrl": "https://github.com/assimalign/cohesion-benchmarks",
   "entries": {
     "libraries/ApplicationModel - time": [
@@ -28100,6 +28100,208 @@ window.BENCHMARK_DATA = {
             "value": 184,
             "unit": "B",
             "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011769"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Chase Crawford",
+            "username": "dotnetcadet",
+            "email": "56458944+dotnetcadet@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "d7913a26fb07aa383ce4155c09f026c24e16f525",
+          "message": "Merge pull request #26 from assimalign/claude/project-thread-8q4zwp\n\nfeat(site): lead the dashboard with how Cohesion compares",
+          "timestamp": "2026-12-22T06:43:32Z",
+          "url": "https://github.com/assimalign/cohesion-benchmarks/commit/d7913a26fb07aa383ce4155c09f026c24e16f525"
+        },
+        "date": 1798403250073,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "ConsoleProviderBenchmarks.Write(IncludeAttributes=False) - allocated",
+            "value": 48,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022343"
+          },
+          {
+            "name": "ConsoleProviderBenchmarks.WriteError(IncludeAttributes=False) - allocated",
+            "value": 200,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022343"
+          },
+          {
+            "name": "ConsoleProviderBenchmarks.Format(IncludeAttributes=False) - allocated",
+            "value": 48,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022343"
+          },
+          {
+            "name": "ConsoleProviderBenchmarks.Write(IncludeAttributes=True) - allocated",
+            "value": 136,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022343"
+          },
+          {
+            "name": "ConsoleProviderBenchmarks.WriteError(IncludeAttributes=True) - allocated",
+            "value": 288,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022343"
+          },
+          {
+            "name": "ConsoleProviderBenchmarks.Format(IncludeAttributes=True) - allocated",
+            "value": 136,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022343"
+          },
+          {
+            "name": "DebugProviderBenchmarks.Write(IncludeAttributes=False) - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022343"
+          },
+          {
+            "name": "DebugProviderBenchmarks.WriteError(IncludeAttributes=False) - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022343"
+          },
+          {
+            "name": "DebugProviderBenchmarks.Write(IncludeAttributes=True) - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022343"
+          },
+          {
+            "name": "DebugProviderBenchmarks.WriteError(IncludeAttributes=True) - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022343"
+          },
+          {
+            "name": "EventForwardingBenchmarks.Emit(Enabled=False) - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022343"
+          },
+          {
+            "name": "EventForwardingBenchmarks.Emit(Enabled=True) - allocated",
+            "value": 656,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022343"
+          },
+          {
+            "name": "LoggerBenchmarks.LogDisabled_MicrosoftExtensions - allocated",
+            "value": 32,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022343"
+          },
+          {
+            "name": "LoggerBenchmarks.LogDisabled - allocated",
+            "value": 216,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022343"
+          },
+          {
+            "name": "LoggerBenchmarks.LogEnabled_MicrosoftExtensions - allocated",
+            "value": 88,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022343"
+          },
+          {
+            "name": "LoggerBenchmarks.LogEnabled - allocated",
+            "value": 368,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022343"
+          },
+          {
+            "name": "LoggerBenchmarks.Scope_MicrosoftExtensions - allocated",
+            "value": 24,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022343"
+          },
+          {
+            "name": "LoggerBenchmarks.Scope - allocated",
+            "value": 456,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022343"
+          },
+          {
+            "name": "PipelineBenchmarks.LogDisabled(Providers=1) - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022343"
+          },
+          {
+            "name": "PipelineBenchmarks.LogDisabled_MicrosoftExtensions(Providers=1) - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022343"
+          },
+          {
+            "name": "PipelineBenchmarks.LogDisabled(Providers=4) - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022343"
+          },
+          {
+            "name": "PipelineBenchmarks.LogDisabled_MicrosoftExtensions(Providers=4) - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022343"
+          },
+          {
+            "name": "PipelineBenchmarks.Dispatch(Providers=1) - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022343"
+          },
+          {
+            "name": "PipelineBenchmarks.Dispatch_MicrosoftExtensions(Providers=1) - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022343"
+          },
+          {
+            "name": "PipelineBenchmarks.Dispatch(Providers=4) - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022343"
+          },
+          {
+            "name": "PipelineBenchmarks.Dispatch_MicrosoftExtensions(Providers=4) - allocated",
+            "value": 0,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022343"
+          },
+          {
+            "name": "PipelineBenchmarks.PushAndPopScope(Providers=1) - allocated",
+            "value": 144,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022343"
+          },
+          {
+            "name": "PipelineBenchmarks.PushAndPopScope_MicrosoftExtensions(Providers=1) - allocated",
+            "value": 24,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022343"
+          },
+          {
+            "name": "PipelineBenchmarks.PushAndPopScope(Providers=4) - allocated",
+            "value": 312,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022343"
+          },
+          {
+            "name": "PipelineBenchmarks.PushAndPopScope_MicrosoftExtensions(Providers=4) - allocated",
+            "value": 184,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022343"
           }
         ]
       }
