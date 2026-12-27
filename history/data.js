@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798402613065,
+  "lastUpdate": 1798402647071,
   "repoUrl": "https://github.com/assimalign/cohesion-benchmarks",
   "entries": {
     "libraries/ApplicationModel - time": [
@@ -204352,6 +204352,70 @@ window.BENCHMARK_DATA = {
             "range": "± 0.631",
             "unit": "ns",
             "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011709\nmean 99.751 ns"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Chase Crawford",
+            "username": "dotnetcadet",
+            "email": "56458944+dotnetcadet@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "d7913a26fb07aa383ce4155c09f026c24e16f525",
+          "message": "Merge pull request #26 from assimalign/claude/project-thread-8q4zwp\n\nfeat(site): lead the dashboard with how Cohesion compares",
+          "timestamp": "2026-12-22T06:43:32Z",
+          "url": "https://github.com/assimalign/cohesion-benchmarks/commit/d7913a26fb07aa383ce4155c09f026c24e16f525"
+        },
+        "date": 1798402631372,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "ServiceResolutionBenchmarks.CreateScopeAndResolve_MicrosoftExtensions",
+            "value": 174.955,
+            "range": "± 1.745",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022259\nmean 174.986 ns"
+          },
+          {
+            "name": "ServiceResolutionBenchmarks.CreateScopeAndResolve",
+            "value": 204.84,
+            "range": "± 2.7",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022259\nmean 204.916 ns"
+          },
+          {
+            "name": "ServiceResolutionBenchmarks.ResolveSingleton_MicrosoftExtensions",
+            "value": 15.08,
+            "range": "± 0.193",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022259\nmean 15.031 ns"
+          },
+          {
+            "name": "ServiceResolutionBenchmarks.ResolveSingleton",
+            "value": 21.603,
+            "range": "± 0.264",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022259\nmean 21.628 ns"
+          },
+          {
+            "name": "ServiceResolutionBenchmarks.ResolveTransient_MicrosoftExtensions",
+            "value": 85.206,
+            "range": "± 0.671",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022259\nmean 85.237 ns"
+          },
+          {
+            "name": "ServiceResolutionBenchmarks.ResolveTransient",
+            "value": 103,
+            "range": "± 1.343",
+            "unit": "ns",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022259\nmean 103.049 ns"
           }
         ]
       }
