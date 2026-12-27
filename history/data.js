@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798403581998,
+  "lastUpdate": 1798403585206,
   "repoUrl": "https://github.com/assimalign/cohesion-benchmarks",
   "entries": {
     "libraries/ApplicationModel - time": [
@@ -137187,6 +137187,184 @@ window.BENCHMARK_DATA = {
             "value": 3144,
             "unit": "B",
             "extra": "cohesion 11.0.0-preview.0.ci.848 (439773d4fc67) on GitHub Actions 1000011810"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Chase Crawford",
+            "username": "dotnetcadet",
+            "email": "56458944+dotnetcadet@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "d7913a26fb07aa383ce4155c09f026c24e16f525",
+          "message": "Merge pull request #26 from assimalign/claude/project-thread-8q4zwp\n\nfeat(site): lead the dashboard with how Cohesion compares",
+          "timestamp": "2026-12-22T06:43:32Z",
+          "url": "https://github.com/assimalign/cohesion-benchmarks/commit/d7913a26fb07aa383ce4155c09f026c24e16f525"
+        },
+        "date": 1798403584706,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "CollectionValidationBenchmarks.Validate(Count=4&Valid=False) - allocated",
+            "value": 3976,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022384"
+          },
+          {
+            "name": "CollectionValidationBenchmarks.Validate_FluentValidation(Count=4&Valid=False) - allocated",
+            "value": 3400,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022384"
+          },
+          {
+            "name": "CollectionValidationBenchmarks.Validate(Count=4&Valid=True) - allocated",
+            "value": 2848,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022384"
+          },
+          {
+            "name": "CollectionValidationBenchmarks.Validate_FluentValidation(Count=4&Valid=True) - allocated",
+            "value": 1880,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022384"
+          },
+          {
+            "name": "CollectionValidationBenchmarks.Validate(Count=32&Valid=False) - allocated",
+            "value": 19425,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022384"
+          },
+          {
+            "name": "CollectionValidationBenchmarks.Validate_FluentValidation(Count=32&Valid=False) - allocated",
+            "value": 18944,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022384"
+          },
+          {
+            "name": "CollectionValidationBenchmarks.Validate(Count=32&Valid=True) - allocated",
+            "value": 10400,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022384"
+          },
+          {
+            "name": "CollectionValidationBenchmarks.Validate_FluentValidation(Count=32&Valid=True) - allocated",
+            "value": 8824,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022384"
+          },
+          {
+            "name": "NestedValidationBenchmarks.ValidateCollection(Valid=False) - allocated",
+            "value": 71250,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022384"
+          },
+          {
+            "name": "NestedValidationBenchmarks.ValidateCollection_FluentValidation(Valid=False) - allocated",
+            "value": 38312,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022384"
+          },
+          {
+            "name": "NestedValidationBenchmarks.ValidateCollection(Valid=True) - allocated",
+            "value": 23057,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022384"
+          },
+          {
+            "name": "NestedValidationBenchmarks.ValidateCollection_FluentValidation(Valid=True) - allocated",
+            "value": 8456,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022384"
+          },
+          {
+            "name": "NestedValidationBenchmarks.ValidateNested(Valid=False) - allocated",
+            "value": 10032,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022384"
+          },
+          {
+            "name": "NestedValidationBenchmarks.ValidateNested_FluentValidation(Valid=False) - allocated",
+            "value": 5176,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022384"
+          },
+          {
+            "name": "NestedValidationBenchmarks.ValidateNested(Valid=True) - allocated",
+            "value": 4272,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022384"
+          },
+          {
+            "name": "NestedValidationBenchmarks.ValidateNested_FluentValidation(Valid=True) - allocated",
+            "value": 1320,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022384"
+          },
+          {
+            "name": "ProfileBuildBenchmarks.Build(IncludeCollection=False) - allocated",
+            "value": 6144,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022384"
+          },
+          {
+            "name": "ProfileBuildBenchmarks.Build_FluentValidation(IncludeCollection=False) - allocated",
+            "value": 7440,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022384"
+          },
+          {
+            "name": "ProfileBuildBenchmarks.Build(IncludeCollection=True) - allocated",
+            "value": 10960,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022384"
+          },
+          {
+            "name": "ProfileBuildBenchmarks.Build_FluentValidation(IncludeCollection=True) - allocated",
+            "value": 14504,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022384"
+          },
+          {
+            "name": "ValidatorBenchmarks.ValidateComparisons_FluentValidation - allocated",
+            "value": 8888,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022384"
+          },
+          {
+            "name": "ValidatorBenchmarks.ValidateComparisons - allocated",
+            "value": 7376,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022384"
+          },
+          {
+            "name": "ValidatorBenchmarks.ValidateInvalid_FluentValidation - allocated",
+            "value": 8432,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022384"
+          },
+          {
+            "name": "ValidatorBenchmarks.ValidateInvalid - allocated",
+            "value": 5984,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022384"
+          },
+          {
+            "name": "ValidatorBenchmarks.Validate_FluentValidation - allocated",
+            "value": 1624,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022384"
+          },
+          {
+            "name": "ValidatorBenchmarks.Validate - allocated",
+            "value": 3144,
+            "unit": "B",
+            "extra": "cohesion 11.0.0-preview.0.ci.1213 (a87f8350ad13) on GitHub Actions 1000022384"
           }
         ]
       }
